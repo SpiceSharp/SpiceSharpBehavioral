@@ -185,6 +185,8 @@ namespace SpiceSharpBehavioralTest.Components
                 yield return new TestCaseData("i(V1)*2", 0.0, 0.0, 0.0, 1.0, new Func<Complex, Complex>(s => -2.0));
                 yield return new TestCaseData("v(in)^2", 3.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 6.0)); // Gain is (v^2)' = 2*v
                 yield return new TestCaseData("v(in)*i(V1)", 1.0, 2.0, 3.0, 4.0, new Func<Complex, Complex>(s => -10.0)); // Gain is (3.0
+                yield return new TestCaseData("10/v(in)", 2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => -2.5));
+                yield return new TestCaseData("i(V1)/v(in)", 2.0, 1.0, 3.0, 4.0, new Func<Complex, Complex>(s => -1.25));
             }
         }
         public static IEnumerable<TestCaseData> ImpedanceOp
@@ -193,6 +195,7 @@ namespace SpiceSharpBehavioralTest.Components
             {
                 yield return new TestCaseData("v(out)/1k", 1.0, 1.0e3, 0.5);
                 yield return new TestCaseData("sin(v(out))", 1.0, 1.0, 0.51097342938856910952);
+                yield return new TestCaseData("-6/(v(out)+1)", 0.0, 1.0, 2.0);
             }
         }
     }

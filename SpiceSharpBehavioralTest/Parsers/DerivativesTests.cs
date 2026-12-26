@@ -62,6 +62,31 @@ namespace SpiceSharpBehavioralTest.Parsers
                         { v1, v2 },
                         { v2, v1 }
                     }).SetName("{m}(v1*v2)");
+                yield return new TestCaseData(Node.Divide(v1, v2), new Dictionary<VariableNode, Node>
+                    {
+                        { v1, Node.One / v2 },
+                        { v2, -v1 / Node.Power(v2, Node.Two) }
+                    }).SetName("{m}(v1/v2)");
+                yield return new TestCaseData(Node.Divide(Node.Constant(5), v1), new Dictionary<VariableNode, Node>
+                    {
+                        { v1, -Node.Constant(5) / Node.Power(v1, Node.Two) }
+                    }).SetName("{m}(5/v1)");
+                yield return new TestCaseData(Node.Divide(Node.Zero, v1), new Dictionary<VariableNode, Node>
+                    {
+                        { v1, Node.Zero }
+                    }).SetName("{m}(0/v1)");
+                yield return new TestCaseData(Node.Divide(v1, Node.Constant(2)), new Dictionary<VariableNode, Node>
+                    {
+                        { v1, Node.One / Node.Constant(2) }
+                    }).SetName("{m}(v1/2)");
+                yield return new TestCaseData(Node.Divide(v1, Node.Add(v1, Node.One)), new Dictionary<VariableNode, Node>
+                    {
+                        { v1, (Node.Add(v1, Node.One) - v1) / Node.Power(Node.Add(v1, Node.One), Node.Two) }
+                    }).SetName("{m}(v1/(v1+1))");
+                yield return new TestCaseData(Node.Divide(Node.Constant(5), Node.Multiply(Node.Two, v1)), new Dictionary<VariableNode, Node>
+                    {
+                        { v1, -(Node.Constant(5) * Node.Two) / Node.Power(Node.Two * v1, Node.Two) }
+                    }).SetName("{m}(5/(2*v1))");
                 yield return new TestCaseData(
                     Node.Function("abs", v1),
                     new Dictionary<VariableNode, Node> { { v1, Node.Function("sgn", v1) } }).SetName("{m}(abs v1)");
