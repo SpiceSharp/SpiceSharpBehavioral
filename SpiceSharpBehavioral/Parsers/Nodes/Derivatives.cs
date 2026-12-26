@@ -79,7 +79,7 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
                         case NodeTypes.Divide:
                             return Combine(a, b,
                                 n1 => n1 / bn.Right,
-                                n2 => -(n2 / Node.Power(bn.Right, Node.Two)),
+                                n2 => -(bn.Left * n2) / Node.Power(bn.Right, Node.Two),
                                 (n1, n2) => (n1 * bn.Right - bn.Left * n2) / Node.Power(bn.Right, Node.Two));
                         case NodeTypes.Pow:
                             return Combine(a, b,
