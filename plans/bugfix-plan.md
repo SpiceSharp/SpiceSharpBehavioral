@@ -43,7 +43,7 @@ Each numbered item is one commit containing the fix and its test.
 
 ## Phase 0: A test that finds this class of bug
 
-- [ ] **0.1 Compare derivatives with numerical ones.** Add a parametrised test that takes an expression and a bias point, and compares the result of `Derivatives` with a central difference. Cover every function in `DerivativesHelper.Defaults`, with positive and negative inputs. The existing tests only compare expression trees, which is how the wrong `hypot` rule ended up in the expected values. Add each failing case along with its fix in phase 3.
+- [x] **0.1 Compare derivatives with numerical ones.** Add a parametrised test that takes an expression and a bias point, and compares the result of `Derivatives` with a central difference. Cover every function in `DerivativesHelper.Defaults`, with positive and negative inputs. The existing tests only compare expression trees, which is how the wrong `hypot` rule ended up in the expected values. Add each failing case along with its fix in phase 3.
 - [ ] **0.2 Make `When_DBSource_Expect_Reference` test something.** It calls `op.Run(ckt)` without iterating the result, so nothing is simulated. Iterate it and assert the output. It can only pass after 2.1.
 
 ## Phase 1: Builders
