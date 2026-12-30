@@ -144,7 +144,6 @@ namespace SpiceSharpBehavioral.Parsers
                         Type = TokenType.And;
                         Continue();
                     }
-                    Continue();
                     break;
                 case '|':
                     Type = TokenType.Unknown;

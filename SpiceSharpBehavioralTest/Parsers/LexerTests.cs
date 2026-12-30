@@ -32,6 +32,20 @@ namespace SpiceSharpBehavioralTest.Parsers
             Assert.That(lexer.Type, Is.EqualTo(expected));
         }
 
+        [TestCase("&&", TokenType.And)]
+        [TestCase("&", TokenType.Unknown)]
+        [TestCase("||", TokenType.Or)]
+        [TestCase("|", TokenType.Unknown)]
+        public void When_LogicalOperatorAtEnd_Expect_Token(string input, TokenType expected)
+        {
+            var lexer = Lexer.FromString("1" + input);
+            lexer.Next();
+            Assert.That(lexer.Type, Is.EqualTo(expected));
+            Assert.That(lexer.Content, Is.EqualTo(input));
+            lexer.Next();
+            Assert.That(lexer.Type, Is.EqualTo(TokenType.EndOfExpression));
+        }
+
         [TestCaseSource(typeof(LexerTestData), nameof(LexerTestData.Sequences))]
         public void When_Sequence_Expect_Tokens(string input, TokenType[] expected)
         {
@@ -135,6 +149,13 @@ namespace SpiceSharpBehavioralTest.Parsers
                     new[] { TokenType.Number, TokenType.Plus, TokenType.Identifier, TokenType.GreaterThan, TokenType.Number,
                         TokenType.Huh, TokenType.Number, TokenType.Times, TokenType.Number,
                         TokenType.Colon, TokenType.LeftParenthesis, TokenType.Minus, TokenType.Number, TokenType.Divide, TokenType.Number, TokenType.RightParenthesis,
+                        TokenType.EndOfExpression });
+                yield return new TestCaseData(
+                    "1&&2",
+                    new[] { TokenType.Number, TokenType.And, TokenType.Number, TokenType.EndOfExpression });
+                yield return new TestCaseData(
+                    "1&(2)",
+                    new[] { TokenType.Number, TokenType.Unknown, TokenType.LeftParenthesis, TokenType.Number, TokenType.RightParenthesis,
                         TokenType.EndOfExpression });
             }
         }
