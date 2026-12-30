@@ -1,30 +1,38 @@
-name: Publish to NuGet
+name: Publish SpiceSharpBehavioral to NuGet
 
 on:
   release:
-    branches: [ master ]
     types: [ published ]
 
 jobs:
   build:
     runs-on: windows-latest
 
+    permissions:
+      contents: read
+      id-token: write # Required for NuGet trusted publishing (OIDC)
+
     steps:
-    - uses: actions/checkout@master
-    
+    - uses: actions/checkout@v4
+      with:
+        fetch-depth: 0 # GitInfo needs the tags to determine the version
+
     - name: Setup dotnet tooling
-      uses: actions/setup-dotnet@master
+      uses: actions/setup-dotnet@v4
       with:
         dotnet-version: '8.0.x'
-    
+
     - name: Restore dependencies
       run: dotnet restore
 
     - name: Compile Spice#.Behavioral
       run: dotnet build SpiceSharpBehavioral\SpiceSharpBehavioral.csproj --configuration Release --no-restore
 
+    - name: NuGet login (exchange OIDC token for a short-lived API key)
+      uses: NuGet/login@v1
+      id: login
+      with:
+        user: ${{ secrets.NUGET_USER }}
+
     - name: Publish to NuGet
-      env:
-        APIKEY: ${{ secrets.NUGET_APIKEY }}
-      run: dotnet nuget push ".\build\bin\SpiceSharpBehavioral\SpiceSharpBehavioral.*.nupkg" -k $env:APIKEY -s "https://api.nuget.org/v3/index.json"
-      
+      run: dotnet nuget push ".\build\bin\SpiceSharpBehavioral\SpiceSharpBehavioral.*.nupkg" --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --source "https://api.nuget.org/v3/index.json"
