@@ -54,7 +54,7 @@ Each numbered item is one commit containing the fix and its test.
   Test: a conditional, `&&` and `if()` with about 40 terms in a branch.
 - [x] **1.3 Custom functions with three arguments** (`Builders/Functions/ILState.cs:243`). `_invoke2` is used for a `Func<T, T, T, T>`. Add an `_invoke3`.
   Test: a three-argument lambda that captures a variable.
-- [ ] **1.4 Overriding built-in functions** (`OnFunctionFound` in both function builder helpers). Return early if `args.Created` is already set, as the direct builders do.
+- [x] **1.4 Overriding built-in functions** (`OnFunctionFound` in both function builder helpers). Return early if `args.Created` is already set, as the direct builders do.
   Test: a custom `sin` registered before the defaults.
 - [ ] **1.5 Case sensitivity of `RealBuilder`** (`Builders/Direct/RealBuilderHelper.cs:19`). Pass `StringComparer.OrdinalIgnoreCase`, as the other three builders do.
 - [ ] **1.6 `NodeReplacer` and property nodes** (`Builders/NodeReplacer.cs`). Return property nodes unchanged, and make `BuildNode` return `Node` instead of `double`. The second part changes a protected signature, so mention it in the release notes.

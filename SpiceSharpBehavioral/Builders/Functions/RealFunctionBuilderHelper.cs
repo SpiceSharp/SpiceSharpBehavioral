@@ -110,7 +110,7 @@ namespace SpiceSharpBehavioral.Builders.Functions
 
         private static void OnFunctionFound(object sender, FunctionFoundEventArgs<double> args)
         {
-            if (Defaults.TryGetValue(args.Function.Name, out var func))
+            if (!args.Created && Defaults.TryGetValue(args.Function.Name, out var func))
             {
                 func(args.ILState, args.Function.Arguments);
                 args.Created = true;

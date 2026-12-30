@@ -58,6 +58,24 @@ namespace SpiceSharpBehavioralTest.Builders
         }
 
         [Test]
+        public void When_OverrideDefaultFunction_Expect_Reference()
+        {
+            var builder = new ComplexFunctionBuilder();
+            builder.FunctionFound += (sender, args) =>
+            {
+                if (!args.Created && args.Function.Name == "sin")
+                {
+                    args.ILState.Call(x => x + new Complex(10.0, 1.0), args.Function.Arguments);
+                    args.Created = true;
+                }
+            };
+            builder.RegisterDefaultFunctions();
+            var act = builder.Build(Node.Function("sin", 1.0) * 2.0).Invoke();
+            Assert.That(act.Real, Is.EqualTo(22.0).Within(1e-20));
+            Assert.That(act.Imaginary, Is.EqualTo(2.0).Within(1e-20));
+        }
+
+        [Test]
         public void When_BuildVariable_Expect_Reference()
         {
             var builder = new ComplexFunctionBuilder();
