@@ -52,6 +52,23 @@ namespace SpiceSharpBehavioralTest.Builders
         }
 
         [Test]
+        public void When_ThreeArgumentFunctionCall_Expect_Reference()
+        {
+            var builder = new RealFunctionBuilder();
+            double offset = 4.0;
+            builder.FunctionFound += (sender, args) =>
+            {
+                if (!args.Created && args.Function.Name == "f")
+                {
+                    args.ILState.Call((a, b, c) => a + 10.0 * b + 100.0 * c + 1000.0 * offset, args.Function.Arguments);
+                    args.Created = true;
+                }
+            };
+            var func = builder.Build(Node.Function("f", 1.0, 2.0, 3.0) * 2.0);
+            Assert.That(func(), Is.EqualTo(8642.0).Within(1e-20));
+        }
+
+        [Test]
         public void When_BuildVariable_Expect_Reference()
         {
             var builder = new RealFunctionBuilder();

@@ -16,6 +16,7 @@ namespace SpiceSharpBehavioral.Builders.Functions
         private static readonly MethodInfo _invoke0 = typeof(Func<T>).GetTypeInfo().GetMethod("Invoke");
         private static readonly MethodInfo _invoke1 = typeof(Func<T, T>).GetTypeInfo().GetMethod("Invoke");
         private static readonly MethodInfo _invoke2 = typeof(Func<T, T, T>).GetTypeInfo().GetMethod("Invoke");
+        private static readonly MethodInfo _invoke3 = typeof(Func<T, T, T, T>).GetTypeInfo().GetMethod("Invoke");
 
         private readonly DynamicMethod _method;
         private readonly Dictionary<object, int> _referenceMap = new Dictionary<object, int>();
@@ -232,7 +233,7 @@ namespace SpiceSharpBehavioral.Builders.Functions
         /// </summary>
         /// <param name="function">The function.</param>
         /// <param name="args">The arguments.</param>
-        /// <exception cref="ArgumentMismatchException">Thrown if there aren't two arguments.</exception>
+        /// <exception cref="ArgumentMismatchException">Thrown if there aren't three arguments.</exception>
         public void Call(Func<T, T, T, T> function, IReadOnlyList<Node> args)
         {
             if (args == null || args.Count != 3)
@@ -240,7 +241,7 @@ namespace SpiceSharpBehavioral.Builders.Functions
             if (function.Target == null)
                 Call(null, function.GetMethodInfo(), args);
             else
-                Call(function, _invoke2, args);
+                Call(function, _invoke3, args);
         }
     }
 }
