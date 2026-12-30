@@ -49,6 +49,12 @@ namespace SpiceSharpBehavioralTest.Parsers
                 yield return new TestCaseData("3^2", Node.Power(3.0, 2.0)).SetName("{m}(3^2)"); // Power
                 yield return new TestCaseData("1&&2", Node.And(1.0, 2.0)).SetName("{m}(1&&2)"); // Logical and without spaces
                 yield return new TestCaseData("1&&23", Node.And(1.0, 23.0)).SetName("{m}(1&&23)"); // Logical and with multiple digits
+                yield return new TestCaseData("!1", Node.Not(1.0)).SetName("{m}(!1)"); // Logical not
+                yield return new TestCaseData("!!1", Node.Not(Node.Not(1.0))).SetName("{m}(!!1)"); // Repeated logical not
+                yield return new TestCaseData("!-1", Node.Not(Node.Minus(1.0))).SetName("{m}(!-1)"); // Logical not with another unary operator
+                yield return new TestCaseData("!2^3", Node.Not(Node.Power(2.0, 3.0))).SetName("{m}(!2^3)"); // Logical not has a lower precedence than power
+                yield return new TestCaseData("!1==2", Node.Equals(Node.Not(1.0), 2.0)).SetName("{m}(!1==2)"); // Logical not has a higher precedence than equality
+                yield return new TestCaseData("1&&!(2>3)", Node.And(1.0, Node.Not(Node.GreaterThan(2.0, 3.0)))).SetName("{m}(1&&![2>3])"); // Logical not of parenthesis
                 yield return new TestCaseData("2*(3+4)*5", Node.Multiply(Node.Multiply(2.0, Node.Add(3.0, 4.0)), 5.0)).SetName("{m}(\"2 * (3+4) * 5\")"); // Parenthesis
                 yield return new TestCaseData("abs(-2*6+7)", Node.Function("abs", Node.Add(Node.Multiply(Node.Minus(2.0), 6.0), 7.0))).SetName("{m}(\"abs(-2*6+7)\")"); // Function
                 yield return new TestCaseData("min(-2,6*2)", Node.Function("min", Node.Minus(2.0), Node.Multiply(6.0, 2.0))).SetName("{m}(\"min(-2,6*2)\")"); // Function with multiple arguments
