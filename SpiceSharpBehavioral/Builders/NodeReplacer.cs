@@ -71,19 +71,22 @@ namespace SpiceSharpBehavioral.Builders
                         return mapped;
                     else
                         return vn;
+
+                case PropertyNode pn:
+                    return pn;
             }
 
-            // Could not 
+            // The node was not recognized
             return BuildNode(expression);
         }
 
         /// <summary>
-        /// Builds the node.
+        /// Builds a node that isn't recognized by <see cref="Build(Node)"/>.
         /// </summary>
         /// <param name="node">The node.</param>
-        /// <returns>The built value.</returns>
+        /// <returns>The node that replaces the given node.</returns>
         /// <exception cref="SpiceSharpException">Unrecognized node</exception>
-        protected virtual double BuildNode(Node node)
+        protected virtual Node BuildNode(Node node)
         {
             throw new SpiceSharpException("Unrecognized expression node {0}".FormatString(node));
         }
