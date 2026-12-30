@@ -10,6 +10,20 @@ namespace SpiceSharpBehavioralTest.Builders
 {
     public class BuilderTestData
     {        
+        /// <summary>
+        /// Gets a sum of 40 ones. The generated code is longer than a short branch can jump over.
+        /// </summary>
+        private static Node LongSum
+        {
+            get
+            {
+                Node sum = 1.0;
+                for (int i = 1; i < 40; i++)
+                    sum = Node.Add(sum, 1.0);
+                return sum;
+            }
+        }
+
         public static IEnumerable<TestCaseData> Single
         {
             get
@@ -47,6 +61,16 @@ namespace SpiceSharpBehavioralTest.Builders
                 yield return new TestCaseData(Node.Xor(1.0, 0.0), 1.0).SetName("{m}(1^0)");
                 yield return new TestCaseData(Node.Conditional(1.0, 0.25, 0.75), 0.25).SetName("{m}(1 ? 0.25 : 0.75)");
                 yield return new TestCaseData(Node.Conditional(0.0, 0.25, 0.75), 0.75).SetName("{m}(0 ? 0.25 : 0.75)");
+
+                // Branches that are too long for the short branch opcodes
+                yield return new TestCaseData(Node.Conditional(1.0, LongSum, 0.75), 40.0).SetName("{m}(1 ? long : 0.75)");
+                yield return new TestCaseData(Node.Conditional(0.0, LongSum, 0.75), 0.75).SetName("{m}(0 ? long : 0.75)");
+                yield return new TestCaseData(Node.Conditional(1.0, 0.25, LongSum), 0.25).SetName("{m}(1 ? 0.25 : long)");
+                yield return new TestCaseData(Node.Conditional(0.0, 0.25, LongSum), 40.0).SetName("{m}(0 ? 0.25 : long)");
+                yield return new TestCaseData(Node.And(1.0, LongSum), 1.0).SetName("{m}(1&long)");
+                yield return new TestCaseData(Node.And(0.0, LongSum), 0.0).SetName("{m}(0&long)");
+                yield return new TestCaseData(Node.Or(1.0, LongSum), 1.0).SetName("{m}(1|long)");
+                yield return new TestCaseData(Node.Or(0.0, LongSum), 1.0).SetName("{m}(0|long)");
             }
         }
         public static IEnumerable<TestCaseData> FunctionNodes
@@ -63,6 +87,9 @@ namespace SpiceSharpBehavioralTest.Builders
                 yield return new TestCaseData(Node.Function("tbl", 2.0, 0.0, 1.0, 3.0, 4.0), 3.0).SetName("{m}(tbl 2,0,1,3,4)");
                 yield return new TestCaseData(Node.Function("if", 1.0, 0.25, 0.75), 0.25).SetName("{m}(if 1 0.25 0.75)");
                 yield return new TestCaseData(Node.Function("if", 0.0, 0.25, 0.75), 0.75).SetName("{m}(if 0 0.25 0.75)");
+                yield return new TestCaseData(Node.Function("if", 1.0, LongSum, 0.75), 40.0).SetName("{m}(if 1 long 0.75)");
+                yield return new TestCaseData(Node.Function("if", 0.0, LongSum, 0.75), 0.75).SetName("{m}(if 0 long 0.75)");
+                yield return new TestCaseData(Node.Function("if", 0.0, 0.25, LongSum), 40.0).SetName("{m}(if 0 0.25 long)");
                 yield return new TestCaseData(Node.Function("limit", 0.4, 0.25, 0.75), 0.4).SetName("{m}(limit 0.4 0.25 0.75)");
                 yield return new TestCaseData(Node.Function("limit", 0.4, 0.25, 0.3), 0.3).SetName("{m}(limit 0.4 0.25 0.3)");
                 yield return new TestCaseData(Node.Function("limit", 0.4, 0.5, 0.7), 0.5).SetName("{m}(limit 0.4 0.5 0.7)");
@@ -121,6 +148,9 @@ namespace SpiceSharpBehavioralTest.Builders
                 yield return new TestCaseData(Node.Function("tbl", 2.0, 0.0, 1.0, 3.0, 4.0), new Complex(3, 0)).SetName("{m}(tbl 2,0,1,3,4)");
                 yield return new TestCaseData(Node.Function("if", 1.0, 0.25, 0.75), new Complex(0.25, 0)).SetName("{m}(if 1 0.25 0.75)");
                 yield return new TestCaseData(Node.Function("if", 0.0, 0.25, 0.75), new Complex(0.75, 0)).SetName("{m}(if 0 0.25 0.75)");
+                yield return new TestCaseData(Node.Function("if", 1.0, LongSum, 0.75), new Complex(40, 0)).SetName("{m}(if 1 long 0.75)");
+                yield return new TestCaseData(Node.Function("if", 0.0, LongSum, 0.75), new Complex(0.75, 0)).SetName("{m}(if 0 long 0.75)");
+                yield return new TestCaseData(Node.Function("if", 0.0, 0.25, LongSum), new Complex(40, 0)).SetName("{m}(if 0 0.25 long)");
                 yield return new TestCaseData(Node.Function("limit", 0.4, 0.25, 0.3), new Complex(0.3, 0)).SetName("{m}(limit 0.4 0.25 0.3)");
                 yield return new TestCaseData(Node.Function("limit", 0.4, 0.5, 0.7), new Complex(0.5, 0)).SetName("{m}(limit 0.4 0.5 0.7)");
                 yield return new TestCaseData(Node.Function("limit", 0.4, 0.7, 0.5), new Complex(0.5, 0)).SetName("{m}(limit 0.4 0.7 0.5)");

@@ -133,7 +133,7 @@ namespace SpiceSharpBehavioral.Builders.Functions
             var exitLbl = Generator.DefineLabel();
             Generator.Emit(opCode, trueLbl);
             Push(ifFalse);
-            Generator.Emit(OpCodes.Br_S, exitLbl);
+            Generator.Emit(OpCodes.Br, exitLbl);
             Generator.MarkLabel(trueLbl);
             Push(ifTrue);
             Generator.MarkLabel(exitLbl);

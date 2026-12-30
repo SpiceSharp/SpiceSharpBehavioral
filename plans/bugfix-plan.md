@@ -50,7 +50,7 @@ Each numbered item is one commit containing the fix and its test.
 
 - [x] **1.1 Complex `sgn` and `round`** (`Builders/Functions/ComplexFunctionBuilderHelper.cs:129`, `:169`). Both pass a `Complex` where the generated code expects a number. Use `PushReal` for the argument of `sgn` and for the digit count of `round`, and convert the result of `sgn` back to `Complex`.
   Test: `sgn(-3)`, `round(1.234, 1)`, and `abs(V(a))` in AC.
-- [ ] **1.2 Long conditional expressions in the complex builder** (`Builders/Functions/ComplexILState.cs`, `Builders/Functions/ILState.cs:136`). Replace the short branch opcodes (`Br_S`, `Ble_S`, ...) with the long ones, as `RealILState` does.
+- [x] **1.2 Long conditional expressions in the complex builder** (`Builders/Functions/ComplexILState.cs`, `Builders/Functions/ILState.cs:136`). Replace the short branch opcodes (`Br_S`, `Ble_S`, ...) with the long ones, as `RealILState` does.
   Test: a conditional, `&&` and `if()` with about 40 terms in a branch.
 - [ ] **1.3 Custom functions with three arguments** (`Builders/Functions/ILState.cs:243`). `_invoke2` is used for a `Func<T, T, T, T>`. Add an `_invoke3`.
   Test: a three-argument lambda that captures a variable.
