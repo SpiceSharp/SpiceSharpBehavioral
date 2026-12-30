@@ -6,6 +6,7 @@ using SpiceSharpBehavioral.Parsers.Nodes;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 
 namespace SpiceSharpBehavioralTest.Parsers
 {
@@ -19,7 +20,6 @@ namespace SpiceSharpBehavioralTest.Parsers
         // still wrong. Remove them here when adding their test cases.
         private static readonly string[] _notCovered =
         {
-            "arg", // Item 3.6 in plans/bugfix-plan.md
             "hypot", // Item 3.7 in plans/bugfix-plan.md
         };
 
@@ -50,6 +50,27 @@ namespace SpiceSharpBehavioralTest.Parsers
                 Assert.That(actual, Is.EqualTo(expected).Within(1e-6 * Math.Max(1.0, Math.Abs(expected))),
                     $"Derivative of {expression} to {variable}");
             }
+        }
+
+        /// <summary>
+        /// The phase of a real value doesn't depend on that value, so test it with a complex argument too.
+        /// </summary>
+        [TestCase(1.0, 2.0)]
+        [TestCase(1.0, -2.0)]
+        [TestCase(-1.0, 2.0)]
+        [TestCase(-1.0, -2.0)]
+        public void When_DeriveComplexPhase_Expect_CentralDifference(double a, double b)
+        {
+            const double step = 1e-5;
+            var va = VariableNode.Voltage("a");
+            var vb = VariableNode.Voltage("b");
+            var node = Parser.Parse(Lexer.FromString("arg(V(a)+j*V(b))"));
+            var derivatives = new Derivatives { Variables = new HashSet<VariableNode> { va, vb } }.Derive(node);
+
+            var expectedA = (EvaluateComplex(node, a + step, b) - EvaluateComplex(node, a - step, b)) / (2 * step);
+            var expectedB = (EvaluateComplex(node, a, b + step) - EvaluateComplex(node, a, b - step)) / (2 * step);
+            Assert.That(EvaluateComplex(derivatives[va], a, b), Is.EqualTo(expectedA).Within(1e-6));
+            Assert.That(EvaluateComplex(derivatives[vb], a, b), Is.EqualTo(expectedB).Within(1e-6));
         }
 
         [Test]
@@ -96,6 +117,21 @@ namespace SpiceSharpBehavioralTest.Parsers
             return builder.Build(node);
         }
 
+        private static double EvaluateComplex(Node node, double a, double b)
+        {
+            var builder = new ComplexBuilder();
+            builder.RegisterDefaultFunctions();
+            builder.VariableFound += (sender, args) => args.Result = args.Node.Name switch
+            {
+                "a" => a,
+                "b" => b,
+                _ => Complex.ImaginaryOne
+            };
+            var result = builder.Build(node);
+            Assert.That(result.Imaginary, Is.Zero);
+            return result.Real;
+        }
+
         /// <summary>
         /// Gets the test cases. The outer function is the one being tested. The bias points stay away from
         /// points where the function isn't smooth.
@@ -111,7 +147,7 @@ namespace SpiceSharpBehavioralTest.Parsers
                 var functions = new[]
                 {
                     "abs", "sgn", "exp", "sin", "cos", "tan", "sinh", "cosh", "tanh",
-                    "atan", "arctan", "ceil", "floor", "nint", "square", "ddt", "idt", "real", "imag"
+                    "atan", "arctan", "ceil", "floor", "nint", "square", "ddt", "idt", "real", "imag", "arg"
                 };
                 foreach (string function in functions)
                 {

@@ -49,7 +49,7 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
             { "db", (f, da) => Node.Constant(8.68588963807) * da.Check(1)[0] / f.Arguments[0] },
             { "real", (f, da) => Node.Function("real", da.Check(1)[0]) },
             { "imag", (f, da) => Node.Function("imag", da.Check(1)[0]) },
-            { "arg", (f, da) => DAtan2(f, new[] { Node.Function("imag", da.Check(1)[0]), Node.Function("real", da[0]) }) },
+            { "arg", DArg },
         };
 
         /// <summary>
@@ -120,6 +120,16 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
                 return -f.Arguments[0] * dargs[1] / (Node.Function("square", f.Arguments[0]) + Node.Function("square", f.Arguments[1]));
             else
                 return (f.Arguments[1] * dargs[0] - f.Arguments[0] * dargs[1]) / (Node.Function("square", f.Arguments[0]) + Node.Function("square", f.Arguments[1]));
+        }
+        private static Node DArg(FunctionNode f, IReadOnlyList<Node> dargs)
+        {
+            // This is the derivative of atan2(imag(x), real(x)), converted to degrees
+            var darg = dargs.Check(1)[0];
+            var real = Node.Function("real", f.Arguments);
+            var imag = Node.Function("imag", f.Arguments);
+            return Node.Constant(180.0 / Math.PI)
+                * (real * Node.Function("imag", darg) - imag * Node.Function("real", darg))
+                / (Node.Function("square", real) + Node.Function("square", imag));
         }
         private static Node DAtanh(FunctionNode f, IReadOnlyList<Node> dargs) => dargs.Check(1)[0] / (1 - Node.Function("square", f.Arguments[0]));
         private static Node DHypot(FunctionNode f, IReadOnlyList<Node> dargs)
