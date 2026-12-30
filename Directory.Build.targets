@@ -5,15 +5,6 @@
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
   </PropertyGroup>
 
-  <!-- Packages for all projects -->
-  <ItemGroup>
-    <PackageReference Include="SpiceSharp" Version="3.2.0" />
-    <PackageReference Include="SpiceSharpGenerator" Version="1.0.7">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
-  </ItemGroup>
-  
   <!-- Include the default test packages for test projects -->
   <ItemGroup Condition="'$(TestProjectType)' != ''">
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.10.0" />
