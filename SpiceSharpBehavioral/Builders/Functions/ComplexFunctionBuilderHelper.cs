@@ -126,7 +126,14 @@ namespace SpiceSharpBehavioral.Builders.Functions
         // One-argument functions
         private static void Zero(IILState<Complex> ils, IReadOnlyList<Node> arguments) => ils.Push(new Complex());
         private static void Abs(IILState<Complex> ils, IReadOnlyList<Node> arguments) => ils.Call(HelperFunctions.Abs, arguments);
-        private static void Sgn(IILState<Complex> ils, IReadOnlyList<Node> arguments) { ils.Call(null, _sgn, arguments.Check(1)); ils.Generator.Emit(OpCodes.Conv_R8); }
+        private static void Sgn(IILState<Complex> ils, IReadOnlyList<Node> arguments)
+        {
+            var ilsc = (IILComplexState)ils;
+            ilsc.PushReal(arguments.Check(1)[0]);
+            ils.Generator.Emit(OpCodes.Call, _sgn);
+            ils.Generator.Emit(OpCodes.Conv_R8);
+            ilsc.RealToComplex();
+        }
         private static void Sqrt(IILState<Complex> ils, IReadOnlyList<Node> arguments) => ils.Call(HelperFunctions.Sqrt, arguments);
         private static void URamp(IILState<Complex> ils, IReadOnlyList<Node> arguments) => ils.Call(HelperFunctions.Ramp, arguments);
         private static void DURampDerivative(IILState<Complex> ils, IReadOnlyList<Node> arguments) => ils.Call(HelperFunctions.RampDerivative, arguments);
@@ -169,7 +176,7 @@ namespace SpiceSharpBehavioral.Builders.Functions
         private static void Round(IILState<Complex> ils, IReadOnlyList<Node> arguments)
         {
             ils.Push(arguments.Check(2)[0]);
-            ils.Push(arguments[1]);
+            ((IILComplexState)ils).PushReal(arguments[1]);
             ils.Generator.Emit(OpCodes.Conv_I4);
             ils.Generator.Emit(OpCodes.Call, _round);
         }
