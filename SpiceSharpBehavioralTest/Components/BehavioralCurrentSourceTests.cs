@@ -186,11 +186,13 @@ namespace SpiceSharpBehavioralTest.Components
                 yield return new TestCaseData("vm(0,in)", 2.0, 0.0, 2.0);
                 yield return new TestCaseData("vdb(in)", -10.0, 0.0, 20.0);
                 yield return new TestCaseData("vp(in)", 2.0, 0.0, 0.0);
+                yield return new TestCaseData("vp(in)", -2.0, 0.0, 180.0);
                 yield return new TestCaseData("ir(V1)", 0.0, 2.5, -2.5);
                 yield return new TestCaseData("ii(V1)", 0.0, 2.5, 0.0);
                 yield return new TestCaseData("im(V1)", 0.0, 2.5, 2.5);
                 yield return new TestCaseData("idb(V1)", 0.0, 10.0, 20.0);
-                yield return new TestCaseData("ip(V1)", 0.0, 2.5, 0.0);
+                yield return new TestCaseData("ip(V1)", 0.0, 2.5, 180.0);
+                yield return new TestCaseData("ip(V1)", 0.0, -2.5, 0.0);
             }
         }
         public static IEnumerable<TestCaseData> Ac

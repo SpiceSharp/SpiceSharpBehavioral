@@ -60,6 +60,8 @@ Each numbered item is one commit containing the fix and its test.
 - [x] **1.6 `NodeReplacer` and property nodes** (`Builders/NodeReplacer.cs`). Return property nodes unchanged, and make `BuildNode` return `Node` instead of `double`. The second part changes a protected signature, so mention it in the release notes.
 - [x] **1.7 `db` of a negative real value** **(read)** (`Builders/Direct/RealBuilderHelper.cs:61`, `Builders/Functions/RealFunctionBuilderHelper.cs:149`). It takes the logarithm of the value itself, which returns infinity below 0. Use the magnitude, as the complex versions do.
   Test: `db(-10)` is 20 in all four builders.
+- [x] **1.8 `arg` of a negative real value** (`Builders/Direct/RealBuilderHelper.cs:60`, `Builders/Functions/RealFunctionBuilderHelper.cs:74`). It returns 0 in the real builders, but 180 or -180 in the complex ones, depending on the sign of a zero imaginary part. Return 180 in all of them.
+  Test: `arg` of negative and positive values in all four builders, and `vp(...)` of a negative voltage.
 
 ## Phase 2: Parser and lexer
 
@@ -125,6 +127,7 @@ Each numbered item is one commit containing the fix and its test.
 Mention these in the release notes:
 
 - `vdb`, `vm`, `vp`, `vr`, `vi` and the current versions return what their name says instead of the plain voltage or current.
+- `arg(x)`, and so `vp` and `ip`, is 180 for a negative real value instead of 0 (1.8).
 - `x^y` changes for a negative `x`: odd exponents give a negative result, and fractional exponents give 0. `pow(x, y)` gives 0 instead of `NaN` for fractional exponents (3.1).
 - `SpiceHelper.m()` and `SpiceHelper.T()` return different values.
 - A Laplace delay takes effect, or throws, depending on D2.

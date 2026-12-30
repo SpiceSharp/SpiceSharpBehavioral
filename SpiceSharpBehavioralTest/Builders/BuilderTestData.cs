@@ -131,7 +131,7 @@ namespace SpiceSharpBehavioralTest.Builders
                     yield return new TestCaseData(Node.Function("atan2", node, node - 5.0), Math.Atan2(arg, arg - 5)).SetName("{{m}}(atan2 {0} {1})".FormatString(arg, arg - 5));
                     yield return new TestCaseData(Node.Function("hypot", node, node - 5.0), HelperFunctions.Hypot(arg, arg - 5)).SetName("{{m}}(hypot {0} {1})".FormatString(arg, arg - 5));
                     yield return new TestCaseData(Node.Function("db", node), 20 * Math.Log10(Math.Abs(arg))).SetName("{{m}}(db {0})".FormatString(arg));
-                    yield return new TestCaseData(Node.Function("arg", node), 0.0).SetName("{{m}}(arg {0})".FormatString(arg));
+                    yield return new TestCaseData(Node.Function("arg", node), arg < 0 ? 180.0 : 0.0).SetName("{{m}}(arg {0})".FormatString(arg));
                     yield return new TestCaseData(Node.Function("real", node), arg).SetName("{{m}}(real {0})".FormatString(arg));
                     yield return new TestCaseData(Node.Function("imag", node), 0.0).SetName("{{m}}(imag {0})".FormatString(arg));
                 }
@@ -160,6 +160,7 @@ namespace SpiceSharpBehavioralTest.Builders
                 yield return new TestCaseData(Node.Function("round", 1.234, 1.0), new Complex(1.2, 0)).SetName("{m}(round 1.234 1)");
                 yield return new TestCaseData(Node.Function("ABS", Node.Minus(2.0)), new Complex(2, 0)).SetName("{m}(ABS -2)");
                 yield return new TestCaseData(Node.Function("db", Node.Minus(10.0)), new Complex(20, 0)).SetName("{m}(db -10)");
+                yield return new TestCaseData(Node.Function("arg", Node.Constant(-2.0)), new Complex(180, 0)).SetName("{m}(arg constant -2)");
 
                 foreach (var data in Single)
                 {
@@ -193,6 +194,7 @@ namespace SpiceSharpBehavioralTest.Builders
                     yield return new TestCaseData(Node.Function("pwrs", node, node + 1.5), HelperFunctions.Power2(arg, arg + 1.5)).SetName("{{m}}(pwrs {0} {1})".FormatString(arg, arg + 1.5));
                     yield return new TestCaseData(Node.Function("atan2", node, node - 5.0), new Complex(Math.Atan2(arg.Real, arg.Real - 5), 0)).SetName("{{m}}(atan2 {0} {1})".FormatString(arg, arg - 5));
                     yield return new TestCaseData(Node.Function("hypot", node, node - 5.0), HelperFunctions.Hypot(arg, arg - 5)).SetName("{{m}}(hypot {0} {1})".FormatString(arg, arg - 5));
+                    yield return new TestCaseData(Node.Function("arg", node), new Complex(arg.Real < 0 ? 180.0 : 0.0, 0)).SetName("{{m}}(arg {0})".FormatString(arg));
                 }
             }
         }

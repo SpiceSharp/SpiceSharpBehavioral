@@ -71,7 +71,7 @@ namespace SpiceSharpBehavioral.Builders.Functions
             { "if", If },
             { "limit", Limit },
             { "db", Decibels },
-            { "arg", Zero },
+            { "arg", Argument },
             { "real", (ils, args) => ils.Push(args.Check(1)[0]) },
             { "imag", Zero },
         };
@@ -147,6 +147,7 @@ namespace SpiceSharpBehavioral.Builders.Functions
         private static void Square(IILState<double> ils, IReadOnlyList<Node> arguments) { ils.Push(arguments.Check(1)[0]); ils.Generator.Emit(OpCodes.Dup); ils.Generator.Emit(OpCodes.Mul); }
         private static void Nint(IILState<double> ils, IReadOnlyList<Node> arguments) { ils.Push(arguments.Check(1)[0]); ils.PushInt(0); ils.Generator.Emit(OpCodes.Call, _round); }
         private static void Decibels(IILState<double> ils, IReadOnlyList<Node> arguments) => ils.Call(HelperFunctions.Decibels, arguments);
+        private static void Argument(IILState<double> ils, IReadOnlyList<Node> arguments) => ils.Call(HelperFunctions.Phase, arguments);
 
         // Two-argument functions
         private static void Pow(IILState<double> ils, IReadOnlyList<Node> arguments) => ils.Call(HelperFunctions.Pow, arguments);

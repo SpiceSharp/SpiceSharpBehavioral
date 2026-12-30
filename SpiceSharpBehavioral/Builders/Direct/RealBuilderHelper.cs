@@ -57,7 +57,7 @@ namespace SpiceSharpBehavioral.Builders.Direct
             { "limit", Limit },
             { "real", args => args.Check(1)[0] },
             { "imag", args => 0.0 },
-            { "arg", args => 0.0 },
+            { "arg", args => HelperFunctions.Phase(args.Check(1)[0]) },
             { "db", Decibels }
         };
 

@@ -170,11 +170,24 @@ namespace SpiceSharpBehavioral.Builders
         public static Complex Decibels(Complex arg) => 10 * Log10(arg.Real * arg.Real + arg.Imaginary * arg.Imaginary);
 
         /// <summary>
+        /// Gets the phase of the value in degrees.
+        /// </summary>
+        /// <param name="arg">The argument.</param>
+        /// <returns>The phase in degrees, which is 180 for negative values and 0 otherwise.</returns>
+        public static double Phase(double arg) => arg < 0 ? 180.0 : 0.0;
+
+        /// <summary>
         /// Gets the phase of the complex value in degrees.
         /// </summary>
         /// <param name="arg">The argument.</param>
         /// <returns>The phase in degrees.</returns>
-        public static Complex Phase(Complex arg) => arg.Phase * 180.0 / Math.PI;
+        public static Complex Phase(Complex arg)
+        {
+            // Negating a real value makes its imaginary part -0, which would give -180 instead of 180
+            if (arg.Imaginary.Equals(0.0))
+                return Phase(arg.Real);
+            return arg.Phase * 180.0 / Math.PI;
+        }
 
         /// <summary>
         /// Computes the inverse arc tangent hyperbolic.
