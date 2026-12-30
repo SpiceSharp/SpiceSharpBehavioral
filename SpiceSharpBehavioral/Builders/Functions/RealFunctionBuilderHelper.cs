@@ -146,12 +146,7 @@ namespace SpiceSharpBehavioral.Builders.Functions
         private static void Log10(IILState<double> ils, IReadOnlyList<Node> arguments) => ils.Call(HelperFunctions.Log10, arguments);
         private static void Square(IILState<double> ils, IReadOnlyList<Node> arguments) { ils.Push(arguments.Check(1)[0]); ils.Generator.Emit(OpCodes.Dup); ils.Generator.Emit(OpCodes.Mul); }
         private static void Nint(IILState<double> ils, IReadOnlyList<Node> arguments) { ils.Push(arguments.Check(1)[0]); ils.PushInt(0); ils.Generator.Emit(OpCodes.Call, _round); }
-        private static void Decibels(IILState<double> ils, IReadOnlyList<Node> arguments)
-        {
-            ils.Call(HelperFunctions.Log10, arguments);
-            ils.Push(20.0);
-            ils.Generator.Emit(OpCodes.Mul);
-        }
+        private static void Decibels(IILState<double> ils, IReadOnlyList<Node> arguments) => ils.Call(HelperFunctions.Decibels, arguments);
 
         // Two-argument functions
         private static void Pow(IILState<double> ils, IReadOnlyList<Node> arguments) => ils.Call(HelperFunctions.Pow, arguments);

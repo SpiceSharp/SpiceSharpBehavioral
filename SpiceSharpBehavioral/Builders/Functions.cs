@@ -156,6 +156,13 @@ namespace SpiceSharpBehavioral.Builders
         }
 
         /// <summary>
+        /// Gets the magnitude of the value in decibels.
+        /// </summary>
+        /// <param name="arg">The argument.</param>
+        /// <returns>The magnitude in decibels.</returns>
+        public static double Decibels(double arg) => 20 * Log10(Math.Abs(arg));
+
+        /// <summary>
         /// Gets the magnitude of the complex value in decibels.
         /// </summary>
         /// <param name="arg">The argument.</param>

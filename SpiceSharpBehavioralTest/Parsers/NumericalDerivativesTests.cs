@@ -138,6 +138,10 @@ namespace SpiceSharpBehavioralTest.Parsers
                     yield return Case($"{function}(1-2*V(a))", -1.3);
                 }
 
+                // The magnitude in decibels also accepts a negative argument
+                yield return Case("db(V(a))", -2.5);
+                yield return Case("db(1-2*V(a))", 0.8);
+
                 // Powers
                 foreach (string function in new[] { "pow", "pwr", "pwrs" })
                 {
