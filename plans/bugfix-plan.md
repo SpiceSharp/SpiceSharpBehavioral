@@ -6,18 +6,23 @@ Items marked **(read)** were found by reading the code and still need a failing 
 
 Paths are relative to `SpiceSharpBehavioral/` unless they start with another project folder. Line numbers refer to `55e2eac`.
 
-## Decisions needed
+## Decisions
 
-### D1. What should `x^y` mean for a negative `x`? (blocks 3.1)
+### D1. What does `x^y` mean for a negative `x`? (decided: follow ngspice)
 
-`^` currently evaluates `|x|^y`, but its derivative is that of a true power. Value and slope therefore disagree when `x < 0`.
+`^` currently evaluates `|x|^y`, but its derivative is that of a true power, so value and slope disagree when `x < 0`. We follow the default mode of ngspice (`PTpowerH` and `PTpower` in `src/spicelib/parser/ptfuncs.c`). For `x < 0`:
 
-- **Option A (recommended): keep `|x|^y` and correct the derivative.** Existing results don't change.
-- **Option B: switch to a true power.** `(-2)^3` becomes `-8`, but existing results change for negative inputs, and non-integer exponents of negative numbers become `NaN`.
+| Exponent `y` | Value | Example |
+|---|---|---|
+| Whole number, within rounding error | `x^y` with `y` rounded | `(-2)^3 = -8`, `(-2)^2 = 4` |
+| Anything else | `0` | `(-2)^2.5 = 0` |
 
-With option A the slope is `sgn(x)*y*|x|^(y-1)`, which is 0 at `x = 0` even for `x^1`. A source using `V(a)^1` would then have no gain at a 0 V bias. `pwr` already behaves this way.
+- `pow(x, y)` behaves the same as `^`, as in ngspice. It currently returns `NaN` for a negative `x` with a fractional `y`.
+- `x >= 0` doesn't change. This includes the fudge factor at `x = 0` with `y <= 0`, where ngspice differs.
+- The slope to `x` is `y*x^(y-1)`, evaluated with the same rules. ngspice's own default-mode derivative uses `pwr` and has the wrong sign for odd exponents, so we don't copy that part.
+- `pwr` and `pwrs` keep their meaning here, `|x|^y` and `sgn(x)*|x|^y`. In ngspice `pwr` is the signed one. Changing that would break existing netlists.
 
-### D2. What should the Laplace `Delay` do? (blocks 4.5)
+### D2. What should the Laplace `Delay` do? (open, blocks 4.5)
 
 The parameter is accepted by all four Laplace sources and never used.
 
@@ -31,7 +36,6 @@ The builder fixes come before the parser and derivative fixes because they are p
 - Fixing `vm(...)` in the parser produces `abs`, whose derivative uses `sgn`, and complex `sgn` currently crashes.
 - Fixing `vp(...)` in the parser produces `arg`, whose derivative currently throws.
 - Fixing `vdb(...)` in the parser produces `db`, which gives infinity for negative voltages in the real builders.
-- Option A of D1 also puts `sgn` in the derivative of `^`.
 
 The one exception to the phase order is 2.1, which has to wait for 3.6.
 
@@ -71,7 +75,13 @@ Each numbered item is one commit containing the fix and its test.
 
 ## Phase 3: Derivatives
 
-- [ ] **3.1 The `^` operator** (`Parsers/Nodes/Derivatives.cs:86`). Implement D1. With option A, also use `log(abs(x))` for the derivative to the exponent.
+- [ ] **3.1 `^` and `pow` for negative bases.** Implement D1. Value and derivative go in the same commit, so they never disagree.
+  - Put the rule in `HelperFunctions.Pow` (`Builders/Functions.cs:192`), and add a complex version. That one applies the same rule when both arguments are real, and otherwise uses `Complex.Pow`.
+  - Use it for `NodeTypes.Pow` in `RealBuilder.cs:53`, `ComplexBuilder.cs:54`, `RealILState.cs:150` and `ComplexILState.cs:149`, which now call `HelperFunctions.Power`. That function stays as it is for `pwr`.
+  - Use it for `pow` in `ComplexBuilderHelper.cs:152` and `ComplexFunctionBuilderHelper.cs:164`, which now call `Complex.Pow`.
+  - The slope to the base (`Parsers/Nodes/Derivatives.cs:86`) is already right once the value is. For the slope to the exponent, use `log(abs(x))` in `Derivatives.cs:87` and in the rule for `pow`, and update `DerivativesTests.cs:58`.
+
+  Test: `x^2`, `x^3`, `x^-1` and `x^2.5` at -2 and 2, and `x^1` at 0, for `^` and `pow` in all four builders. Compare the slopes with numerical ones, and check the AC gain of `V(a)^2` and `V(a)^3` at a negative bias.
 - [ ] **3.2 Small constants treated as zero** (`Parsers/Nodes/Node.cs:164-245`). The operators simplify using `ConstantNode.Equals`, which has an absolute tolerance of 1e-12. Compare the literal exactly with 0 and 1 there.
   Test: `1p*V(a)`, `1e-14*exp(V(a))`, and a 1 pF behavioral capacitor in AC and transient.
 - [ ] **3.3 Derivatives that really are zero** (`Apply` and `Combine` in `Parsers/Nodes/Derivatives.cs`). Leave out `null` results instead of storing them, and return `null` when nothing remains.
@@ -80,7 +90,7 @@ Each numbered item is one commit containing the fix and its test.
 - [ ] **3.5 `if()`.** Add a rule that returns a conditional node of the two derivatives. Without it, 3.4 makes `if()` throw.
 - [ ] **3.6 `arg`** (`Parsers/Nodes/DerivativesHelper.cs:52`). The rule reads a second argument that doesn't exist. Write it out from the real and imaginary parts, and return degrees, because `arg` does.
 - [ ] **3.7 `hypot`** (`:125`). Remove the factor 0.5, and correct the expected values in `DerivativesTests.cs:116`.
-- [ ] **3.8 `pwr` and `pwrs`** (`:90`, `:100`). The slope of `pwrs` to its base is `y*|x|^(y-1)`, so use `pwr` there. `pow` shares this rule and is correct, so split them. Use `log(abs(x))` for the exponent of `pwr` and `pwrs` **(read)**.
+- [ ] **3.8 `pwr` and `pwrs`** (`:90`, `:100`). The slope of `pwrs` to its base is `y*|x|^(y-1)`, so use `pwr` there. `pow` shares this rule and has the right slope to its base, so split them. Use `log(abs(x))` for the exponent of `pwr` and `pwrs` **(read)**.
 - [ ] **3.9 `%`** (`Parsers/Nodes/Derivatives.cs:91`). The derivative of `a % b` to `b` is `-(a - a % b)/b`.
 - [ ] **3.10 `limit` with swapped limits** (`:141`). The value supports it, but the slope to the limits is 0. Cover both orders.
 - [ ] **3.11 Names that differ only in case** (`Parsers/Nodes/Derivatives.cs:222`). Combine the keys using `Variables.Comparer`.
@@ -114,6 +124,7 @@ Each numbered item is one commit containing the fix and its test.
 Mention these in the release notes:
 
 - `vdb`, `vm`, `vp`, `vr`, `vi` and the current versions return what their name says instead of the plain voltage or current.
+- `x^y` changes for a negative `x`: odd exponents give a negative result, and fractional exponents give 0. `pow(x, y)` gives 0 instead of `NaN` for fractional exponents (3.1).
 - `SpiceHelper.m()` and `SpiceHelper.T()` return different values.
 - A Laplace delay takes effect, or throws, depending on D2.
 - Some expressions that silently had a zero derivative now throw (3.4).
