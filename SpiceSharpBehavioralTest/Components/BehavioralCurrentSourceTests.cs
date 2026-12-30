@@ -12,16 +12,22 @@ namespace SpiceSharpBehavioralTest.Components
     public class BehavioralCurrentSourceTests
     {
         [Test]
+        [Ignore("vdb() returns the plain voltage until item 2.1 in plans/bugfix-plan.md is fixed.")]
         public void When_DBSource_Expect_Reference()
         {
             var ckt = new Circuit(
-                new CurrentSource("I1", "in1", "0", 1.0),
+                new CurrentSource("I1", "0", "in1", 10.0),
                 new Resistor("R1", "in1", "0", 1.0),
-                new BehavioralCurrentSource("I2", "in2", "0", "vdb(in1)"),
+                new BehavioralCurrentSource("I2", "0", "in2", "vdb(in1)"),
                 new Resistor("R2", "in2", "0", 1.0));
 
             var op = new OP("op");
-            op.Run(ckt);
+
+            foreach (int _ in op.Run(ckt, OP.ExportOperatingPoint))
+            {
+                // 10V is 20dB
+                Assert.That(op.GetVoltage("in2"), Is.EqualTo(20.0).Within(1e-9));
+            }
         }
 
         [Test]

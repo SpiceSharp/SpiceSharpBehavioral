@@ -44,7 +44,7 @@ Each numbered item is one commit containing the fix and its test.
 ## Phase 0: A test that finds this class of bug
 
 - [x] **0.1 Compare derivatives with numerical ones.** Add a parametrised test that takes an expression and a bias point, and compares the result of `Derivatives` with a central difference. Cover every function in `DerivativesHelper.Defaults`, with positive and negative inputs. The existing tests only compare expression trees, which is how the wrong `hypot` rule ended up in the expected values. Add each failing case along with its fix in phase 3.
-- [ ] **0.2 Make `When_DBSource_Expect_Reference` test something.** It calls `op.Run(ckt)` without iterating the result, so nothing is simulated. Iterate it and assert the output. It can only pass after 2.1.
+- [x] **0.2 Make `When_DBSource_Expect_Reference` test something.** It calls `op.Run(ckt)` without iterating the result, so nothing is simulated. Iterate it and assert the output. It can only pass after 2.1, so it is ignored until then.
 
 ## Phase 1: Builders
 
@@ -64,6 +64,7 @@ Each numbered item is one commit containing the fix and its test.
 ## Phase 2: Parser and lexer
 
 - [ ] **2.1 `vr`, `vi`, `vm`, `vdb`, `vp` and the `i` versions** (`Parsers/Parser.cs:308`). Assign the created function node to `result`. Do this after 1.1, 1.7 and 3.6.
+  Test: remove the `Ignore` attribute from `When_DBSource_Expect_Reference`, and cover the other functions.
 - [ ] **2.2 Identifiers at the end of an expression** (`Parsers/Lexer.cs:203`). The length check applies only to the first of the four character tests, so `x1` or `TIME` runs past the end. Put all four tests in parentheses after the length check.
 - [ ] **2.3 `&&` swallows a character** (`Parsers/Lexer.cs:147`). Remove the extra `Continue()`.
   Test: `1&&2`, `1&&23`, and a single `&` at the end of an expression.
