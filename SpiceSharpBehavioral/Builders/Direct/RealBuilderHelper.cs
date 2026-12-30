@@ -16,7 +16,7 @@ namespace SpiceSharpBehavioral.Builders.Direct
         /// <summary>
         /// A set of default functions.
         /// </summary>
-        public static Dictionary<string, Func<double[], double>> Defaults { get; set; } = new Dictionary<string, Func<double[], double>>()
+        public static Dictionary<string, Func<double[], double>> Defaults { get; set; } = new Dictionary<string, Func<double[], double>>(StringComparer.OrdinalIgnoreCase)
         {
             { "abs", Abs },
             { "sgn", Sgn },

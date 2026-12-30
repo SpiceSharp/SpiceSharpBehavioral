@@ -94,6 +94,7 @@ namespace SpiceSharpBehavioralTest.Builders
                 yield return new TestCaseData(Node.Function("limit", 0.4, 0.25, 0.3), 0.3).SetName("{m}(limit 0.4 0.25 0.3)");
                 yield return new TestCaseData(Node.Function("limit", 0.4, 0.5, 0.7), 0.5).SetName("{m}(limit 0.4 0.5 0.7)");
                 yield return new TestCaseData(Node.Function("limit", 0.4, 0.7, 0.5), 0.5).SetName("{m}(limit 0.4 0.7 0.5)");
+                yield return new TestCaseData(Node.Function("ABS", Node.Minus(2.0)), 2.0).SetName("{m}(ABS -2)");
 
 
                 foreach (var data in Single)
@@ -156,6 +157,7 @@ namespace SpiceSharpBehavioralTest.Builders
                 yield return new TestCaseData(Node.Function("limit", 0.4, 0.7, 0.5), new Complex(0.5, 0)).SetName("{m}(limit 0.4 0.7 0.5)");
                 yield return new TestCaseData(Node.Function("sgn", Node.Minus(3.0)), new Complex(-1, 0)).SetName("{m}(sgn -3)");
                 yield return new TestCaseData(Node.Function("round", 1.234, 1.0), new Complex(1.2, 0)).SetName("{m}(round 1.234 1)");
+                yield return new TestCaseData(Node.Function("ABS", Node.Minus(2.0)), new Complex(2, 0)).SetName("{m}(ABS -2)");
 
                 foreach (var data in Single)
                 {

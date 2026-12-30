@@ -56,7 +56,7 @@ Each numbered item is one commit containing the fix and its test.
   Test: a three-argument lambda that captures a variable.
 - [x] **1.4 Overriding built-in functions** (`OnFunctionFound` in both function builder helpers). Return early if `args.Created` is already set, as the direct builders do.
   Test: a custom `sin` registered before the defaults.
-- [ ] **1.5 Case sensitivity of `RealBuilder`** (`Builders/Direct/RealBuilderHelper.cs:19`). Pass `StringComparer.OrdinalIgnoreCase`, as the other three builders do.
+- [x] **1.5 Case sensitivity of `RealBuilder`** (`Builders/Direct/RealBuilderHelper.cs:19`). Pass `StringComparer.OrdinalIgnoreCase`, as the other three builders do.
 - [ ] **1.6 `NodeReplacer` and property nodes** (`Builders/NodeReplacer.cs`). Return property nodes unchanged, and make `BuildNode` return `Node` instead of `double`. The second part changes a protected signature, so mention it in the release notes.
 - [ ] **1.7 `db` of a negative real value** **(read)** (`Builders/Direct/RealBuilderHelper.cs:61`, `Builders/Functions/RealFunctionBuilderHelper.cs:149`). It takes the logarithm of the value itself, which returns infinity below 0. Use the magnitude, as the complex versions do.
   Test: `db(-10)` is 20 in all four builders.
