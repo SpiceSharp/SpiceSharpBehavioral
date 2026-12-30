@@ -53,6 +53,15 @@ namespace SpiceSharpBehavioralTest.Parsers
                 yield return new TestCaseData("rnd()", Node.Function("rnd")).SetName("{m}(\"rnd()\")"); // Function without arguments
                 yield return new TestCaseData("-.14e3", Node.Minus(Node.Constant(0.14e3))).SetName("{m}(-.14e3)");
                 yield return new TestCaseData("V(2,0)", Node.Voltage("2", "0"));
+
+                // Voltages and currents that are passed to a function
+                foreach (var (suffix, function) in new[] { ("r", "real"), ("i", "imag"), ("m", "abs"), ("db", "db"), ("p", "arg") })
+                {
+                    yield return new TestCaseData($"v{suffix}(a)", Node.Function(function, Node.Voltage("a"))).SetName($"{{m}}(v{suffix}[a])");
+                    yield return new TestCaseData($"v{suffix}(a,b)", Node.Function(function, Node.Voltage("a", "b"))).SetName($"{{m}}(v{suffix}[a,b])");
+                    yield return new TestCaseData($"i{suffix}(V1)", Node.Function(function, Node.Current("V1"))).SetName($"{{m}}(i{suffix}[V1])");
+                }
+                yield return new TestCaseData("2*VDB(a)+1", Node.Add(Node.Multiply(2.0, Node.Function("db", Node.Voltage("a"))), 1.0)).SetName("{m}(2*VDB[a]+1)");
             }
         }
     }

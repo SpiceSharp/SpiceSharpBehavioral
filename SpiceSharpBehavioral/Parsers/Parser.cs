@@ -305,7 +305,7 @@ namespace SpiceSharpBehavioral.Parsers
                         }
                         if (function != null)
                         {
-                            Node.Function(function, new[] { result });
+                            result = Node.Function(function, new[] { result });
                         }
                     }
                     else

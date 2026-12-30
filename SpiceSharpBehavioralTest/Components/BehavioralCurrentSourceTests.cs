@@ -12,7 +12,6 @@ namespace SpiceSharpBehavioralTest.Components
     public class BehavioralCurrentSourceTests
     {
         [Test]
-        [Ignore("vdb() returns the plain voltage until item 2.1 in plans/bugfix-plan.md is fixed.")]
         public void When_DBSource_Expect_Reference()
         {
             var ckt = new Circuit(
@@ -179,6 +178,19 @@ namespace SpiceSharpBehavioralTest.Components
                 yield return new TestCaseData("v(in)*v(in)", 3.0, 0.0, 9.0);
                 yield return new TestCaseData("i(V1)*2", 0.0, 2.5, -5.0);
                 yield return new TestCaseData("v(in)*i(V1)", 2.0, 3.0, -6.0);
+
+                // Voltages and currents that are passed to a function
+                yield return new TestCaseData("vr(in)", -2.0, 0.0, -2.0);
+                yield return new TestCaseData("vi(in)", -2.0, 0.0, 0.0);
+                yield return new TestCaseData("vm(in)", -2.0, 0.0, 2.0);
+                yield return new TestCaseData("vm(0,in)", 2.0, 0.0, 2.0);
+                yield return new TestCaseData("vdb(in)", -10.0, 0.0, 20.0);
+                yield return new TestCaseData("vp(in)", 2.0, 0.0, 0.0);
+                yield return new TestCaseData("ir(V1)", 0.0, 2.5, -2.5);
+                yield return new TestCaseData("ii(V1)", 0.0, 2.5, 0.0);
+                yield return new TestCaseData("im(V1)", 0.0, 2.5, 2.5);
+                yield return new TestCaseData("idb(V1)", 0.0, 10.0, 20.0);
+                yield return new TestCaseData("ip(V1)", 0.0, 2.5, 0.0);
             }
         }
         public static IEnumerable<TestCaseData> Ac
@@ -193,6 +205,15 @@ namespace SpiceSharpBehavioralTest.Components
                 yield return new TestCaseData("v(in)*i(V1)", 1.0, 2.0, 3.0, 4.0, new Func<Complex, Complex>(s => -10.0)); // Gain is (3.0
                 yield return new TestCaseData("10/v(in)", 2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => -2.5));
                 yield return new TestCaseData("i(V1)/v(in)", 2.0, 1.0, 3.0, 4.0, new Func<Complex, Complex>(s => -1.25));
+
+                // The gain is the derivative at the operating point
+                yield return new TestCaseData("vr(in)", -2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 1.0));
+                yield return new TestCaseData("vi(in)", -2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 0.0));
+                yield return new TestCaseData("vm(in)", -2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => -1.0));
+                yield return new TestCaseData("vdb(in)", -2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 8.68588963807 / -2.0)); // Gain is db(v)' = 20/ln(10)/v, using the rounded constant of the derivative
+                yield return new TestCaseData("vp(in)", 2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 0.0));
+                yield return new TestCaseData("im(V1)", 0.0, 0.0, 3.0, 1.0, new Func<Complex, Complex>(s => 1.0));
+                yield return new TestCaseData("ip(V1)", 0.0, 0.0, 3.0, 1.0, new Func<Complex, Complex>(s => 0.0));
             }
         }
         public static IEnumerable<TestCaseData> ImpedanceOp
