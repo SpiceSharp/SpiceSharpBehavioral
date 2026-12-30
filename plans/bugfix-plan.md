@@ -67,7 +67,7 @@ Each numbered item is one commit containing the fix and its test.
 
 - [x] **2.1 `vr`, `vi`, `vm`, `vdb`, `vp` and the `i` versions** (`Parsers/Parser.cs:308`). Assign the created function node to `result`. Do this after 1.1, 1.7 and 3.6.
   Test: remove the `Ignore` attribute from `When_DBSource_Expect_Reference`, and cover the other functions.
-- [ ] **2.2 Identifiers at the end of an expression** (`Parsers/Lexer.cs:203`). The length check applies only to the first of the four character tests, so `x1` or `TIME` runs past the end. Put all four tests in parentheses after the length check.
+- [x] **2.2 Identifiers at the end of an expression** (`Parsers/Lexer.cs:203`). The length check applies only to the first of the four character tests, so `x1` or `TIME` runs past the end. Put all four tests in parentheses after the length check.
 - [ ] **2.3 `&&` swallows a character** (`Parsers/Lexer.cs:147`). Remove the extra `Continue()`.
   Test: `1&&2`, `1&&23`, and a single `&` at the end of an expression.
 - [ ] **2.4 Logical not.** Handle `TokenType.Bang` in `ParseUnary`.

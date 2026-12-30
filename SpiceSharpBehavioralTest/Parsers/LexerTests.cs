@@ -15,6 +15,16 @@ namespace SpiceSharpBehavioralTest.Parsers
             Assert.That(lexer.Content, Is.EqualTo(input));
         }
 
+        [TestCaseSource(typeof(LexerTestData), nameof(LexerTestData.Identifiers))]
+        public void When_Identifier_Expect_Token(string input)
+        {
+            var lexer = Lexer.FromString(input);
+            Assert.That(lexer.Type, Is.EqualTo(TokenType.Identifier));
+            Assert.That(lexer.Content, Is.EqualTo(input));
+            lexer.Next();
+            Assert.That(lexer.Type, Is.EqualTo(TokenType.EndOfExpression));
+        }
+
         [TestCaseSource(typeof(LexerTestData), nameof(LexerTestData.Operators))]
         public void When_Operator_Expect_Token(string input, TokenType expected)
         {
@@ -68,6 +78,19 @@ namespace SpiceSharpBehavioralTest.Parsers
                 yield return new TestCaseData("2.e2A");
                 yield return new TestCaseData("2e3");
                 yield return new TestCaseData(".2");
+            }
+        }
+        public static IEnumerable<TestCaseData> Identifiers
+        {
+            get
+            {
+                yield return new TestCaseData("x");
+                yield return new TestCaseData("time");
+                yield return new TestCaseData("x1");
+                yield return new TestCaseData("TIME");
+                yield return new TestCaseData("x_");
+                yield return new TestCaseData("_");
+                yield return new TestCaseData("a_1B");
             }
         }
         public static IEnumerable<TestCaseData> Operators
