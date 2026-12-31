@@ -176,6 +176,28 @@ namespace SpiceSharpBehavioralTest.Parsers
                     { v3, Node.Conditional(Node.And(Node.LessThan(v2, v3), Node.GreaterThanOrEqual(v1, Node.Function("max", v2, v3))), Node.Constant(1), Node.Zero) },
 
                 }).SetName("{m}(limit v1 v2 v3)");
+
+                // Functions without a rule use the chain rule for each of their arguments
+                yield return new TestCaseData(Node.Function("f", v1, v2), new Dictionary<VariableNode, Node>
+                {
+                    { v1, Node.Function("df(0)", v1, v2) },
+                    { v2, Node.Function("df(1)", v1, v2) }
+                }).SetName("{m}(f v1 v2)");
+                yield return new TestCaseData(Node.Function("f", Node.One, Node.Function("sin", v1)), new Dictionary<VariableNode, Node>
+                {
+                    { v1, Node.Function("df(1)", Node.One, Node.Function("sin", v1)) * Node.Function("cos", v1) }
+                }).SetName("{m}(f 1 sin(v1))");
+                yield return new TestCaseData(Node.Function("f", v1, v2, v1), new Dictionary<VariableNode, Node>
+                {
+                    { v1, Node.Function("df(0)", v1, v2, v1) + Node.Function("df(2)", v1, v2, v1) },
+                    { v2, Node.Function("df(1)", v1, v2, v1) }
+                }).SetName("{m}(f v1 v2 v1)");
+
+                // The derivative of 0/v1 is a constant 0 instead of null
+                yield return new TestCaseData(Node.Function("f", v1, Node.Divide(Node.Zero, v1)), new Dictionary<VariableNode, Node>
+                {
+                    { v1, Node.Function("df(0)", v1, Node.Divide(Node.Zero, v1)) }
+                }).SetName("{m}(f v1 0/v1)");
             }
         }
     }

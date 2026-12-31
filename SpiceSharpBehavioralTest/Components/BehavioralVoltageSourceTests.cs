@@ -93,6 +93,23 @@ namespace SpiceSharpBehavioralTest.Components
             }
         }
 
+        [TestCase("pwl(1, 0, v(in), 2, 3)", "dpwl(2)")]
+        [TestCase("table(v(in), 0, v(in), 2, 3)", "dtable(2)")]
+        public void When_VariablePoint_Expect_Exception(string expression, string derivative)
+        {
+            // There is no derivative to the points, which may not be treated as a derivative of 0
+            var ckt = new Circuit(
+                new VoltageSource("V1", "in", "0", 1.0),
+                new BehavioralVoltageSource("B1", "out", "0", expression));
+            var op = new OP("op");
+
+            var exception = Assert.Throws<SpiceSharpException>(() =>
+            {
+                foreach (int _ in op.Run(ckt, OP.ExportOperatingPoint)) { }
+            });
+            Assert.That(exception.Message, Does.Contain(derivative));
+        }
+
         [Test]
         public void When_TimeDependent_Expect_Reference()
         {
@@ -255,6 +272,7 @@ namespace SpiceSharpBehavioralTest.Components
                 yield return new TestCaseData("pow(v(in),3)", -2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 12.0));
                 yield return new TestCaseData("if(v(in)>1,3*v(in),v(in))", 2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 3.0));
                 yield return new TestCaseData("if(v(in)>1,3*v(in),v(in))", 0.5, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 1.0));
+                yield return new TestCaseData("pwl(v(in),0,1,2,5)", 1.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 2.0)); // Gain is the slope between the points
                 yield return new TestCaseData("v(in)*i(V1)", 1.0, 2.0, 3.0, 4.0, new Func<Complex, Complex>(s => -10.0)); // Gain is 3.0
                 yield return new TestCaseData("10/v(in)", 2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => -2.5)); // Gain is (10/v)' = -10/v^2
                 yield return new TestCaseData("i(V1)/v(in)", 2.0, 1.0, 3.0, 4.0, new Func<Complex, Complex>(s => -1.25)); // d(i/v) = di/v - i*dv/v^2 = -4/2 - (-3)*1/4

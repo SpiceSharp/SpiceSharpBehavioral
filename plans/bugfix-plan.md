@@ -89,7 +89,7 @@ Each numbered item is one commit containing the fix and its test.
   Test: `1p*V(a)`, `1e-14*exp(V(a))`, and a 1 pF behavioral capacitor in AC and transient.
 - [x] **3.3 Derivatives that really are zero** (`Apply` and `Combine` in `Parsers/Nodes/Derivatives.cs`). Leave out `null` results instead of storing them, and return `null` when nothing remains.
   Test: `0*V(a)`.
-- [ ] **3.4 Chain rule** (`Parsers/Nodes/Derivatives.cs:177`). Replace `break` with `continue`. Functions with a variable in a later argument, such as `pwl` with a variable point, will then report a missing derivative function instead of silently using 0.
+- [x] **3.4 Chain rule** (`Parsers/Nodes/Derivatives.cs:177`). Replace `break` with `continue`. Functions with a variable in a later argument, such as `pwl` with a variable point, will then report a missing derivative function instead of silently using 0.
 - [x] **3.5 `if()`.** Add a rule that returns a conditional node of the two derivatives. Without it, 3.4 makes `if()` throw.
 - [x] **3.6 `arg`** (`Parsers/Nodes/DerivativesHelper.cs:52`). The rule reads a second argument that doesn't exist. Write it out from the real and imaginary parts, and return degrees, because `arg` does.
 - [ ] **3.7 `hypot`** (`:125`). Remove the factor 0.5, and correct the expected values in `DerivativesTests.cs:116`.

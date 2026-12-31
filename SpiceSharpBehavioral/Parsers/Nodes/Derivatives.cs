@@ -165,18 +165,18 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
         /// Applies the chain rule on a function.
         /// </summary>
         /// <param name="function">The function definition.</param>
-        /// <param name="dargs">The derivatives of the arguments.</param>
+        /// <param name="dargs">The derivatives of the arguments. An element is <c>null</c> if the derivative of that argument is zero.</param>
         /// <param name="format">The format of the new function. {0} denotes the old name, while {1} will hold the index to which the function should be derived.</param>
-        /// <returns></returns>
+        /// <returns>The derivative of the function, or <c>null</c> if it is zero.</returns>
         public static Node ChainRule(FunctionNode function, IReadOnlyList<Node> dargs, string format)
         {
             Node result = null;
             for (var i = 0; i < dargs.Count; i++)
             {
+                // Arguments that don't depend on the variable don't contribute
                 if (dargs[i] == null)
-                    break;
-                var b = Node.Function(format.FormatString(function.Name, i), function.Arguments) * dargs[i];
-                result = result == null ? b : Node.Add(result, b);
+                    continue;
+                result += Node.Function(format.FormatString(function.Name, i), function.Arguments) * dargs[i];
             }
             return result;
         }
