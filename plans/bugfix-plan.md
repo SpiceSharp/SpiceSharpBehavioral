@@ -98,7 +98,7 @@ Each numbered item is one commit containing the fix and its test.
 - [x] **3.10 `limit` with swapped limits** (`:141`). The value supports it, but the slope to the limits is 0. Cover both orders.
 - [x] **3.11 Names that differ only in case** (`Parsers/Nodes/Derivatives.cs:222`). Combine the keys using `Variables.Comparer`.
   Test: `V(a)+V(A)`.
-- [ ] **3.12 `VariableNode.Equals`** (`Parsers/Nodes/VariableNode.cs`). Compare `NodeType` too, so `V(a)` and `I(a)` differ.
+- [x] **3.12 `VariableNode.Equals`** (`Parsers/Nodes/VariableNode.cs`). Compare `NodeType` too, so `V(a)` and `I(a)` differ.
 
 ## Phase 4: Components
 
