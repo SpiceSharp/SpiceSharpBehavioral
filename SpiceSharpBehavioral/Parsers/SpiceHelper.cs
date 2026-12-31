@@ -165,7 +165,7 @@ namespace SpiceSharpBehavioral.Parsers
         /// <param name="value">The value in milli-....</param>
         /// <returns>The value.</returns>
         [SuppressMessage("Microsoft.Design", "IDE1006", Justification = "This is to Spice notation.")]
-        public static double m(this double value) => value * 1e-6;
+        public static double m(this double value) => value * 1e-3;
 
         /// <summary>
         /// Kilo-...
@@ -194,6 +194,6 @@ namespace SpiceSharpBehavioral.Parsers
         /// </summary>
         /// <param name="value">The value in tera-...</param>
         /// <returns>The value.</returns>
-        public static double T(this double value) => value * 1e9;
+        public static double T(this double value) => value * 1e12;
     }
 }
