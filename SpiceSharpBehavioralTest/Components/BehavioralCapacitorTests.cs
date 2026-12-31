@@ -58,6 +58,30 @@ namespace SpiceSharpBehavioralTest.Components
         }
 
         [Test]
+        public void When_UpperCaseVariableTransient_Expect_Reference()
+        {
+            // The variable x is not case-sensitive by default
+            var ckt = new Circuit(
+                new VoltageSource("V1", "in", "0", new Sine(0, 1, 1e6)),
+                new Capacitor("C1", "in", "0", 1e-9),
+                new BehavioralCapacitor("C2", "in", "0", "1n*(X)"));
+            var tran = new Transient("tran", 1e-9, 1e-6);
+
+            var refCurrent = new RealPropertyExport(tran, "C1", "i");
+            var actCurrent = new RealPropertyExport(tran, "C2", "i");
+
+            double maxCurrent = 0.0;
+            foreach (int _ in tran.Run(ckt, Transient.ExportTransient))
+            {
+                maxCurrent = Math.Max(maxCurrent, Math.Abs(actCurrent.Value));
+                Assert.That(actCurrent.Value, Is.EqualTo(refCurrent.Value).Within(1e-9));
+            }
+
+            // Make sure that there was a current
+            Assert.That(maxCurrent, Is.GreaterThan(1e-3));
+        }
+
+        [Test]
         public void When_SmallCapacitorTransient_Expect_Reference()
         {
             // Two identical lowpass RC circuits with a time constant of 1ns

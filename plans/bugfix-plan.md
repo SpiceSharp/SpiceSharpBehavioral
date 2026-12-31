@@ -116,8 +116,8 @@ Each numbered item is one commit containing the fix and its test.
   Test: all four sources in AC and transient, with delays longer and shorter than the timestep.
 - [x] **4.6 Currents of Laplace sources.** `LaplaceVoltageControlledCurrentSource` claims to have a branch but never creates it, so replace `IBranchedBehavior` with a property `i`, which `I(...)` also uses. `LaplaceCurrentControlledVoltageSource` has a branch in transient but doesn't declare the interface, so add it.
   Test: the exported current and `I(...)` of both sources, and a current-controlled source that is controlled by the latter.
-- [ ] **4.7 `VariableNodeComparer.GetHashCode`** (`Components/BehavioralSources/VariableNodeComparer.cs:83`). Use `_variableComparer` for variables.
-  Test: a capacitor with `1n*(X)`.
+- [x] **4.7 `VariableNodeComparer.GetHashCode`** (`Components/BehavioralSources/VariableNodeComparer.cs:83`). Use `_variableComparer` for variables. Take the hash code from the comparers themselves, because lowering the case of the name depends on the culture.
+  Test: a capacitor with `1n*(X)`, and names that differ in case for each type of node, also in a Turkish culture.
 - [ ] **4.8 Validation of `BehavioralResistor`.** Implement `IRuleSubject` with a path between its nodes, as the voltage source does.
   Test: a circuit whose only DC path runs through the resistor.
 - [ ] **4.9 Repeated parsing** (`Components/BehavioralSources/Parameters.cs:56`). Clear `_isDirty` after parsing.
