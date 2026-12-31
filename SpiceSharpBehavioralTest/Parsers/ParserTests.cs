@@ -17,6 +17,18 @@ namespace SpiceSharpBehavioralTest.Parsers
             Assert.That(actual, Is.EqualTo(expected));
         }
 
+        [TestCase("@R1")]
+        [TestCase("@R1[resistance")]
+        [TestCase("@R1[resistance)")]
+        [TestCase("@R1[a b]")]
+        [TestCase("@R1[]")]
+        [TestCase("@R1[resistance]]")]
+        public void When_InvalidProperty_Expect_ParserException(string input)
+        {
+            var lexer = Lexer.FromString(input);
+            Assert.Throws<ParserException>(() => Parser.Parse(lexer));
+        }
+
         public static IEnumerable<TestCaseData> SpiceNumbers
         {
             get
@@ -70,6 +82,11 @@ namespace SpiceSharpBehavioralTest.Parsers
                 yield return new TestCaseData("rnd()", Node.Function("rnd")).SetName("{m}(\"rnd()\")"); // Function without arguments
                 yield return new TestCaseData("-.14e3", Node.Minus(Node.Constant(0.14e3))).SetName("{m}(-.14e3)");
                 yield return new TestCaseData("V(2,0)", Node.Voltage("2", "0"));
+                yield return new TestCaseData("@R1[resistance]", Node.Property("R1", "resistance")).SetName("{m}(@R1[resistance])"); // Property
+                yield return new TestCaseData("@R1[ resistance ]", Node.Property("R1", "resistance")).SetName("{m}(@R1[ resistance ])"); // Property with spaces
+                yield return new TestCaseData("@X1.M-1[gm]", Node.Property("X1.M-1", "gm")).SetName("{m}(@X1.M-1[gm])"); // Property of a name that isn't an identifier
+                yield return new TestCaseData("2*@R1[i]^2+1", Node.Add(Node.Multiply(2.0, Node.Power(Node.Property("R1", "i"), 2.0)), 1.0)).SetName("{m}(2*@R1[i]^2+1)"); // Property inside an expression
+                yield return new TestCaseData("max(@R1[i],@R2[i])", Node.Function("max", Node.Property("R1", "i"), Node.Property("R2", "i"))).SetName("{m}(\"max(@R1[i],@R2[i])\")"); // Properties as arguments
 
                 // Voltages and currents that are passed to a function
                 foreach (var (suffix, function) in new[] { ("r", "real"), ("i", "imag"), ("m", "abs"), ("db", "db"), ("p", "arg") })

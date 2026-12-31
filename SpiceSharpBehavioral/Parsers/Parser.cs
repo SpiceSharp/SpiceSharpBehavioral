@@ -328,8 +328,10 @@ namespace SpiceSharpBehavioral.Parsers
                     lexer.Next();
                     lexer.ContinueWhileNode();
                     result = Node.Property(name, lexer.Content);
+                    lexer.Next();
                     if (lexer.Type != TokenType.RightIndex)
                         throw new ParserException("Expected closing indexer, but found '{0}'".FormatString(lexer.Content));
+                    lexer.Next();
                     break;
 
                 default:
