@@ -2,6 +2,8 @@
 using SpiceSharp;
 using SpiceSharp.Components;
 using SpiceSharp.Simulations;
+using System;
+using System.Numerics;
 
 namespace SpiceSharpBehavioralTest.Components
 {
@@ -60,6 +62,26 @@ namespace SpiceSharpBehavioralTest.Components
                 var output = ac.GetComplexVoltage("out");
                 Assert.That(output.Real, Is.EqualTo(0.5).Within(1e-9));
                 Assert.That(output.Imaginary, Is.EqualTo(0.0).Within(1e-9));
+            }
+        }
+
+        [Test]
+        public void When_FrequencyDependentResistor_Expect_Reference()
+        {
+            // The slope of ddt(x) is s in AC, so this behaves like 1 Ohm in series with 1mH
+            var ckt = new Circuit(
+                new VoltageSource("V1", "in", "0", 0.0).SetParameter("acmag", 1.0),
+                new Resistor("R1", "in", "out", 1.0),
+                new BehavioralResistor("R2", "out", "0", "1+ddt_slope(1m)"));
+            var ac = new AC("ac", new DecadeSweep(1, 1e3, 2));
+
+            foreach (int _ in ac.Run(ckt, AC.ExportSmallSignal))
+            {
+                var impedance = new Complex(1.0, ac.Frequency * 2.0 * Math.PI * 1e-3);
+                var expected = impedance / (1.0 + impedance);
+                var output = ac.GetComplexVoltage("out");
+                Assert.That(output.Real, Is.EqualTo(expected.Real).Within(1e-9));
+                Assert.That(output.Imaginary, Is.EqualTo(expected.Imaginary).Within(1e-9));
             }
         }
 

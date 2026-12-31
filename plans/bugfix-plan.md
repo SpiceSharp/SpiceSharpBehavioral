@@ -102,7 +102,7 @@ Each numbered item is one commit containing the fix and its test.
 
 ## Phase 4: Components
 
-- [ ] **4.1 `ddt()` in AC** (`InitializeParameters` and `Load` in the voltage and current source `Frequency.cs`, and in the resistor's **(read)**). Recalculate the contributions for each frequency point, as the capacitor does.
+- [x] **4.1 `ddt()` in AC** (`InitializeParameters` and `Load` in the voltage and current source `Frequency.cs`, and in the resistor's **(read)**). Recalculate the contributions for each frequency point, as the capacitor does.
   Test: `ddt(V(a))` against `j*2*pi*f`.
 - [ ] **4.2 `ddt` and `idt` themselves in AC** (`Components/BehavioralSources/BuilderHelper.cs:200`). `V(a)*ddt(V(a))` throws because only the slopes are defined. Use the operating point value, which is 0 for both. `idt` is **(read)**.
 - [ ] **4.3 AC properties that are always 0.** Compute `ComplexCurrent` in the current source from its contributions, and `ComplexVoltage` in the resistor from its nodes. The powers then follow. `I(...)` of a behavioral current source in AC should be fixed by this too **(read)**.
@@ -133,6 +133,7 @@ Mention these in the release notes:
 - A Laplace delay takes effect, or throws, depending on D2.
 - Some expressions that silently had a zero derivative now throw (3.4).
 - `NodeReplacer.BuildNode` has a different return type (1.6).
+- `BehavioralContributions.Apply` is removed. Use `Load` instead (4.1).
 
 ## Done when
 

@@ -106,7 +106,6 @@ namespace SpiceSharp.Components.BehavioralVoltageSourceBehaviors
         /// </summary>
         void IFrequencyBehavior.InitializeParameters()
         {
-            _contributions.Calculate();
         }
 
         /// <summary>
@@ -114,7 +113,8 @@ namespace SpiceSharp.Components.BehavioralVoltageSourceBehaviors
         /// </summary>
         void IFrequencyBehavior.Load()
         {
-            _contributions.Apply();
+            // The derivatives can depend on the frequency
+            _contributions.Load();
             _coreElements.Add(1.0, -1.0, 1.0, -1.0);
         }
     }

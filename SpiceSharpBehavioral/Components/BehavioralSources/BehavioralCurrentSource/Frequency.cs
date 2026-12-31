@@ -85,7 +85,6 @@ namespace SpiceSharp.Components.BehavioralCurrentSourceBehaviors
         /// </summary>
         void IFrequencyBehavior.InitializeParameters()
         {
-            _contributions.Calculate();
         }
 
         /// <summary>
@@ -93,7 +92,8 @@ namespace SpiceSharp.Components.BehavioralCurrentSourceBehaviors
         /// </summary>
         void IFrequencyBehavior.Load()
         {
-            _contributions.Apply();
+            // The derivatives can depend on the frequency
+            _contributions.Load();
         }
     }
 }

@@ -131,21 +131,13 @@ namespace SpiceSharp.Components.BehavioralSources
         }
 
         /// <summary>
-        /// Applies the last calculated contributions.
-        /// </summary>
-        public void Apply()
-        {
-            _pElements?.Add(_values);
-            _nElements?.Subtract(_values);
-        }
-
-        /// <summary>
         /// Loads the behavioral contributions. This is effectively calculating and applying the contributions.
         /// </summary>
         public void Load()
         {
             Calculate();
-            Apply();
+            _pElements?.Add(_values);
+            _nElements?.Subtract(_values);
         }
 
         private static void CompileDefaultAccumulation()
