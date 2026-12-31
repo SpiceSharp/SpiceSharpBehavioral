@@ -270,6 +270,8 @@ namespace SpiceSharpBehavioralTest.Components
                 yield return new TestCaseData("v(in)^3", -2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 12.0)); // Gain is (v^3)' = 3*v^2
                 yield return new TestCaseData("pow(v(in),2)", -3.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => -6.0));
                 yield return new TestCaseData("pow(v(in),3)", -2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 12.0));
+                yield return new TestCaseData("pwr(v(in),3)", -2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => -12.0)); // Gain is (|v|^3)' = 3*sgn(v)*|v|^2
+                yield return new TestCaseData("pwrs(v(in),2)", -3.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 6.0)); // Gain is (sgn(v)*|v|^2)' = 2*|v|
                 yield return new TestCaseData("if(v(in)>1,3*v(in),v(in))", 2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 3.0));
                 yield return new TestCaseData("if(v(in)>1,3*v(in),v(in))", 0.5, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 1.0));
                 yield return new TestCaseData("pwl(v(in),0,1,2,5)", 1.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 2.0)); // Gain is the slope between the points

@@ -260,11 +260,17 @@ namespace SpiceSharpBehavioral.Builders
 
         /// <summary>
         /// Raises a number to a power. The function is made radially symmetrical. Also known as "pwr".
+        /// Real arguments are treated the same way as <see cref="Power(double, double)"/>.
         /// </summary>
         /// <param name="left">The left argument.</param>
         /// <param name="right">The right argument.</param>
         /// <returns>The result.</returns>
-        public static Complex Power(Complex left, Complex right) => Complex.Pow(left.Magnitude, right);
+        public static Complex Power(Complex left, Complex right)
+        {
+            if (left.Imaginary.Equals(0.0) && right.Imaginary.Equals(0.0))
+                return Power(left.Real, right.Real);
+            return Complex.Pow(left.Magnitude, right);
+        }
 
         /// <summary>
         /// Raises a number to a power. The function is made antisymmetrical. Also known as "pwrs".

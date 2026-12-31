@@ -36,6 +36,25 @@ namespace SpiceSharpBehavioralTest.Builders
             });
         }
 
+        /// <summary>
+        /// The slope of a root is infinite at 0, but the fudge factor keeps it finite. All builders need
+        /// to use it, or the small-signal gain differs from the slope at the operating point.
+        /// </summary>
+        [Test]
+        public void When_SignedRootAtZero_Expect_SameSlope()
+        {
+            var node = Parser.Parse(Lexer.FromString("pwrs(V(a), 0.5)"));
+            var variable = VariableNode.Voltage("a");
+            var derivative = new Derivatives { Variables = new HashSet<VariableNode> { variable } }.Derive(node)[variable];
+            double expected = 0.5 / Math.Sqrt(HelperFunctions.FudgeFactor);
+
+            Assert.Multiple(() =>
+            {
+                foreach (var pair in Builders)
+                    Assert.That(pair.Value(derivative, 0.0).Real, Is.EqualTo(expected).Within(1e-9 * expected), pair.Key);
+            });
+        }
+
         [Test]
         public void When_ExponentHasRoundingError_Expect_WholeNumber()
         {
@@ -128,6 +147,24 @@ namespace SpiceSharpBehavioralTest.Builders
                     yield return Case("2.5", -2.0, 0.0, 0.0);
                     yield return Case("1", 0.0, 0.0, 1.0);
                 }
+
+                // The symmetrical and antisymmetrical powers of the magnitude
+                foreach (string function in new[] { "pwr", "pwrs" })
+                {
+                    double sign = function == "pwr" ? 1.0 : -1.0;
+                    TestCaseData Case(string exponent, double bias, double value, double slope)
+                        => new TestCaseData($"{function}(V(a), {exponent})", bias, value, slope).SetName($"{{m}}({function}(V(a), {exponent}) at {bias})");
+
+                    yield return Case("2", 2.0, 4.0, 4.0);
+                    yield return Case("2", -2.0, sign * 4.0, -sign * 4.0);
+                    yield return Case("3", 2.0, 8.0, 12.0);
+                    yield return Case("3", -2.0, sign * 8.0, -sign * 12.0);
+                    yield return Case("-1", 2.0, 0.5, -0.25);
+                    yield return Case("-1", -2.0, sign * 0.5, sign * 0.25);
+                    yield return Case("2.5", 2.0, 4.0 * Math.Sqrt(2.0), 5.0 * Math.Sqrt(2.0));
+                    yield return Case("2.5", -2.0, sign * 4.0 * Math.Sqrt(2.0), -sign * 5.0 * Math.Sqrt(2.0));
+                }
+                yield return new TestCaseData("pwrs(V(a), 1)", 0.0, 0.0, 1.0).SetName("{m}(pwrs(V(a), 1) at 0)");
             }
         }
     }

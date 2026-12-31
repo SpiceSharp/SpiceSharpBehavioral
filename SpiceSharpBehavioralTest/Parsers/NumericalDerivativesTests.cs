@@ -289,9 +289,17 @@ namespace SpiceSharpBehavioralTest.Parsers
                 yield return Case("pow(V(a), 2.5)", -2.0);
                 yield return Case("pow(V(a), 1)", 0.0);
                 yield return Case("pow(V(a), V(b))", -2.0, 1.5); // The value is 0 around a fractional exponent
-                yield return Case("pwr(V(a), 2)", -2.0);
-                yield return Case("pwr(V(a), 2.5)", -2.0);
-                yield return Case("pwr(V(a), -1)", -2.0);
+                foreach (string function in new[] { "pwr", "pwrs" })
+                {
+                    yield return Case($"{function}(V(a), 2)", -2.0);
+                    yield return Case($"{function}(V(a), 3)", -2.0);
+                    yield return Case($"{function}(V(a), 2.5)", -2.0);
+                    yield return Case($"{function}(V(a), -1)", -2.0);
+                    yield return Case($"{function}(-2, V(a))", 1.5);
+                    yield return Case($"{function}(V(a), V(b))", -2.0, 1.5);
+                    yield return Case($"{function}(V(a), V(b))", -0.5, -1.5);
+                }
+                yield return Case("pwrs(V(a), 1)", 0.0);
 
                 // Minimum and maximum
                 foreach (string function in new[] { "min", "max" })

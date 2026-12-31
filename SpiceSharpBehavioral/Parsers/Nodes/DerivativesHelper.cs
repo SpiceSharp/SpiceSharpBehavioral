@@ -114,7 +114,7 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
             if (dargs[0] != null)
                 result = Node.Function("sgn", f.Arguments[0]) * f.Arguments[1] * dargs[0] * Node.Function(f.Name, f.Arguments[0], f.Arguments[1] - 1.0);
             if (dargs[1] != null)
-                result += dargs[1] * Node.Function("log", f.Arguments[0]) * f;
+                result += dargs[1] * Node.Function("log", Node.Function("abs", f.Arguments[0])) * f;
             return result;
         }
         private static Node DPwrs(FunctionNode f, IReadOnlyList<Node> dargs)
@@ -122,9 +122,12 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
             dargs.Check(2);
             Node result = null;
             if (dargs[0] != null)
-                result = f.Arguments[1] * dargs[0] * Node.Function(f.Name, f.Arguments[0], f.Arguments[1] - 1.0);
+            {
+                // The slope of an antisymmetrical function is symmetrical
+                result = f.Arguments[1] * dargs[0] * Node.Function("pwr", f.Arguments[0], f.Arguments[1] - 1.0);
+            }
             if (dargs[1] != null)
-                result += dargs[1] * Node.Function("log", f.Arguments[0]) * f;
+                result += dargs[1] * Node.Function("log", Node.Function("abs", f.Arguments[0])) * f;
             return result;
         }
         private static Node DAtan2(FunctionNode f, IReadOnlyList<Node> dargs)

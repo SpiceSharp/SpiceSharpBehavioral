@@ -106,8 +106,15 @@ namespace SpiceSharpBehavioralTest.Parsers
                     new Dictionary<VariableNode, Node>
                     {
                         { v1, Node.Function("sgn", v1) * v2 * Node.Function("pwr", v1, v2 - Node.One) },
-                        { v2, Node.Function("log", v1) * Node.Function("pwr", v1, v2) }
+                        { v2, Node.Function("log", Node.Function("abs", v1)) * Node.Function("pwr", v1, v2) }
                     }).SetName("{m}(pwr v1 v2)");
+                yield return new TestCaseData(
+                    Node.Function("pwrs", v1, v2),
+                    new Dictionary<VariableNode, Node>
+                    {
+                        { v1, v2 * Node.Function("pwr", v1, v2 - Node.One) },
+                        { v2, Node.Function("log", Node.Function("abs", v1)) * Node.Function("pwrs", v1, v2) }
+                    }).SetName("{m}(pwrs v1 v2)");
                 yield return new TestCaseData(Node.Equals(v1, v2), null).SetName("{m}(v1==v2)");
                 yield return new TestCaseData(Node.NotEquals(v1, v2), null).SetName("{m}(v1==v2)");
                 yield return new TestCaseData(Node.LessThan(v1, v2), null).SetName("{m}(v1==v2)");
