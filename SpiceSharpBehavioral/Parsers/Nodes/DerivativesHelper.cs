@@ -25,7 +25,7 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
             { "log10", (f, da) => da.Check(1)[0] / Node.Constant(Math.Log(10.0)) / f.Arguments[0] },
             { "exp", (f, da) => f * da.Check(1)[0] },
             { "sin", (f, da) => Derivatives.ChainRule(f, da.Check(1), "cos") },
-            { "cos", (f, da) => Node.Minus(Derivatives.ChainRule(f, da.Check(1), "sin")) },
+            { "cos", (f, da) => -Derivatives.ChainRule(f, da.Check(1), "sin") },
             { "tan", (f, da) => Node.Divide(da.Check(1)[0], Node.Power(Node.Function("cos", f.Arguments), Node.Two)) },
             { "sinh", (f, da) => Derivatives.ChainRule(f, da.Check(1), "cosh") },
             { "cosh", (f, da) => Derivatives.ChainRule(f, da.Check(1), "sinh") },

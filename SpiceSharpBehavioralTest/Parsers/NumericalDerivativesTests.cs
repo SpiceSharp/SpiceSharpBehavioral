@@ -97,6 +97,60 @@ namespace SpiceSharpBehavioralTest.Parsers
             Assert.That(Evaluate(derivatives[variable], new[] { bias }), Is.EqualTo(expected).Within(1e-9 * Math.Abs(expected)));
         }
 
+        /// <summary>
+        /// Derivatives that are always zero are left out, instead of being stored as <c>null</c>.
+        /// </summary>
+        [TestCase("0*V(a)")]
+        [TestCase("V(a)*0")]
+        [TestCase("-(0*V(a))")]
+        [TestCase("+(0*V(a))")]
+        [TestCase("0*V(a)+1")]
+        [TestCase("0*V(a)+0*V(a)")]
+        [TestCase("0*V(a)-0*V(a)")]
+        [TestCase("0*V(a)+0*V(b)")]
+        [TestCase("0*V(a)/2")]
+        [TestCase("(0*V(a))^2")]
+        [TestCase("V(a)^0")]
+        [TestCase("cos(0*V(a))")]
+        [TestCase("cos(0/V(a))")]
+        [TestCase("V(a)>0 ? 0*V(a) : 1")]
+        public void When_DeriveZero_Expect_Null(string expression)
+        {
+            var node = Parser.Parse(Lexer.FromString(expression));
+            var variables = new HashSet<VariableNode>(new NodeFinder().Build(node));
+            Assert.That(variables, Is.Not.Empty);
+            Assert.That(new Derivatives { Variables = variables }.Derive(node), Is.Null);
+        }
+
+        /// <summary>
+        /// The derivative of 0/V(a) is a constant 0 instead of <c>null</c>, which the rules need to handle too.
+        /// </summary>
+        [TestCase("atan2(0/V(a), 0/V(a))")]
+        [TestCase("(0/V(a))/(0/V(a))")]
+        [TestCase("(0/V(a))%(0/V(a))")]
+        public void When_DeriveConstantZero_Expect_Zero(string expression)
+        {
+            var node = Parser.Parse(Lexer.FromString(expression));
+            var variables = new HashSet<VariableNode>(new NodeFinder().Build(node));
+            var derivatives = new Derivatives { Variables = variables }.Derive(node)
+                ?? new Dictionary<VariableNode, Node>();
+            Assert.That(derivatives.Values, Is.All.EqualTo(Node.Zero));
+        }
+
+        [TestCase("0*V(a)+V(b)")]
+        [TestCase("V(b)-0*V(a)")]
+        [TestCase("0*(V(a)+V(b))+V(b)")]
+        [TestCase("0*V(a)+0*V(b)+V(b)")]
+        public void When_DerivePartlyZero_Expect_OnlyNonZero(string expression)
+        {
+            var node = Parser.Parse(Lexer.FromString(expression));
+            var variables = new HashSet<VariableNode>(new NodeFinder().Build(node));
+            Assert.That(variables, Has.Count.EqualTo(2));
+            var derivatives = new Derivatives { Variables = variables }.Derive(node);
+            Assert.That(derivatives.Keys, Is.EquivalentTo(new[] { VariableNode.Voltage("b") }));
+            Assert.That(Evaluate(derivatives[VariableNode.Voltage("b")], new[] { 1.5, 2.5 }), Is.EqualTo(1.0));
+        }
+
         [Test]
         public void When_DefaultRules_Expect_AllCovered()
         {

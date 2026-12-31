@@ -185,16 +185,20 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
         /// Applies the specified argument.
         /// </summary>
         /// <param name="argument">The argument.</param>
-        /// <param name="func">The function.</param>
-        /// <returns></returns>
+        /// <param name="func">The function. It can return <c>null</c> if the derivative is zero.</param>
+        /// <returns>The result without the derivatives that are zero, or <c>null</c> if all derivatives are zero.</returns>
         public Dictionary<VariableNode, Node> Apply(Dictionary<VariableNode, Node> argument, Func<Node, Node> func)
         {
             if (argument == null)
                 return null;
             var result = new Dictionary<VariableNode, Node>(Variables.Comparer);
             foreach (var pair in argument)
-                result.Add(pair.Key, func(pair.Value));
-            return result;
+            {
+                var r = func(pair.Value);
+                if (r != null)
+                    result.Add(pair.Key, r);
+            }
+            return result.Count > 0 ? result : null;
         }
 
         /// <summary>
@@ -205,7 +209,7 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
         /// <param name="leftOnly">The function called when the left argument is not zero.</param>
         /// <param name="rightOnly">The function called when the right argument is not zero.</param>
         /// <param name="both">The function called when both arguments are not zero.</param>
-        /// <returns>The result.</returns>
+        /// <returns>The result without the derivatives that are zero, or <c>null</c> if all derivatives are zero.</returns>
         public Dictionary<VariableNode, Node> Combine(Dictionary<VariableNode, Node> left, Dictionary<VariableNode, Node> right,
             Func<Node, Node> leftOnly, Func<Node, Node> rightOnly, Func<Node, Node, Node> both = null)
         {
@@ -224,23 +228,17 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
                 var hasL = left.TryGetValue(key, out var valueL);
                 var hasR = right.TryGetValue(key, out var valueR);
 
+                Node r = null;
                 if (hasL && hasR)
-                {
-                    if (both == null)
-                    {
-                        var r = leftOnly(valueL) + rightOnly(valueR);
-                        if (r != null)
-                            result.Add(key, r);
-                    }
-                    else
-                        result.Add(key, both(valueL, valueR));
-                }
+                    r = both == null ? leftOnly(valueL) + rightOnly(valueR) : both(valueL, valueR);
                 else if (hasL)
-                    result.Add(key, leftOnly(valueL));
+                    r = leftOnly(valueL);
                 else if (hasR)
-                    result.Add(key, rightOnly(valueR));
+                    r = rightOnly(valueR);
+                if (r != null)
+                    result.Add(key, r);
             }
-            return result;
+            return result.Count > 0 ? result : null;
         }
     }
 

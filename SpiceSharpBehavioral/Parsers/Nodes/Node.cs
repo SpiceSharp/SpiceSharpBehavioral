@@ -181,7 +181,7 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
         public static Node operator -(Node left, Node right)
         {
             if (left == null || IsZero(left))
-                return Minus(right);
+                return -right;
             if (right == null || IsZero(right))
                 return left;
             return Subtract(left, right);
