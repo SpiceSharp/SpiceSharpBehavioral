@@ -114,7 +114,8 @@ Each numbered item is one commit containing the fix and its test.
   Test: `s^2` high-pass against two first-order stages in cascade.
 - [x] **4.5 Laplace delay** (`Components/LaplaceSources/Time.cs`, `Frequency.cs`, `Parameters.cs`). Implement D2.
   Test: all four sources in AC and transient, with delays longer and shorter than the timestep.
-- [ ] **4.6 Currents of Laplace sources.** `LaplaceVoltageControlledCurrentSource` claims to have a branch but never creates it, so remove `IBranchedBehavior` or provide a real current. `LaplaceCurrentControlledVoltageSource` has a branch in transient but doesn't declare the interface, so add it.
+- [x] **4.6 Currents of Laplace sources.** `LaplaceVoltageControlledCurrentSource` claims to have a branch but never creates it, so replace `IBranchedBehavior` with a property `i`, which `I(...)` also uses. `LaplaceCurrentControlledVoltageSource` has a branch in transient but doesn't declare the interface, so add it.
+  Test: the exported current and `I(...)` of both sources, and a current-controlled source that is controlled by the latter.
 - [ ] **4.7 `VariableNodeComparer.GetHashCode`** (`Components/BehavioralSources/VariableNodeComparer.cs:83`). Use `_variableComparer` for variables.
   Test: a capacitor with `1n*(X)`.
 - [ ] **4.8 Validation of `BehavioralResistor`.** Implement `IRuleSubject` with a path between its nodes, as the voltage source does.
@@ -125,6 +126,7 @@ Each numbered item is one commit containing the fix and its test.
   Test: the AC gain of `3*I(I1)`, `3*I(B1)` and `3*I(R1)`, with a behavioral current source as `B1`.
 - [ ] **4.12 Timestep of higher-order Laplace numerators** (`Components/LaplaceSources/Time.cs`). With an `s^2` or higher numerator and an input with corners, such as a pulse, the timestep collapses to about 1e-15 s at the corners. The simulation then throws `TimestepTooSmallException`, or for `s^3` returns values that are off by orders of magnitude. This was already the case before 4.4. The likely cause is the truncation error of the higher derivatives of the input, which jump at a corner.
   Test: the filters from 4.4 with a pulse as input.
+- [ ] **4.13 Current of `LaplaceCurrentControlledCurrentSource`** **(read)**. It has no branch and no property `i`, so `I(...)` of it throws. Add the property, as 4.6 does for the voltage-controlled one.
 
 ## Phase 5: Documentation and package
 
@@ -143,6 +145,7 @@ Mention these in the release notes:
 - Some expressions that silently had a zero derivative now throw (3.4).
 - `NodeReplacer.BuildNode` has a different return type (1.6).
 - `BehavioralContributions.Apply` is removed. Use `Load` instead (4.1).
+- The behaviors of `LaplaceVoltageControlledCurrentSource` no longer have a `Branch`, which was always `null`. Use the property `i` instead (4.6).
 
 ## Done when
 

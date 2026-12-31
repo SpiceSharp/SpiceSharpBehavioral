@@ -7,7 +7,8 @@ namespace SpiceSharp.Components.LaplaceCurrentControlledVoltageSourceBehaviors
     /// <summary>
     /// Time behavior for a <see cref="LaplaceCurrentControlledVoltageSource"/>.
     /// </summary>
-    public class Time : LaplaceBehaviors.Time
+    public class Time : LaplaceBehaviors.Time,
+        IBranchedBehavior<double>
     {
         private readonly OnePort<double> _variables;
         private readonly ElementSet<double> _elements;
