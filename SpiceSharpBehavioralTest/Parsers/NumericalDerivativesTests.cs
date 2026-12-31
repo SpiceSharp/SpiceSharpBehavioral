@@ -16,13 +16,6 @@ namespace SpiceSharpBehavioralTest.Parsers
     [TestFixture]
     public class NumericalDerivativesTests
     {
-        // The functions in DerivativesHelper.Defaults that have no test case yet, because their rule is
-        // still wrong. Remove them here when adding their test cases.
-        private static readonly string[] _notCovered =
-        {
-            "hypot", // Item 3.7 in plans/bugfix-plan.md
-        };
-
         /// <summary>
         /// Compares the derivatives of an expression to all of its variables with central differences.
         /// </summary>
@@ -161,7 +154,7 @@ namespace SpiceSharpBehavioralTest.Parsers
                 .Cast<FunctionNode>()
                 .Select(function => function.Name);
             var missing = DerivativesHelper.Defaults.Keys.Except(covered, StringComparer.OrdinalIgnoreCase);
-            Assert.That(missing, Is.EquivalentTo(_notCovered));
+            Assert.That(missing, Is.Empty);
         }
 
         private static int GetIndex(VariableNode variable) => variable.Name[0] - 'a';
@@ -318,6 +311,13 @@ namespace SpiceSharpBehavioralTest.Parsers
                 yield return Case("atan2(V(a), V(b))", -1.0, -2.0);
                 yield return Case("atan2(V(a), 2)", -1.0);
                 yield return Case("atan2(2, V(a))", -1.0);
+                yield return Case("hypot(V(a), V(b))", 1.0, 2.0);
+                yield return Case("hypot(V(a), V(b))", 1.0, -2.0);
+                yield return Case("hypot(V(a), V(b))", -1.0, 2.0);
+                yield return Case("hypot(V(a), V(b))", -1.0, -2.0);
+                yield return Case("hypot(V(a), 2)", -1.0);
+                yield return Case("hypot(2, V(a))", -1.0);
+                yield return Case("hypot(2*V(a), 1-V(a))", 3.0); // Both arguments depend on the variable
 
                 // Both branches
                 yield return Case("if(V(a)>V(b), 3*V(a), V(b)^2)", 2.0, 1.0);

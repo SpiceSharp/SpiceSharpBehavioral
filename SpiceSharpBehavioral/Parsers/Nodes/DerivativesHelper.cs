@@ -159,12 +159,12 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
             {
                 if (dargs[0] == null)
                     return null;
-                return 0.5 * f.Arguments[0] * dargs[0] / f;
+                return f.Arguments[0] * dargs[0] / f;
             }
             else if (dargs[0] == null)
-                return 0.5 * f.Arguments[1] * dargs[1] / f;
+                return f.Arguments[1] * dargs[1] / f;
             else
-                return 0.5 * (f.Arguments[0] * dargs[0] + f.Arguments[1] * dargs[1]) / f;
+                return (f.Arguments[0] * dargs[0] + f.Arguments[1] * dargs[1]) / f;
         }
         private static Node DPassThrough(FunctionNode f, IReadOnlyList<Node> dargs) => Node.Function(f.Name, dargs);
 

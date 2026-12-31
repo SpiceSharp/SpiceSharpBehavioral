@@ -122,8 +122,8 @@ namespace SpiceSharpBehavioralTest.Parsers
                 }).SetName("{m}(atan2 v1 v2)");
                 yield return new TestCaseData(Node.Function("hypot", v1, v2), new Dictionary<VariableNode, Node>
                 {
-                    { v1, 0.5 * v1 / Node.Function("hypot", v1, v2) },
-                    { v2, 0.5 * v2 / Node.Function("hypot", v1, v2) }
+                    { v1, v1 / Node.Function("hypot", v1, v2) },
+                    { v2, v2 / Node.Function("hypot", v1, v2) }
                 }).SetName("{m}(hypot v1 v2)");
                 yield return new TestCaseData(
                     Node.Function("atanh", Node.Function("sin", v1)),
