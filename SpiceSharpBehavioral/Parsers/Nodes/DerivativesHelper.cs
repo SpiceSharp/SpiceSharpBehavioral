@@ -16,7 +16,7 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
         {
             { "abs", (f, da) => Derivatives.ChainRule(f, da.Check(1), "sgn") },
             { "sgn", Zero },
-            { "pow", DPwrs }, // We can reuse here
+            { "pow", DPow },
             { "pwr", DPwr },
             { "pwrs", DPwrs },
             { "sqrt", (f, da) => 0.5 / f * da.Check(1)[0] },
@@ -87,6 +87,16 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
         }
         private static Node DAsin(FunctionNode f, IReadOnlyList<Node> dargs) => dargs.Check(1)[0] / Node.Function("sqrt", Node.One - Node.Power(f.Arguments[0], Node.Two));
         private static Node DAtan(FunctionNode f, IReadOnlyList<Node> dargs) =>  dargs.Check(1)[0] / (Node.One + Node.Power(f.Arguments[0], Node.Two));
+        private static Node DPow(FunctionNode f, IReadOnlyList<Node> dargs)
+        {
+            dargs.Check(2);
+            Node result = null;
+            if (dargs[0] != null)
+                result = f.Arguments[1] * dargs[0] * Node.Function(f.Name, f.Arguments[0], f.Arguments[1] - 1.0);
+            if (dargs[1] != null)
+                result += dargs[1] * Node.Function("log", Node.Function("abs", f.Arguments[0])) * f;
+            return result;
+        }
         private static Node DPwr(FunctionNode f, IReadOnlyList<Node> dargs)
         {
             dargs.Check(2);

@@ -29,6 +29,7 @@ namespace SpiceSharpBehavioralTest.Parsers
         /// <param name="expression">The expression, using V(a), V(b) and V(c) as variables.</param>
         /// <param name="bias">The values of V(a), V(b) and V(c), in that order.</param>
         [TestCaseSource(nameof(Functions))]
+        [TestCaseSource(nameof(Operators))]
         public void When_Derive_Expect_CentralDifference(string expression, double[] bias)
         {
             var node = Parser.Parse(Lexer.FromString(expression));
@@ -132,17 +133,38 @@ namespace SpiceSharpBehavioralTest.Parsers
             return result.Real;
         }
 
+        private static TestCaseData Case(string expression, params double[] bias)
+            => new TestCaseData(expression, bias).SetName($"{{m}}({expression} at {string.Join(", ", bias.Select(value => FormattableString.Invariant($"{value}")))})");
+
         /// <summary>
-        /// Gets the test cases. The outer function is the one being tested. The bias points stay away from
-        /// points where the function isn't smooth.
+        /// Gets the test cases for operators.
+        /// </summary>
+        public static IEnumerable<TestCaseData> Operators
+        {
+            get
+            {
+                foreach (string exponent in new[] { "2", "3", "-1", "2.5" })
+                {
+                    yield return Case($"V(a)^{exponent}", 2.0);
+                    yield return Case($"V(a)^{exponent}", -2.0);
+                }
+                yield return Case("V(a)^1", 0.0);
+                yield return Case("2^V(a)", 1.5);
+                yield return Case("V(a)^V(b)", 2.0, 1.5);
+
+                // The value is 0 around a fractional exponent
+                yield return Case("V(a)^V(b)", -2.0, 1.5);
+            }
+        }
+
+        /// <summary>
+        /// Gets the test cases for functions. The outer function is the one being tested. The bias points
+        /// stay away from points where the function isn't smooth.
         /// </summary>
         public static IEnumerable<TestCaseData> Functions
         {
             get
             {
-                static TestCaseData Case(string expression, params double[] bias)
-                    => new TestCaseData(expression, bias).SetName($"{{m}}({expression} at {string.Join(", ", bias.Select(value => FormattableString.Invariant($"{value}")))})");
-
                 // Functions that accept any argument
                 var functions = new[]
                 {
@@ -192,6 +214,9 @@ namespace SpiceSharpBehavioralTest.Parsers
                 yield return Case("pow(V(a), 2)", -2.0);
                 yield return Case("pow(V(a), 3)", -2.0);
                 yield return Case("pow(V(a), -1)", -2.0);
+                yield return Case("pow(V(a), 2.5)", -2.0);
+                yield return Case("pow(V(a), 1)", 0.0);
+                yield return Case("pow(V(a), V(b))", -2.0, 1.5); // The value is 0 around a fractional exponent
                 yield return Case("pwr(V(a), 2)", -2.0);
                 yield return Case("pwr(V(a), 2.5)", -2.0);
                 yield return Case("pwr(V(a), -1)", -2.0);

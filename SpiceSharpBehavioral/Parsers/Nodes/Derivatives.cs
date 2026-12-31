@@ -84,7 +84,7 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
                         case NodeTypes.Pow:
                             return Combine(a, b,
                                 n1 => n1 * bn.Right * Node.Power(bn.Left, bn.Right - Node.One),
-                                n2 => n2 * Node.Function("log", bn.Left) * bn);
+                                n2 => n2 * Node.Function("log", Node.Function("abs", bn.Left)) * bn);
                         case NodeTypes.Modulo:
                             return Combine(a, b,
                                 n1 => n1,

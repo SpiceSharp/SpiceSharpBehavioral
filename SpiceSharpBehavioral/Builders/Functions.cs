@@ -9,6 +9,11 @@ namespace SpiceSharpBehavioral.Builders
     public static class HelperFunctions
     {
         /// <summary>
+        /// The difference between 1 and the next larger number that can be represented.
+        /// </summary>
+        private const double _epsilon = 2.220446049250313e-16;
+
+        /// <summary>
         /// Gets or sets a fudge factor for avoid edge cases (like division by 0).
         /// </summary>
         public static double FudgeFactor { get; set; } = 1e-32;
@@ -204,16 +209,40 @@ namespace SpiceSharpBehavioral.Builders
         public static Complex Atanh(Complex arg) => 0.5 * Log(SafeDivide(1 + arg, 1 - arg));
 
         /// <summary>
-        /// Raises a number to a power.
+        /// Raises a number to a power. A negative number can only be raised to a whole number, the result is
+        /// 0 for any other exponent. This is what ngspice does by default.
         /// </summary>
         /// <param name="left">The left argument.</param>
         /// <param name="right">The right argument.</param>
-        /// <returns></returns>
+        /// <returns>The result.</returns>
         public static double Pow(double left, double right)
         {
+            if (left < 0.0)
+            {
+                // Allow for rounding errors of a few units in the last place. The tolerance doesn't shrink
+                // below 1, such that it also holds for the exponent minus 1 that is used by derivatives.
+                double rounded = Math.Round(right);
+                if (Math.Abs(right - rounded) > 10 * _epsilon * Math.Max(1.0, Math.Abs(right)))
+                    return 0.0;
+                return Math.Pow(left, rounded);
+            }
             if (left.Equals(0.0) && right <= 0.0)
                 left += FudgeFactor;
             return Math.Pow(left, right);
+        }
+
+        /// <summary>
+        /// Raises a complex number to a power. Real arguments are treated the same way as
+        /// <see cref="Pow(double, double)"/>.
+        /// </summary>
+        /// <param name="left">The left argument.</param>
+        /// <param name="right">The right argument.</param>
+        /// <returns>The result.</returns>
+        public static Complex Pow(Complex left, Complex right)
+        {
+            if (left.Imaginary.Equals(0.0) && right.Imaginary.Equals(0.0))
+                return Pow(left.Real, right.Real);
+            return Complex.Pow(left, right);
         }
 
         /// <summary>

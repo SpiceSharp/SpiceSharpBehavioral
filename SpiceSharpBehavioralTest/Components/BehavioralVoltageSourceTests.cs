@@ -216,6 +216,9 @@ namespace SpiceSharpBehavioralTest.Components
                 yield return new TestCaseData("v(in)*!(v(in)>1)", 0.75, 0.0, 0.75);
                 yield return new TestCaseData("v(in)*!(v(in)>1)", 2.0, 0.0, 0.0);
                 yield return new TestCaseData("v(in)^-2", 2.0, 0.0, 0.25);
+                yield return new TestCaseData("v(in)^3", -2.0, 0.0, -8.0);
+                yield return new TestCaseData("v(in)^2.5", -2.0, 0.0, 0.0);
+                yield return new TestCaseData("pow(v(in),2.5)", -2.0, 0.0, 0.0);
 
                 // Voltages and currents that are passed to a function
                 yield return new TestCaseData("vr(in)", -2.0, 0.0, -2.0);
@@ -242,6 +245,10 @@ namespace SpiceSharpBehavioralTest.Components
                 yield return new TestCaseData("i(V1)*2", 0.0, 0.0, 1.0, 0.0, new Func<Complex, Complex>(s => 0.0));
                 yield return new TestCaseData("i(V1)*2", 0.0, 0.0, 0.0, 1.0, new Func<Complex, Complex>(s => -2.0));
                 yield return new TestCaseData("v(in)^2", 3.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 6.0)); // Gain is (v^2)' = 2*v
+                yield return new TestCaseData("v(in)^2", -3.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => -6.0));
+                yield return new TestCaseData("v(in)^3", -2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 12.0)); // Gain is (v^3)' = 3*v^2
+                yield return new TestCaseData("pow(v(in),2)", -3.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => -6.0));
+                yield return new TestCaseData("pow(v(in),3)", -2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 12.0));
                 yield return new TestCaseData("v(in)*i(V1)", 1.0, 2.0, 3.0, 4.0, new Func<Complex, Complex>(s => -10.0)); // Gain is 3.0
                 yield return new TestCaseData("10/v(in)", 2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => -2.5)); // Gain is (10/v)' = -10/v^2
                 yield return new TestCaseData("i(V1)/v(in)", 2.0, 1.0, 3.0, 4.0, new Func<Complex, Complex>(s => -1.25)); // d(i/v) = di/v - i*dv/v^2 = -4/2 - (-3)*1/4

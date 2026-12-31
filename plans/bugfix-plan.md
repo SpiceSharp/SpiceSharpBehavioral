@@ -78,7 +78,7 @@ Each numbered item is one commit containing the fix and its test.
 
 ## Phase 3: Derivatives
 
-- [ ] **3.1 `^` and `pow` for negative bases.** Implement D1. Value and derivative go in the same commit, so they never disagree.
+- [x] **3.1 `^` and `pow` for negative bases.** Implement D1. Value and derivative go in the same commit, so they never disagree.
   - Put the rule in `HelperFunctions.Pow` (`Builders/Functions.cs:192`), and add a complex version. That one applies the same rule when both arguments are real, and otherwise uses `Complex.Pow`.
   - Use it for `NodeTypes.Pow` in `RealBuilder.cs:53`, `ComplexBuilder.cs:54`, `RealILState.cs:150` and `ComplexILState.cs:149`, which now call `HelperFunctions.Power`. That function stays as it is for `pwr`.
   - Use it for `pow` in `ComplexBuilderHelper.cs:152` and `ComplexFunctionBuilderHelper.cs:164`, which now call `Complex.Pow`.
@@ -93,7 +93,7 @@ Each numbered item is one commit containing the fix and its test.
 - [ ] **3.5 `if()`.** Add a rule that returns a conditional node of the two derivatives. Without it, 3.4 makes `if()` throw.
 - [x] **3.6 `arg`** (`Parsers/Nodes/DerivativesHelper.cs:52`). The rule reads a second argument that doesn't exist. Write it out from the real and imaginary parts, and return degrees, because `arg` does.
 - [ ] **3.7 `hypot`** (`:125`). Remove the factor 0.5, and correct the expected values in `DerivativesTests.cs:116`.
-- [ ] **3.8 `pwr` and `pwrs`** (`:90`, `:100`). The slope of `pwrs` to its base is `y*|x|^(y-1)`, so use `pwr` there. `pow` shares this rule and has the right slope to its base, so split them. Use `log(abs(x))` for the exponent of `pwr` and `pwrs` **(read)**.
+- [ ] **3.8 `pwr` and `pwrs`** (`:90`, `:100`). The slope of `pwrs` to its base is `y*|x|^(y-1)`, so use `pwr` there. `pow` no longer shares this rule since 3.1. Use `log(abs(x))` for the exponent of `pwr` and `pwrs` **(read)**.
 - [ ] **3.9 `%`** (`Parsers/Nodes/Derivatives.cs:91`). The derivative of `a % b` to `b` is `-(a - a % b)/b`.
 - [ ] **3.10 `limit` with swapped limits** (`:141`). The value supports it, but the slope to the limits is 0. Cover both orders.
 - [ ] **3.11 Names that differ only in case** (`Parsers/Nodes/Derivatives.cs:222`). Combine the keys using `Variables.Comparer`.

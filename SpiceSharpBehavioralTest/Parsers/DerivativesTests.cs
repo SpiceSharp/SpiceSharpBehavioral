@@ -55,7 +55,7 @@ namespace SpiceSharpBehavioralTest.Parsers
                 yield return new TestCaseData(Node.Power(v1, v2), new Dictionary<VariableNode, Node>
                     {
                         { v1, v2 * Node.Power(v1, v2 - Node.One) },
-                        { v2, Node.Function("log", v1) * Node.Power(v1, v2) }
+                        { v2, Node.Function("log", Node.Function("abs", v1)) * Node.Power(v1, v2) }
                     }).SetName("{m}(v1^v2)");
                 yield return new TestCaseData(Node.Multiply(v1, v2), new Dictionary<VariableNode, Node>
                     {
@@ -94,6 +94,13 @@ namespace SpiceSharpBehavioralTest.Parsers
                 yield return new TestCaseData(
                     Node.Function("sqrt", v1), 
                     new Dictionary<VariableNode, Node> { { v1, 0.5 / Node.Function("sqrt", v1) } }).SetName("{m}(sqrt v1)");
+                yield return new TestCaseData(
+                    Node.Function("pow", v1, v2),
+                    new Dictionary<VariableNode, Node>
+                    {
+                        { v1, v2 * Node.Function("pow", v1, v2 - Node.One) },
+                        { v2, Node.Function("log", Node.Function("abs", v1)) * Node.Function("pow", v1, v2) }
+                    }).SetName("{m}(pow v1 v2)");
                 yield return new TestCaseData(
                     Node.Function("pwr", v1, v2),
                     new Dictionary<VariableNode, Node>

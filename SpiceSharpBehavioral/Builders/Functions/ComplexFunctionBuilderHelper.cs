@@ -168,7 +168,7 @@ namespace SpiceSharpBehavioral.Builders.Functions
         private static void Argument(IILState<Complex> ils, IReadOnlyList<Node> arguments) => ils.Call(HelperFunctions.Phase, arguments);
 
         // Two-argument functions
-        private static void Pow(IILState<Complex> ils, IReadOnlyList<Node> arguments) => ils.Call(Complex.Pow, arguments);
+        private static void Pow(IILState<Complex> ils, IReadOnlyList<Node> arguments) => ils.Call(HelperFunctions.Pow, arguments);
         private static void Pwr(IILState<Complex> ils, IReadOnlyList<Node> arguments) => ils.Call(HelperFunctions.Power, arguments);
         private static void Pwrs(IILState<Complex> ils, IReadOnlyList<Node> arguments) => ils.Call(HelperFunctions.Power2, arguments);
         private static void Min(IILState<Complex> ils, IReadOnlyList<Node> arguments) => ils.Call(HelperFunctions.Min, arguments);

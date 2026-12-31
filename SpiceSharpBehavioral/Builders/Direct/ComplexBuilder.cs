@@ -51,7 +51,7 @@ namespace SpiceSharpBehavioral.Builders.Direct
                         case NodeTypes.And: return Build(bn.Left).Real > 0.5 && Build(bn.Right).Real > 0.5 ? 1.0 : 0.0;
                         case NodeTypes.Or: return Build(bn.Left).Real > 0.5 || Build(bn.Right).Real > 0.5 ? 1.0 : 0.0;
                         case NodeTypes.Xor: return Build(bn.Left).Real > 0.5 ^ Build(bn.Right).Real > 0.5 ? 1.0 : 0.0;
-                        case NodeTypes.Pow: return HelperFunctions.Power(Build(bn.Left), Build(bn.Right));
+                        case NodeTypes.Pow: return HelperFunctions.Pow(Build(bn.Left), Build(bn.Right));
                     }
                     break;
 

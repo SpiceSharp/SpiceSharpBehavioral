@@ -149,7 +149,7 @@ namespace SpiceSharpBehavioral.Builders.Direct
         }
 
         // Two-argument functions
-        private static Complex Pow(Complex[] args) { args.Check(2); return Complex.Pow(args[0], args[1]); }
+        private static Complex Pow(Complex[] args) { args.Check(2); return HelperFunctions.Pow(args[0], args[1]); }
         private static Complex Pwr(Complex[] args) { args.Check(2); return HelperFunctions.Power(args[0], args[1]); }
         private static Complex Pwrs(Complex[] args) { args.Check(2); return HelperFunctions.Power2(args[0], args[1]); }
         private static Complex Min(Complex[] args) { args.Check(2); return Math.Min(args[0].Real, args[1].Real); }
