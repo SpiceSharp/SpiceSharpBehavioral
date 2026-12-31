@@ -90,7 +90,8 @@ namespace SpiceSharpBehavioral.Parsers
                         case 'k':
                         case 'K': value *= 1.0e3; index++; break;
                         case 'u':
-                        case 'µ':
+                        case '\u00b5': // Micro sign
+                        case '\u03bc': // Greek letter mu
                         case 'U': value /= 1.0e6; index++; break;
                         case 'n':
                         case 'N': value /= 1.0e9; index++; break;

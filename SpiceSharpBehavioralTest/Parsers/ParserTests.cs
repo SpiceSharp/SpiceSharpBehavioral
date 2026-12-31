@@ -42,6 +42,10 @@ namespace SpiceSharpBehavioralTest.Parsers
                 yield return new TestCaseData("8.3k", Node.Constant(8.3e3)).SetName("{m}(8.3k)"); // Kilo
                 yield return new TestCaseData("2.9m", Node.Constant(2.9e-3)).SetName("{m}(2.9m)"); // Milli
                 yield return new TestCaseData("1u", Node.Constant(1e-6)).SetName("{m}(1u)"); // Micro
+                yield return new TestCaseData("1\u00b5", Node.Constant(1e-6)).SetName("{m}(1[U+00B5])"); // Micro with the micro sign
+                yield return new TestCaseData("1\u03bc", Node.Constant(1e-6)).SetName("{m}(1[U+03BC])"); // Micro with the Greek letter mu
+                yield return new TestCaseData("2.5\u00b5F", Node.Constant(2.5e-6)).SetName("{m}(2.5[U+00B5]F)"); // Micro sign with a unit
+                yield return new TestCaseData("2.5\u03bcF", Node.Constant(2.5e-6)).SetName("{m}(2.5[U+03BC]F)"); // Greek letter mu with a unit
                 yield return new TestCaseData("0.2n", Node.Constant(0.2e-9)).SetName("{m}(0.2n)"); // Nano
                 yield return new TestCaseData("2.22p", Node.Constant(2.22E-12)).SetName("{m}(2.22p)"); // Pico - the rounding-off error is due to the multiplication 2.22 * 1e-12.
                 yield return new TestCaseData("3.78f", Node.Constant(3.78e-15)).SetName("{m}(3.78f)"); // Femto
@@ -54,6 +58,7 @@ namespace SpiceSharpBehavioralTest.Parsers
             get
             {
                 yield return new TestCaseData("1+1", Node.Add(1.0, 1.0)).SetName("{m}(1 + 1)"); // Simple addition
+                yield return new TestCaseData("2\u00b5*3\u03bc", Node.Multiply(2e-6, 3e-6)).SetName("{m}(2[U+00B5]*3[U+03BC])"); // Micro inside an expression
                 yield return new TestCaseData("5 % 2", Node.Modulo(5.0, 2.0)).SetName("{m}(5 % 2)"); // Modulo with spaces
                 yield return new TestCaseData("2*3+4*5", Node.Add(Node.Multiply(2.0, 3.0), Node.Multiply(4.0, 5.0))).SetName("{m}(2 * 3 + 4 * 5)"); // Multiplication precedence
                 yield return new TestCaseData("4*5/3", Node.Divide(Node.Multiply(4.0, 5.0), 3.0)).SetName("{m}(4 * 5 / 3)"); // Chaining multiplications

@@ -92,6 +92,10 @@ namespace SpiceSharpBehavioralTest.Parsers
                 yield return new TestCaseData("2.e2A");
                 yield return new TestCaseData("2e3");
                 yield return new TestCaseData(".2");
+                yield return new TestCaseData("1\u00b5").SetName("{m}(1[U+00B5])"); // Micro sign
+                yield return new TestCaseData("1\u03bc").SetName("{m}(1[U+03BC])"); // Greek letter mu
+                yield return new TestCaseData("2.5\u00b5F").SetName("{m}(2.5[U+00B5]F)"); // Micro sign with a unit
+                yield return new TestCaseData("2.5\u03bcF").SetName("{m}(2.5[U+03BC]F)"); // Greek letter mu with a unit
             }
         }
         public static IEnumerable<TestCaseData> Identifiers
