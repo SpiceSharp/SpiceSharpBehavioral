@@ -105,7 +105,7 @@ Each numbered item is one commit containing the fix and its test.
 - [x] **4.1 `ddt()` in AC** (`InitializeParameters` and `Load` in the voltage and current source `Frequency.cs`, and in the resistor's **(read)**). Recalculate the contributions for each frequency point, as the capacitor does.
   Test: `ddt(V(a))` against `j*2*pi*f`.
 - [x] **4.2 `ddt` and `idt` themselves in AC** (`Components/BehavioralSources/BuilderHelper.cs:200`). `V(a)*ddt(V(a))` throws because only the slopes are defined. Use the operating point value, which is 0 for both. `idt` is **(read)**.
-- [ ] **4.3 AC properties that are always 0.** Compute `ComplexCurrent` in the current source from its contributions, and `ComplexVoltage` in the resistor from its nodes. The powers then follow. `I(...)` of a behavioral current source in AC should be fixed by this too **(read)**.
+- [x] **4.3 AC properties that are always 0.** Compute `ComplexCurrent` in the current source from its contributions, and `ComplexVoltage` in the resistor from its nodes. The powers then follow. This doesn't fix `I(...)` of a behavioral current source in AC, see 4.11.
 - [ ] **4.4 Second-order Laplace numerators in transient** (`Components/LaplaceSources/Time.cs:96`). Use `_dNumerator[i]`.
   Test: `s^2` high-pass against two first-order stages in cascade.
 - [ ] **4.5 Laplace delay.** Implement D2.
@@ -116,6 +116,8 @@ Each numbered item is one commit containing the fix and its test.
   Test: a circuit whose only DC path runs through the resistor.
 - [ ] **4.9 Repeated parsing** (`Components/BehavioralSources/Parameters.cs:56`). Clear `_isDirty` after parsing.
 - [ ] **4.10 Check `idt_slope` in DC** (`Components/BehavioralSources/BuilderHelper.cs:93`, `:124`) **(read)**. It returns `1e12` in one case and `1e-12` in the other. Find out which is intended before changing anything.
+- [ ] **4.11 `I(...)` in AC of a component without a branch current** (`.Where(d => state.Map.Contains(d.Variable))` in the `Frequency.cs` of the four behavioral components). The current of an independent or behavioral current source, or of a resistor, isn't a variable of the solver, so its contribution is left out and the gain is always 0. The operating point is right, because it iterates.
+  Test: the AC gain of `3*I(I1)`, `3*I(B1)` and `3*I(R1)`, with a behavioral current source as `B1`.
 
 ## Phase 5: Documentation and package
 

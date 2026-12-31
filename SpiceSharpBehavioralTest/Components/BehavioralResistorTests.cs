@@ -57,8 +57,22 @@ namespace SpiceSharpBehavioralTest.Components
                 new BehavioralResistor("R2", "out", "0", "1k"));
             var ac = new AC("ac", new DecadeSweep(1, 1e3, 2));
 
+            // Both resistors have the same voltage and current
+            var refVoltage = new ComplexPropertyExport(ac, "R1", "v");
+            var actVoltage = new ComplexPropertyExport(ac, "R2", "v");
+            var refCurrent = new ComplexPropertyExport(ac, "R1", "i");
+            var actCurrent = new ComplexPropertyExport(ac, "R2", "i");
+            var refPower = new ComplexPropertyExport(ac, "R1", "p");
+            var actPower = new ComplexPropertyExport(ac, "R2", "p");
+
             foreach (int _ in ac.Run(ckt, AC.ExportSmallSignal))
             {
+                Assert.That(actVoltage.Value.Real, Is.EqualTo(0.5).Within(1e-9));
+                Assert.That((actVoltage.Value - refVoltage.Value).Magnitude, Is.LessThan(1e-9));
+                Assert.That((actCurrent.Value - refCurrent.Value).Magnitude, Is.LessThan(1e-12));
+                Assert.That(actPower.Value.Real, Is.EqualTo(0.25e-3).Within(1e-12));
+                Assert.That((actPower.Value - refPower.Value).Magnitude, Is.LessThan(1e-12));
+
                 var output = ac.GetComplexVoltage("out");
                 Assert.That(output.Real, Is.EqualTo(0.5).Within(1e-9));
                 Assert.That(output.Imaginary, Is.EqualTo(0.0).Within(1e-9));

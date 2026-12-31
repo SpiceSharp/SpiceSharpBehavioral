@@ -46,7 +46,7 @@ namespace SpiceSharp.Components.BehavioralResistorBehaviors
         /// The complex voltage.
         /// </value>
         [ParameterName("v"), ParameterName("v_c"), ParameterInfo("The complex voltage", Units = "V")]
-        public Complex ComplexVoltage { get; private set; }
+        public Complex ComplexVoltage => _variables.Positive.Value - _variables.Negative.Value;
 
         /// <summary>
         /// Gets the complex current.

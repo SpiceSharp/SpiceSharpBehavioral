@@ -33,7 +33,7 @@ namespace SpiceSharp.Components.BehavioralCurrentSourceBehaviors
         /// The complex current.
         /// </value>
         [ParameterName("i"), ParameterName("i_c"), ParameterInfo("The complex current", Units = "A")]
-        public Complex ComplexCurrent { get; private set; }
+        public Complex ComplexCurrent => _contributions.Current;
 
         /// <summary>
         /// Gets the complex voltage.

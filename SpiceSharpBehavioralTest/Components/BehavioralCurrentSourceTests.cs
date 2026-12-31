@@ -153,7 +153,7 @@ namespace SpiceSharpBehavioralTest.Components
         public void When_CapacitorAC_Expect_Reference()
         {
             var ckt = new Circuit(
-                new VoltageSource("V1", "in", "0", new Sine(0, 1, 100)),
+                new VoltageSource("V1", "in", "0", new Sine(0, 1, 100)).SetParameter("acmag", 1.0),
                 new Capacitor("C1", "in", "0", 1e-6),
                 new BehavioralCurrentSource("C2", "in", "0", "1u*ddt(V(in))"));
             var ac = new AC("tran", new DecadeSweep(1, 1e6, 2));
@@ -168,6 +168,45 @@ namespace SpiceSharpBehavioralTest.Components
                 Assert.That(a.Real, Is.EqualTo(r.Real).Within(1e-12));
                 Assert.That(a.Imaginary, Is.EqualTo(r.Imaginary).Within(1e-12));
             }
+        }
+
+        [Test]
+        public void When_PropertiesAC_Expect_Reference()
+        {
+            // The behavioral source has the same gain as the voltage-controlled current source
+            var ckt = new Circuit(
+                new VoltageSource("V1", "in", "0", 3.0).SetParameter("acmag", 1.0),
+                new Resistor("R1", "in", "ctrl", 1e3),
+                new Capacitor("C1", "ctrl", "0", 1e-6),
+                new VoltageControlledCurrentSource("G1", "0", "ref", "ctrl", "0", 6.0),
+                new Resistor("R2", "ref", "0", 2.0),
+                new BehavioralCurrentSource("B1", "0", "out", "V(ctrl)^2"),
+                new Resistor("R3", "out", "0", 2.0));
+            var ac = new AC("ac", new DecadeSweep(1, 1e4, 2));
+
+            var refCurrent = new ComplexPropertyExport(ac, "G1", "i");
+            var actCurrent = new ComplexPropertyExport(ac, "B1", "i");
+            var refVoltage = new ComplexPropertyExport(ac, "G1", "v");
+            var actVoltage = new ComplexPropertyExport(ac, "B1", "v");
+            var actPower = new ComplexPropertyExport(ac, "B1", "p");
+
+            foreach (int _ in ac.Run(ckt, AC.ExportSmallSignal))
+            {
+                var laplace = new Complex(0.0, ac.Frequency * 2.0 * Math.PI);
+                var current = 6.0 / (1.0 + 1e-3 * laplace);
+                AssertComplex(actCurrent.Value, current);
+                AssertComplex(actCurrent.Value, refCurrent.Value);
+                AssertComplex(actVoltage.Value, refVoltage.Value);
+
+                // The source delivers the power that the load resistor dissipates
+                AssertComplex(actPower.Value, 2.0 * current * Complex.Conjugate(current));
+            }
+        }
+
+        private static void AssertComplex(Complex actual, Complex expected)
+        {
+            Assert.That(actual.Real, Is.EqualTo(expected.Real).Within(1e-9));
+            Assert.That(actual.Imaginary, Is.EqualTo(expected.Imaginary).Within(1e-9));
         }
 
         public static IEnumerable<TestCaseData> Op
