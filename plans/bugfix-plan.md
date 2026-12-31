@@ -90,7 +90,7 @@ Each numbered item is one commit containing the fix and its test.
 - [x] **3.3 Derivatives that really are zero** (`Apply` and `Combine` in `Parsers/Nodes/Derivatives.cs`). Leave out `null` results instead of storing them, and return `null` when nothing remains.
   Test: `0*V(a)`.
 - [ ] **3.4 Chain rule** (`Parsers/Nodes/Derivatives.cs:177`). Replace `break` with `continue`. Functions with a variable in a later argument, such as `pwl` with a variable point, will then report a missing derivative function instead of silently using 0.
-- [ ] **3.5 `if()`.** Add a rule that returns a conditional node of the two derivatives. Without it, 3.4 makes `if()` throw.
+- [x] **3.5 `if()`.** Add a rule that returns a conditional node of the two derivatives. Without it, 3.4 makes `if()` throw.
 - [x] **3.6 `arg`** (`Parsers/Nodes/DerivativesHelper.cs:52`). The rule reads a second argument that doesn't exist. Write it out from the real and imaginary parts, and return degrees, because `arg` does.
 - [ ] **3.7 `hypot`** (`:125`). Remove the factor 0.5, and correct the expected values in `DerivativesTests.cs:116`.
 - [ ] **3.8 `pwr` and `pwrs`** (`:90`, `:100`). The slope of `pwrs` to its base is `y*|x|^(y-1)`, so use `pwr` there. `pow` no longer shares this rule since 3.1. Use `log(abs(x))` for the exponent of `pwr` and `pwrs` **(read)**.

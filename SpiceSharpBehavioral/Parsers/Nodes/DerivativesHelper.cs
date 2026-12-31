@@ -45,6 +45,7 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
             { "square", (f, da) => Node.Two * da.Check(1)[0] * f.Arguments[0] },
             { "ddt", (f, da) => Node.Function("ddt_slope", new[] { da.Check(1)[0] }) },
             { "idt", (f, da) => Node.Function("idt_slope", new[] { da.Check(1)[0] }) },
+            { "if", If },
             { "limit", Limit },
             { "db", (f, da) => Node.Constant(8.68588963807) * da.Check(1)[0] / f.Arguments[0] },
             { "real", (f, da) => Node.Function("real", da.Check(1)[0]) },
@@ -84,6 +85,15 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
             dargs.Check(2);
             Node result = Node.Conditional(Node.GreaterThan(f.Arguments[0], f.Arguments[1]), dargs[0] ?? Node.Zero, dargs[1] ?? Node.Zero);
             return result;
+        }
+        private static Node If(FunctionNode f, IReadOnlyList<Node> dargs)
+        {
+            dargs.Check(3);
+
+            // The condition only selects a branch, so its own derivative isn't used
+            if (dargs[1] == null && dargs[2] == null)
+                return null;
+            return Node.Conditional(f.Arguments[0], dargs[1] ?? Node.Zero, dargs[2] ?? Node.Zero);
         }
         private static Node DAsin(FunctionNode f, IReadOnlyList<Node> dargs) => dargs.Check(1)[0] / Node.Function("sqrt", Node.One - Node.Power(f.Arguments[0], Node.Two));
         private static Node DAtan(FunctionNode f, IReadOnlyList<Node> dargs) =>  dargs.Check(1)[0] / (Node.One + Node.Power(f.Arguments[0], Node.Two));

@@ -114,6 +114,8 @@ namespace SpiceSharpBehavioralTest.Parsers
         [TestCase("cos(0*V(a))")]
         [TestCase("cos(0/V(a))")]
         [TestCase("V(a)>0 ? 0*V(a) : 1")]
+        [TestCase("if(V(a)>0, 1, 2)")]
+        [TestCase("if(V(a), 1, 2)")]
         public void When_DeriveZero_Expect_Null(string expression)
         {
             var node = Parser.Parse(Lexer.FromString(expression));
@@ -316,6 +318,14 @@ namespace SpiceSharpBehavioralTest.Parsers
                 yield return Case("atan2(V(a), V(b))", -1.0, -2.0);
                 yield return Case("atan2(V(a), 2)", -1.0);
                 yield return Case("atan2(2, V(a))", -1.0);
+
+                // Both branches
+                yield return Case("if(V(a)>V(b), 3*V(a), V(b)^2)", 2.0, 1.0);
+                yield return Case("if(V(a)>V(b), 3*V(a), V(b)^2)", 1.0, 2.0);
+                yield return Case("if(V(a)>0, V(a)^2, 1)", 1.3);
+                yield return Case("if(V(a)>0, V(a)^2, 1)", -1.3);
+                yield return Case("if(V(a), 2*V(a), 3*V(a))", 0.8); // The threshold is 0.5
+                yield return Case("if(V(a), 2*V(a), 3*V(a))", 0.2);
 
                 // Below, between and above the limits
                 yield return Case("limit(V(a), V(b), V(c))", -3.0, -2.0, 1.0);

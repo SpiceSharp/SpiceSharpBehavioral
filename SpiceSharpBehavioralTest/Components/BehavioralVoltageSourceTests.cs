@@ -253,6 +253,8 @@ namespace SpiceSharpBehavioralTest.Components
                 yield return new TestCaseData("v(in)^3", -2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 12.0)); // Gain is (v^3)' = 3*v^2
                 yield return new TestCaseData("pow(v(in),2)", -3.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => -6.0));
                 yield return new TestCaseData("pow(v(in),3)", -2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 12.0));
+                yield return new TestCaseData("if(v(in)>1,3*v(in),v(in))", 2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 3.0));
+                yield return new TestCaseData("if(v(in)>1,3*v(in),v(in))", 0.5, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 1.0));
                 yield return new TestCaseData("v(in)*i(V1)", 1.0, 2.0, 3.0, 4.0, new Func<Complex, Complex>(s => -10.0)); // Gain is 3.0
                 yield return new TestCaseData("10/v(in)", 2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => -2.5)); // Gain is (10/v)' = -10/v^2
                 yield return new TestCaseData("i(V1)/v(in)", 2.0, 1.0, 3.0, 4.0, new Func<Complex, Complex>(s => -1.25)); // d(i/v) = di/v - i*dv/v^2 = -4/2 - (-3)*1/4
