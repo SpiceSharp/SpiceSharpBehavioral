@@ -201,7 +201,14 @@ namespace SpiceSharp.Components.BehavioralSources
                 {
                     if (!args.Created)
                     {
-                        if (comparer.Equals("ddt_slope", args.Function.Name))
+                        // The values are those of the operating point, which are 0 for both
+                        if (comparer.Equals("ddt", args.Function.Name) || comparer.Equals("idt", args.Function.Name))
+                        {
+                            args.ILState.Push(new Complex());
+                            args.Created = true;
+                        }
+                        // Take care of the derivatives
+                        else if (comparer.Equals("ddt_slope", args.Function.Name))
                         {
                             args.ILState.Call(value => value * cplxState.Laplace, args.Function.Arguments);
                             args.Created = true;

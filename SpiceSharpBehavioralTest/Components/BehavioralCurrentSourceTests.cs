@@ -225,6 +225,12 @@ namespace SpiceSharpBehavioralTest.Components
                 yield return new TestCaseData("ddt(v(in))", 2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => s));
                 yield return new TestCaseData("v(in)+1m*ddt(v(in))", 2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 1.0 + 1e-3 * s));
                 yield return new TestCaseData("idt(v(in))", 0.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 1.0 / s));
+
+                // The values of the derivative and integral are 0 at the operating point
+                yield return new TestCaseData("v(in)*ddt(v(in))", 2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 2.0 * s));
+                yield return new TestCaseData("v(in)*idt(v(in))", 2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 2.0 / s));
+                yield return new TestCaseData("exp(ddt(v(in)))", 2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => s)); // Gain is exp(0)*s
+                yield return new TestCaseData("exp(idt(v(in)))", 2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 1.0 / s)); // Gain is exp(0)/s
             }
         }
         public static IEnumerable<TestCaseData> ImpedanceOp
