@@ -86,10 +86,11 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
                                 n1 => n1 * bn.Right * Node.Power(bn.Left, bn.Right - Node.One),
                                 n2 => n2 * Node.Function("log", Node.Function("abs", bn.Left)) * bn);
                         case NodeTypes.Modulo:
+                            // a % b = a - n * b, where n = (a - a % b) / b is a whole number
                             return Combine(a, b,
                                 n1 => n1,
-                                n2 => n2 * -bn,
-                                (n1, n2) => n1 - n2 * bn);
+                                n2 => n2 * -((bn.Left - bn) / bn.Right),
+                                (n1, n2) => n1 - n2 * ((bn.Left - bn) / bn.Right));
                     }
                     break;
 

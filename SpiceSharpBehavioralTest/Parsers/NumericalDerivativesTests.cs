@@ -226,6 +226,17 @@ namespace SpiceSharpBehavioralTest.Parsers
 
                 // The value is 0 around a fractional exponent
                 yield return Case("V(a)^V(b)", -2.0, 1.5);
+
+                // The remainder has the sign of the left argument
+                yield return Case("V(a)%V(b)", 7.3, 2.0);
+                yield return Case("V(a)%V(b)", 7.3, -2.0);
+                yield return Case("V(a)%V(b)", -7.3, 2.0);
+                yield return Case("V(a)%V(b)", -7.3, -2.0);
+                yield return Case("V(a)%V(b)", 1.3, 2.0); // The value is V(a) if it is smaller than V(b)
+                yield return Case("V(a)%2", 7.3);
+                yield return Case("7.3%V(a)", 2.0);
+                yield return Case("7.3%(1-2*V(a))", -0.5);
+                yield return Case("(5*V(a))%(1+V(a))", 1.3); // Both arguments depend on the variable
             }
         }
 

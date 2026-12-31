@@ -87,6 +87,11 @@ namespace SpiceSharpBehavioralTest.Parsers
                     {
                         { v1, -(Node.Constant(5) * Node.Two) / Node.Power(Node.Two * v1, Node.Two) }
                     }).SetName("{m}(5/(2*v1))");
+                yield return new TestCaseData(Node.Modulo(v1, v2), new Dictionary<VariableNode, Node>
+                    {
+                        { v1, Node.One },
+                        { v2, -((v1 - Node.Modulo(v1, v2)) / v2) }
+                    }).SetName("{m}(v1%v2)");
                 yield return new TestCaseData(
                     Node.Function("abs", v1),
                     new Dictionary<VariableNode, Node> { { v1, Node.Function("sgn", v1) } }).SetName("{m}(abs v1)");
