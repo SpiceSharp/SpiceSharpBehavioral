@@ -132,5 +132,48 @@ namespace SpiceSharpBehavioralTest.Components
                 Assert.That(refExport.Value, Is.EqualTo(-0.00316228).Within(1e-8));
             }
         }
+
+        [Test]
+        public void When_OnlyDCPath_Expect_NoValidationError()
+        {
+            // The capacitor doesn't conduct in DC, so only the resistor gives "out" a DC path to ground
+            var ckt = new Circuit(
+                new VoltageSource("V1", "in", "0", 2.0),
+                new BehavioralResistor("R1", "in", "out", "1k"),
+                new Capacitor("C1", "out", "0", 1e-9));
+            var op = new OP("op");
+
+            foreach (int _ in op.Run(ckt, OP.ExportOperatingPoint))
+                Assert.That(op.GetVoltage("out"), Is.EqualTo(2.0).Within(1e-9));
+        }
+
+        [Test]
+        public void When_CurrentSourceLoad_Expect_NoValidationError()
+        {
+            // A current source doesn't give "out" a DC path to ground either
+            var ckt = new Circuit(
+                new CurrentSource("I1", "0", "out", 1e-3),
+                new BehavioralResistor("R1", "out", "0", "1k"));
+            var op = new OP("op");
+
+            foreach (int _ in op.Run(ckt, OP.ExportOperatingPoint))
+                Assert.That(op.GetVoltage("out"), Is.EqualTo(1.0).Within(1e-9));
+        }
+
+        [Test]
+        public void When_ControlNodeFloating_Expect_ValidationError()
+        {
+            // The resistor only conducts between its own nodes, and not to the nodes in its expression
+            var ckt = new Circuit(
+                new VoltageSource("V1", "in", "0", 2.0),
+                new BehavioralResistor("R1", "in", "0", "1k+V(ctrl)"),
+                new Capacitor("C1", "ctrl", "0", 1e-9));
+            var op = new OP("op");
+
+            Assert.Throws<ValidationFailedException>(() =>
+            {
+                foreach (int _ in op.Run(ckt, OP.ExportOperatingPoint)) { }
+            });
+        }
     }
 }
