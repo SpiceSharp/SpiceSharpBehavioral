@@ -71,7 +71,7 @@ Each numbered item is one commit containing the fix and its test.
 - [x] **2.3 `&&` swallows a character** (`Parsers/Lexer.cs:147`). Remove the extra `Continue()`.
   Test: `1&&2`, `1&&23`, and a single `&` at the end of an expression.
 - [x] **2.4 Logical not.** Handle `TokenType.Bang` in `ParseUnary`.
-- [ ] **2.5 Signed exponents.** Let the right side of `^` accept a sign, so `2^-1` parses. `-2^2` must stay `-(2^2)`.
+- [x] **2.5 Signed exponents.** Let the right side of `^` accept a sign, so `2^-1` parses. `-2^2` must stay `-(2^2)`.
 - [ ] **2.6 Properties, `@name[property]`** (`Parsers/Parser.cs:315`). Move to the next token before checking for `]`, and consume the `]`. This only fixes parsing: no builder evaluates property nodes yet, and that is outside this plan.
 - [ ] **2.7 `µ` as a unit prefix.** Accept it after a number in the lexer. Accept both Unicode characters (U+00B5 and U+03BC) there and in `SpiceHelper.ParseNumber`.
 - [ ] **2.8 `SpiceHelper.m()` and `SpiceHelper.T()`** (`Parsers/SpiceHelper.cs:167`, `:196`). Change the factors to `1e-3` and `1e12`.

@@ -200,7 +200,9 @@ namespace SpiceSharpBehavioral.Parsers
             if (lexer.Type == TokenType.Power)
             {
                 lexer.Next();
-                var right = ParsePower(lexer);
+
+                // The exponent can have its own unary operators. This also keeps the power right-associative.
+                var right = ParseUnary(lexer);
                 result = Node.Power(result, right);
             }
             return result;

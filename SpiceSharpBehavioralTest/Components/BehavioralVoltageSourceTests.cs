@@ -215,6 +215,7 @@ namespace SpiceSharpBehavioralTest.Components
                 yield return new TestCaseData("v(in)*i(V1)", 2.0, 3.0, -6.0);
                 yield return new TestCaseData("v(in)*!(v(in)>1)", 0.75, 0.0, 0.75);
                 yield return new TestCaseData("v(in)*!(v(in)>1)", 2.0, 0.0, 0.0);
+                yield return new TestCaseData("v(in)^-2", 2.0, 0.0, 0.25);
 
                 // Voltages and currents that are passed to a function
                 yield return new TestCaseData("vr(in)", -2.0, 0.0, -2.0);

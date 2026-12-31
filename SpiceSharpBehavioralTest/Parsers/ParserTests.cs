@@ -47,6 +47,15 @@ namespace SpiceSharpBehavioralTest.Parsers
                 yield return new TestCaseData("4*5/3", Node.Divide(Node.Multiply(4.0, 5.0), 3.0)).SetName("{m}(4 * 5 / 3)"); // Chaining multiplications
                 yield return new TestCaseData("5+--3", Node.Add(5.0, Node.Minus(Node.Minus(3.0)))).SetName("{m}(5 + --3)"); // Right-associative unary operator
                 yield return new TestCaseData("3^2", Node.Power(3.0, 2.0)).SetName("{m}(3^2)"); // Power
+                yield return new TestCaseData("2^-1", Node.Power(2.0, Node.Minus(1.0))).SetName("{m}(2^-1)"); // Negative exponent
+                yield return new TestCaseData("2^+1", Node.Power(2.0, Node.Plus(1.0))).SetName("{m}(2^+1)"); // Exponent with a plus sign
+                yield return new TestCaseData("2^--1", Node.Power(2.0, Node.Minus(Node.Minus(1.0)))).SetName("{m}(2^--1)"); // Exponent with multiple signs
+                yield return new TestCaseData("-2^2", Node.Minus(Node.Power(2.0, 2.0))).SetName("{m}(-2^2)"); // The base doesn't include the sign
+                yield return new TestCaseData("-2^-2", Node.Minus(Node.Power(2.0, Node.Minus(2.0)))).SetName("{m}(-2^-2)"); // Signs on both sides
+                yield return new TestCaseData("2^3^2", Node.Power(2.0, Node.Power(3.0, 2.0))).SetName("{m}(2^3^2)"); // Power is right-associative
+                yield return new TestCaseData("2^-3^2", Node.Power(2.0, Node.Minus(Node.Power(3.0, 2.0)))).SetName("{m}(2^-3^2)"); // Power is right-associative with a sign
+                yield return new TestCaseData("2^-1*3", Node.Multiply(Node.Power(2.0, Node.Minus(1.0)), 3.0)).SetName("{m}(2^-1*3)"); // The exponent doesn't include the multiplication
+                yield return new TestCaseData("2^-1+3", Node.Add(Node.Power(2.0, Node.Minus(1.0)), 3.0)).SetName("{m}(2^-1+3)"); // The exponent doesn't include the addition
                 yield return new TestCaseData("1&&2", Node.And(1.0, 2.0)).SetName("{m}(1&&2)"); // Logical and without spaces
                 yield return new TestCaseData("1&&23", Node.And(1.0, 23.0)).SetName("{m}(1&&23)"); // Logical and with multiple digits
                 yield return new TestCaseData("!1", Node.Not(1.0)).SetName("{m}(!1)"); // Logical not
