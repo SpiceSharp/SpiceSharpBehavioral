@@ -1,20 +1,32 @@
 ﻿using SpiceSharp.Components.CommonBehaviors;
 using SpiceSharp.Simulations;
 using SpiceSharp.Algebra;
+using SpiceSharp.Attributes;
 
 namespace SpiceSharp.Components.LaplaceCurrentControlledCurrentSourceBehaviors
 {
     /// <summary>
     /// The time-dependent behavior for a <see cref="LaplaceCurrentControlledCurrentSource"/>.
     /// </summary>
-    public class Time : LaplaceBehaviors.Time
+    [GeneratedParameters]
+    public partial class Time : LaplaceBehaviors.Time
     {
         private readonly OnePort<double> _variables;
         private readonly ElementSet<double> _elements;
         private readonly IVariable<double> _control;
+        private double _dydu, _offset;
 
         /// <inheritdoc/>
         protected override double Input => _control.Value;
+
+        /// <summary>
+        /// Gets the current.
+        /// </summary>
+        /// <value>
+        /// The current.
+        /// </value>
+        [ParameterName("i"), ParameterName("c"), ParameterInfo("Instantaneous current", Units = "A")]
+        public double Current => _dydu * _control.Value + _offset;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Time"/> class.
@@ -46,6 +58,8 @@ namespace SpiceSharp.Components.LaplaceCurrentControlledCurrentSourceBehaviors
         protected override void Load(double dydu, double fy)
         {
             fy -= dydu * _control.Value;
+            _dydu = dydu;
+            _offset = fy;
             _elements.Add(dydu, -dydu, -fy, fy);
         }
     }

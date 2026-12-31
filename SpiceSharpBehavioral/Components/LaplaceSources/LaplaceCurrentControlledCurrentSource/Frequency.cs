@@ -1,4 +1,6 @@
 ﻿using SpiceSharp.Algebra;
+using SpiceSharp.Attributes;
+using SpiceSharp.Components.BehavioralSources;
 using SpiceSharp.Components.CommonBehaviors;
 using SpiceSharp.Simulations;
 using System.Numerics;
@@ -8,7 +10,9 @@ namespace SpiceSharp.Components.LaplaceCurrentControlledCurrentSourceBehaviors
     /// <summary>
     /// A frequency behavior for a <see cref="LaplaceCurrentControlledCurrentSource"/>.
     /// </summary>
-    public class Frequency : LaplaceBehaviors.Frequency
+    [GeneratedParameters]
+    public partial class Frequency : LaplaceBehaviors.Frequency,
+        ILinearCurrentBehavior
     {
         private readonly ElementSet<double> _dblElements;
         private readonly ElementSet<Complex> _cplxElements;
@@ -16,6 +20,30 @@ namespace SpiceSharp.Components.LaplaceCurrentControlledCurrentSourceBehaviors
         private readonly IVariable<Complex> _cplxControl;
         private readonly OnePort<double> _dblVariables;
         private readonly OnePort<Complex> _cplxVariables;
+        private double _dblDydu;
+        private Complex _cplxDydu;
+
+        /// <summary>
+        /// Gets the current.
+        /// </summary>
+        /// <value>
+        /// The current.
+        /// </value>
+        [ParameterName("i"), ParameterName("c"), ParameterInfo("Instantaneous current", Units = "A")]
+        public double Current => _dblDydu * _dblControl.Value;
+
+        /// <summary>
+        /// Gets the complex current.
+        /// </summary>
+        /// <value>
+        /// The complex current.
+        /// </value>
+        [ParameterName("i"), ParameterName("i_c"), ParameterInfo("The complex current", Units = "A")]
+        public Complex ComplexCurrent => _cplxDydu * _cplxControl.Value;
+
+        /// <inheritdoc/>
+        LinearCurrent ILinearCurrentBehavior.LinearCurrent => new(null,
+            (_cplxControl, () => GetTransfer()));
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Frequency"/> class.
@@ -46,12 +74,14 @@ namespace SpiceSharp.Components.LaplaceCurrentControlledCurrentSourceBehaviors
         /// <inheritdoc/>
         protected override void Load(Complex dydu)
         {
+            _cplxDydu = dydu;
             _cplxElements.Add(dydu, -dydu);
         }
 
         /// <inheritdoc/>
         protected override void Load(double dydu)
         {
+            _dblDydu = dydu;
             _dblElements.Add(dydu, -dydu);
         }
     }

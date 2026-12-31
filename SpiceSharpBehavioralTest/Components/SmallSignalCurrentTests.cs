@@ -64,6 +64,12 @@ namespace SpiceSharpBehavioralTest.Components
                 new LaplaceVoltageControlledCurrentSource("X", "x", n, "in", "0", new[] { 0.3 }, new[] { 1.0, 1e-4 }),
                 new Resistor("Rx", "in", "x", 10.0)
             })).SetArgDisplayNames("LaplaceVoltageControlledCurrentSource");
+            yield return new TestCaseData((Func<string, IEntity[]>)(n => new IEntity[]
+            {
+                new LaplaceCurrentControlledCurrentSource("X", "x", n, "Vin", new[] { 0.3 }, new[] { 1.0, 1e-4 }),
+                new Resistor("Rx", "in", "x", 10.0),
+                new Resistor("Rin", "in", "0", 1.0)
+            })).SetArgDisplayNames("LaplaceCurrentControlledCurrentSource");
         }
 
         /// <summary>

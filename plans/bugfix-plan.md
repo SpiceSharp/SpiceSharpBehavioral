@@ -128,7 +128,8 @@ Each numbered item is one commit containing the fix and its test.
   Test: the AC gain of `3*I(I1)`, `3*I(B1)` and `3*I(R1)`, with a behavioral current source as `B1`. Each type of current in each behavioral component, against the current of a voltage source in series. Also in a subcircuit and in a noise analysis.
 - [ ] **4.12 Timestep of higher-order Laplace numerators** (`Components/LaplaceSources/Time.cs`). With an `s^2` or higher numerator and an input with corners, such as a pulse, the timestep collapses to about 1e-15 s at the corners. The simulation then throws `TimestepTooSmallException`, or for `s^3` returns values that are off by orders of magnitude. This was already the case before 4.4. The likely cause is the truncation error of the higher derivatives of the input, which jump at a corner.
   Test: the filters from 4.4 with a pulse as input.
-- [ ] **4.13 Current of `LaplaceCurrentControlledCurrentSource`** **(read)**. It has no branch and no property `i`, so `I(...)` of it throws. Add the property, as 4.6 does for the voltage-controlled one. Also implement `ILinearCurrentBehavior`, otherwise its current is left out in AC (4.11).
+- [x] **4.13 Current of `LaplaceCurrentControlledCurrentSource`** (`Components/LaplaceSources/LaplaceCurrentControlledCurrentSource`). It had no branch and no property `i`, so `I(...)` of it threw. Add the property, as 4.6 does for the voltage-controlled one. Also implement `ILinearCurrentBehavior`, otherwise its current is left out in AC (4.11).
+  Test: the exported current and `I(...)` in OP, transient and AC, with and without a delay. Also its current in each behavioral component in AC, as in 4.11.
 
 ## Phase 5: Documentation and package
 
