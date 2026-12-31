@@ -90,6 +90,56 @@ namespace SpiceSharpBehavioralTest.Components
         }
 
         [Test]
+        public void When_TransientSecondOrderHighPass_Expect_Reference()
+        {
+            // Two high-pass RC filters with time constants of 1us and 2us, separated by a buffer
+            var ckt = new Circuit(
+                new VoltageSource("V1", "in", "0", new Sine(0, 1, 1e5)),
+                new Capacitor("C1", "in", "x", 1e-9),
+                new Resistor("R1", "x", "0", 1e3),
+                new VoltageControlledVoltageSource("E1", "y", "0", "x", "0", 1.0),
+                new Capacitor("C2", "y", "out", 2e-9),
+                new Resistor("R2", "out", "0", 1e3),
+
+                new LaplaceVoltageControlledVoltageSource("E2", "act", "0", "in", "0", new[] { 0.0, 0.0, 2.0e-12 }, new[] { 1.0, 3.0e-6, 2.0e-12 }));
+
+            var tran = new Transient("tran", 1e-7, 10e-6);
+            var r = new RealVoltageExport(tran, "out");
+            var a = new RealVoltageExport(tran, "act");
+
+            foreach (int _ in tran.Run(ckt, Transient.ExportTransient))
+            {
+                Assert.That(a.Value, Is.EqualTo(r.Value).Within(1e-12));
+            }
+        }
+
+        [Test]
+        public void When_TransientThirdOrderNumerator_Expect_Reference()
+        {
+            // Three identical stages (1 + 2us*s) / (1 + 1us*s), so all coefficients of the numerator are used
+            var num = new[] { 1.0, 2.0e-6 };
+            var den = new[] { 1.0, 1.0e-6 };
+            var ckt = new Circuit(
+                new VoltageSource("V1", "in", "0", new Sine(0, 1, 1e5)),
+                new LaplaceVoltageControlledVoltageSource("E1", "x", "0", "in", "0", num, den),
+                new LaplaceVoltageControlledVoltageSource("E2", "y", "0", "x", "0", num, den),
+                new LaplaceVoltageControlledVoltageSource("E3", "out", "0", "y", "0", num, den),
+
+                new LaplaceVoltageControlledVoltageSource("E4", "act", "0", "in", "0",
+                    new[] { 1.0, 6.0e-6, 12.0e-12, 8.0e-18 },
+                    new[] { 1.0, 3.0e-6, 3.0e-12, 1.0e-18 }));
+
+            var tran = new Transient("tran", 1e-7, 10e-6);
+            var r = new RealVoltageExport(tran, "out");
+            var a = new RealVoltageExport(tran, "act");
+
+            foreach (int _ in tran.Run(ckt, Transient.ExportTransient))
+            {
+                Assert.That(a.Value, Is.EqualTo(r.Value).Within(1e-8));
+            }
+        }
+
+        [Test]
         public void When_ACRC_Expect_Reference()
         {
             var ckt = new Circuit(

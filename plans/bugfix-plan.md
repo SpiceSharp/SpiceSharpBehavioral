@@ -106,7 +106,7 @@ Each numbered item is one commit containing the fix and its test.
   Test: `ddt(V(a))` against `j*2*pi*f`.
 - [x] **4.2 `ddt` and `idt` themselves in AC** (`Components/BehavioralSources/BuilderHelper.cs:200`). `V(a)*ddt(V(a))` throws because only the slopes are defined. Use the operating point value, which is 0 for both. `idt` is **(read)**.
 - [x] **4.3 AC properties that are always 0.** Compute `ComplexCurrent` in the current source from its contributions, and `ComplexVoltage` in the resistor from its nodes. The powers then follow. This doesn't fix `I(...)` of a behavioral current source in AC, see 4.11.
-- [ ] **4.4 Second-order Laplace numerators in transient** (`Components/LaplaceSources/Time.cs:96`). Use `_dNumerator[i]`.
+- [x] **4.4 Second-order Laplace numerators in transient** (`Components/LaplaceSources/Time.cs:96`). Use `_dNumerator[i]`.
   Test: `s^2` high-pass against two first-order stages in cascade.
 - [ ] **4.5 Laplace delay.** Implement D2.
 - [ ] **4.6 Currents of Laplace sources.** `LaplaceVoltageControlledCurrentSource` claims to have a branch but never creates it, so remove `IBranchedBehavior` or provide a real current. `LaplaceCurrentControlledVoltageSource` has a branch in transient but doesn't declare the interface, so add it.
@@ -118,6 +118,8 @@ Each numbered item is one commit containing the fix and its test.
 - [ ] **4.10 Check `idt_slope` in DC** (`Components/BehavioralSources/BuilderHelper.cs:93`, `:124`) **(read)**. It returns `1e12` in one case and `1e-12` in the other. Find out which is intended before changing anything.
 - [ ] **4.11 `I(...)` in AC of a component without a branch current** (`.Where(d => state.Map.Contains(d.Variable))` in the `Frequency.cs` of the four behavioral components). The current of an independent or behavioral current source, or of a resistor, isn't a variable of the solver, so its contribution is left out and the gain is always 0. The operating point is right, because it iterates.
   Test: the AC gain of `3*I(I1)`, `3*I(B1)` and `3*I(R1)`, with a behavioral current source as `B1`.
+- [ ] **4.12 Timestep of higher-order Laplace numerators** (`Components/LaplaceSources/Time.cs`). With an `s^2` or higher numerator and an input with corners, such as a pulse, the timestep collapses to about 1e-15 s at the corners. The simulation then throws `TimestepTooSmallException`, or for `s^3` returns values that are off by orders of magnitude. This was already the case before 4.4. The likely cause is the truncation error of the higher derivatives of the input, which jump at a corner.
+  Test: the filters from 4.4 with a pulse as input.
 
 ## Phase 5: Documentation and package
 

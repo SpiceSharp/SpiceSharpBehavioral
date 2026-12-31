@@ -93,7 +93,7 @@ namespace SpiceSharp.Components.LaplaceBehaviors
                     _dNumerator[i].Derive();
                     g *= _method.Slope;
                     du += _bp.Numerator[i + 1] * g;
-                    fu += _bp.Numerator[i + 1] * _dNumerator[i - 1].Derivative;
+                    fu += _bp.Numerator[i + 1] * _dNumerator[i].Derivative;
                 }
             }
 
