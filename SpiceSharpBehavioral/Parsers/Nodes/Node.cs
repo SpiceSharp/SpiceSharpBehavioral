@@ -163,9 +163,9 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
         /// </returns>
         public static Node operator +(Node left, Node right)
         {
-            if (left == null || left.Equals(Zero))
+            if (left == null || IsZero(left))
                 return right;
-            if (right == null || right.Equals(Zero))
+            if (right == null || IsZero(right))
                 return left;
             return Add(left, right);
         }
@@ -180,9 +180,9 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
         /// </returns>
         public static Node operator -(Node left, Node right)
         {
-            if (left == null || left.Equals(Zero))
+            if (left == null || IsZero(left))
                 return Minus(right);
-            if (right == null || right.Equals(Zero))
+            if (right == null || IsZero(right))
                 return left;
             return Subtract(left, right);
         }
@@ -197,11 +197,11 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
         /// </returns>
         public static Node operator *(Node left, Node right)
         {
-            if (left == null || right == null || left.Equals(Zero) || right.Equals(Zero))
+            if (left == null || right == null || IsZero(left) || IsZero(right))
                 return null;
-            if (left.Equals(One))
+            if (IsOne(left))
                 return right;
-            if (right.Equals(One))
+            if (IsOne(right))
                 return left;
             return Multiply(left, right);
         }
@@ -216,11 +216,11 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
         /// </returns>
         public static Node operator /(Node left, Node right)
         {
-            if (left == null || left.Equals(Zero))
+            if (left == null || IsZero(left))
                 return Zero;
-            if (right == null || right.Equals(Zero))
+            if (right == null || IsZero(right))
                 throw new DivideByZeroException();
-            if (right.Equals(One))
+            if (IsOne(right))
                 return left;
             return Divide(left, right);
         }
@@ -235,11 +235,11 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
         /// </returns>
         public static Node operator %(Node left, Node right)
         {
-            if (left == null || left.Equals(Zero))
+            if (left == null || IsZero(left))
                 return null;
-            if (right == null || right.Equals(Zero))
+            if (right == null || IsZero(right))
                 throw new DivideByZeroException();
-            if (right.Equals(One))
+            if (IsOne(right))
                 return Zero;
             return Modulo(left, right);
         }
@@ -261,6 +261,11 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
         /// The result of the operator.
         /// </returns>
         public static Node operator -(Node arg) => arg == null ? null : Minus(arg);
+
+        // The operators can only leave out constants that are exactly 0 or 1. ConstantNode.Equals has a
+        // tolerance, which would drop small but meaningful values like a capacitance of 1pF.
+        private static bool IsZero(Node node) => node is ConstantNode cn && cn.Literal == 0.0;
+        private static bool IsOne(Node node) => node is ConstantNode cn && cn.Literal == 1.0;
 
         /// <summary>
         /// Performs an implicit conversion from <see cref="System.Double"/> to <see cref="Node"/>.

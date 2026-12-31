@@ -85,7 +85,7 @@ Each numbered item is one commit containing the fix and its test.
   - The slope to the base (`Parsers/Nodes/Derivatives.cs:86`) is already right once the value is. For the slope to the exponent, use `log(abs(x))` in `Derivatives.cs:87` and in the rule for `pow`, and update `DerivativesTests.cs:58`.
 
   Test: `x^2`, `x^3`, `x^-1` and `x^2.5` at -2 and 2, and `x^1` at 0, for `^` and `pow` in all four builders. Compare the slopes with numerical ones, and check the AC gain of `V(a)^2` and `V(a)^3` at a negative bias.
-- [ ] **3.2 Small constants treated as zero** (`Parsers/Nodes/Node.cs:164-245`). The operators simplify using `ConstantNode.Equals`, which has an absolute tolerance of 1e-12. Compare the literal exactly with 0 and 1 there.
+- [x] **3.2 Small constants treated as zero** (`Parsers/Nodes/Node.cs:164-245`). The operators simplify using `ConstantNode.Equals`, which has an absolute tolerance of 1e-12. Compare the literal exactly with 0 and 1 there.
   Test: `1p*V(a)`, `1e-14*exp(V(a))`, and a 1 pF behavioral capacitor in AC and transient.
 - [ ] **3.3 Derivatives that really are zero** (`Apply` and `Combine` in `Parsers/Nodes/Derivatives.cs`). Leave out `null` results instead of storing them, and return `null` when nothing remains.
   Test: `0*V(a)`.

@@ -74,6 +74,29 @@ namespace SpiceSharpBehavioralTest.Parsers
             Assert.That(EvaluateComplex(derivatives[vb], a, b), Is.EqualTo(expectedB).Within(1e-6));
         }
 
+        /// <summary>
+        /// Constants that are almost 0 or 1 may not be simplified. The other tests have an absolute
+        /// tolerance that is too large to see this, so only use a relative one here.
+        /// </summary>
+        [TestCase("1p*V(a)", 1.5, 1e-12)]
+        [TestCase("V(a)*1p", 1.5, 1e-12)]
+        [TestCase("-1p*V(a)", 1.5, -1e-12)]
+        [TestCase("1e-30*V(a)", 1.5, 1e-30)]
+        [TestCase("1e-14*exp(V(a))", 0.0, 1e-14)]
+        [TestCase("1e-14*V(a)^2", 1.5, 3e-14)]
+        [TestCase("1e-14/V(a)", 2.0, -0.25e-14)]
+        [TestCase("V(a)/1e-14", 1.5, 1e14)]
+        [TestCase("1.0000001*V(a)", 1.5, 1.0000001)]
+        [TestCase("V(a)/1.0000001", 1.5, 1.0 / 1.0000001)]
+        public void When_DeriveAlmostZeroOrOne_Expect_Reference(string expression, double bias, double expected)
+        {
+            var node = Parser.Parse(Lexer.FromString(expression));
+            var variable = VariableNode.Voltage("a");
+            var derivatives = new Derivatives { Variables = new HashSet<VariableNode> { variable } }.Derive(node);
+            Assert.That(derivatives[variable], Is.Not.Null);
+            Assert.That(Evaluate(derivatives[variable], new[] { bias }), Is.EqualTo(expected).Within(1e-9 * Math.Abs(expected)));
+        }
+
         [Test]
         public void When_DefaultRules_Expect_AllCovered()
         {
