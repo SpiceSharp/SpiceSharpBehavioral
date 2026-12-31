@@ -21,10 +21,15 @@ namespace SpiceSharp.Components.BehavioralCurrentSourceBehaviors
     [BehaviorFor(typeof(BehavioralCurrentSource)), AddBehaviorIfNo(typeof(IFrequencyBehavior))]
     [GeneratedParameters]
     public partial class Frequency : Biasing,
-        IFrequencyBehavior
+        IFrequencyBehavior,
+        ILinearCurrentBehavior
     {
         private readonly OnePort<Complex> _variables;
         private readonly BehavioralContributions<Complex> _contributions;
+        private readonly LinearCurrent _current;
+
+        /// <inheritdoc/>
+        LinearCurrent ILinearCurrentBehavior.LinearCurrent => _current;
 
         /// <summary>
         /// Gets the complex current.
@@ -73,11 +78,10 @@ namespace SpiceSharp.Components.BehavioralCurrentSourceBehaviors
             bp.RegisterBuilder(context, builder);
 
             // Get the contributions
-            _contributions = new(state, _variables, Derivatives
-                .Select(d => (Variable: context.GetVariableNode(state, d.Key), Derivative: d.Value))
-                .Where(d => state.Map.Contains(d.Variable))
-                .Select(d => (d.Variable, builder.Build(d.Derivative)))
-                .ToList(), null);
+            _current = context.CreateLinearCurrent(state, Derivatives
+                .Select(d => (d.Key, builder.Build(d.Value))));
+            _contributions = BehavioralContributions<Complex>.CreateLinear(state, _variables.Positive, _variables.Negative,
+                _current.Derivatives.ToList(), _current.Constant);
         }
 
         /// <summary>

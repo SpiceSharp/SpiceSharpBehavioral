@@ -124,11 +124,11 @@ Each numbered item is one commit containing the fix and its test.
   Test: the number of times that a simulation parses the expression, and parsing again after a change of the expression or the parse action, or after a failure.
 - [x] **4.10 `idt_slope` in DC** (`Components/BehavioralSources/BuilderHelper.cs:93`, `:124`). It returned `1e12` for the operating point of a transient, and `1e-12` in simulations without an integration method. The intended value is `1e-12`: `idt` is constant in DC, and the comment next to `1e12` describes a large resistance. With `1e12`, the iterations stopped at a wrong operating point.
   Test: the operating point of a transient against that of `OP`, and `idt(V(out))` as an inductor.
-- [ ] **4.11 `I(...)` in AC of a component without a branch current** (`.Where(d => state.Map.Contains(d.Variable))` in the `Frequency.cs` of the four behavioral components). The current of an independent or behavioral current source, or of a resistor, isn't a variable of the solver, so its contribution is left out and the gain is always 0. The operating point is right, because it iterates.
-  Test: the AC gain of `3*I(I1)`, `3*I(B1)` and `3*I(R1)`, with a behavioral current source as `B1`.
+- [x] **4.11 `I(...)` in AC of a component without a branch current** (`Components/BehavioralSources/BehavioralBindingContext.cs`, and the `Frequency.cs` of the four behavioral components). The current of an independent or behavioral current source, or of a resistor, isn't a variable of the solver, so its contribution was left out and the gain was always 0. The operating point was right, because it iterates. The current is now replaced by the variables that it depends on. This also covers voltage- and current-controlled current sources, and `LaplaceVoltageControlledCurrentSource`. SpiceSharp doesn't expose the nodes of its behaviors, so they are read from private fields. The currents of diodes and switches are still left out, but this now generates a warning.
+  Test: the AC gain of `3*I(I1)`, `3*I(B1)` and `3*I(R1)`, with a behavioral current source as `B1`. Each type of current in each behavioral component, against the current of a voltage source in series. Also in a subcircuit and in a noise analysis.
 - [ ] **4.12 Timestep of higher-order Laplace numerators** (`Components/LaplaceSources/Time.cs`). With an `s^2` or higher numerator and an input with corners, such as a pulse, the timestep collapses to about 1e-15 s at the corners. The simulation then throws `TimestepTooSmallException`, or for `s^3` returns values that are off by orders of magnitude. This was already the case before 4.4. The likely cause is the truncation error of the higher derivatives of the input, which jump at a corner.
   Test: the filters from 4.4 with a pulse as input.
-- [ ] **4.13 Current of `LaplaceCurrentControlledCurrentSource`** **(read)**. It has no branch and no property `i`, so `I(...)` of it throws. Add the property, as 4.6 does for the voltage-controlled one.
+- [ ] **4.13 Current of `LaplaceCurrentControlledCurrentSource`** **(read)**. It has no branch and no property `i`, so `I(...)` of it throws. Add the property, as 4.6 does for the voltage-controlled one. Also implement `ILinearCurrentBehavior`, otherwise its current is left out in AC (4.11).
 
 ## Phase 5: Documentation and package
 
@@ -149,6 +149,7 @@ Mention these in the release notes:
 - `BehavioralContributions.Apply` is removed. Use `Load` instead (4.1).
 - The behaviors of `LaplaceVoltageControlledCurrentSource` no longer have a `Branch`, which was always `null`. Use the property `i` instead (4.6).
 - The operating point of a transient with `idt(...)` changes. It now matches that of `OP` (4.10).
+- `I(...)` of a current source or resistor contributes to AC and noise analysis, where it was 0. For diodes and switches it is still 0, but generates a warning (4.11).
 - `ParseAction` is only called again after `Expression` or `ParseAction` changes. A parse action that depends on anything else has to be assigned again as a new delegate (4.9).
 
 ## Done when

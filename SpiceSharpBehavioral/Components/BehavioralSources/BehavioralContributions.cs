@@ -15,7 +15,7 @@ namespace SpiceSharp.Components.BehavioralSources
     public class BehavioralContributions<T>
     {
         private readonly Func<T>[] _derivatives;
-        private readonly Func<T> _value;
+        private readonly Func<T> _value, _constant;
         private readonly IVariable<T>[] _variables;
         private readonly T[] _values;
         private readonly ElementSet<T> _pElements, _nElements;
@@ -30,7 +30,7 @@ namespace SpiceSharp.Components.BehavioralSources
             {
                 if (_value == null)
                 {
-                    T total = default;
+                    T total = _constant != null ? Invert(_constant()) : default;
                     for (var i = 0; i < _derivatives.Length; i++)
                         total = Accumulate(total, _variables[i].Value, _derivatives[i]());
                     return Invert(total);
@@ -76,9 +76,28 @@ namespace SpiceSharp.Components.BehavioralSources
         /// <param name="derivatives">The (column) variables and their derivatives.</param>
         /// <param name="value">The function that describes the value.</param>
         public BehavioralContributions(ISolverSimulationState<T> state, IVariable<T> posRow, IVariable<T> negRow, List<(IVariable<T> Variable, Func<T> Derivative)> derivatives, Func<T> value)
+            : this(state, posRow, negRow, derivatives, value, null)
+        {
+        }
+
+        /// <summary>
+        /// Creates contributions that are linear, for small-signal analysis.
+        /// </summary>
+        /// <param name="state">The solver simulation state.</param>
+        /// <param name="posRow">The positive row variable.</param>
+        /// <param name="negRow">The negative row variable.</param>
+        /// <param name="derivatives">The (column) variables and their derivatives.</param>
+        /// <param name="constant">The part that doesn't depend on any variable, or <c>null</c> if there is none.</param>
+        /// <returns>The contributions.</returns>
+        public static BehavioralContributions<T> CreateLinear(ISolverSimulationState<T> state, IVariable<T> posRow, IVariable<T> negRow, List<(IVariable<T> Variable, Func<T> Derivative)> derivatives, Func<T> constant)
+            => new(state, posRow, negRow, derivatives, null, constant);
+
+        private BehavioralContributions(ISolverSimulationState<T> state, IVariable<T> posRow, IVariable<T> negRow, List<(IVariable<T> Variable, Func<T> Derivative)> derivatives, Func<T> value, Func<T> constant)
         {
             _value = value;
-            Count = derivatives.Count + (_value == null ? 0 : 1);
+            _constant = constant;
+            bool hasRhs = _value != null || _constant != null;
+            Count = derivatives.Count + (hasRhs ? 1 : 0);
             _values = new T[Count];
             _derivatives = new Func<T>[derivatives.Count];
             _variables = new IVariable<T>[derivatives.Count];
@@ -103,8 +122,8 @@ namespace SpiceSharp.Components.BehavioralSources
                 if (nlocs != null)
                     nlocs[i] = new(nrhs, col);
             }
-            _pElements = plocs != null ? new ElementSet<T>(state.Solver, plocs, _value != null ? new[] { prhs } : null) : null;
-            _nElements = nlocs != null ? new ElementSet<T>(state.Solver, nlocs, _value != null ? new[] { nrhs } : null) : null;
+            _pElements = plocs != null ? new ElementSet<T>(state.Solver, plocs, hasRhs ? new[] { prhs } : null) : null;
+            _nElements = nlocs != null ? new ElementSet<T>(state.Solver, nlocs, hasRhs ? new[] { nrhs } : null) : null;
         }
 
         /// <summary>
@@ -128,6 +147,8 @@ namespace SpiceSharp.Components.BehavioralSources
             }
             if (_value != null)
                 _values[i] = Invert(total);
+            else if (_constant != null)
+                _values[i] = Invert(_constant());
         }
 
         /// <summary>

@@ -34,11 +34,16 @@ namespace SpiceSharp.Components.LaplaceBehaviors
         protected abstract void Load(Complex dydu);
 
         /// <inheritdoc/>
-        void IFrequencyBehavior.Load()
+        void IFrequencyBehavior.Load() => Load(GetTransfer());
+
+        /// <summary>
+        /// Evaluates the transfer function at the current frequency.
+        /// </summary>
+        /// <returns>The derivative of the output with respect to the input.</returns>
+        protected Complex GetTransfer()
         {
             var s = _state.Laplace;
 
-            // Evaluate the transfer function
             int index = Parameters.Numerator.Length - 1;
             Complex numerator = Parameters.Numerator[index];
             while (index > 0)
@@ -57,7 +62,7 @@ namespace SpiceSharp.Components.LaplaceBehaviors
             var transfer = numerator / denominator;
             if (Parameters.Delay > 0)
                 transfer *= Complex.Exp(-s * Parameters.Delay);
-            Load(transfer);
+            return transfer;
         }
     }
 }

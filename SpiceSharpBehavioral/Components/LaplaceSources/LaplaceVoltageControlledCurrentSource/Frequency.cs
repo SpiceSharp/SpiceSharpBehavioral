@@ -1,5 +1,6 @@
 ﻿using SpiceSharp.Algebra;
 using SpiceSharp.Attributes;
+using SpiceSharp.Components.BehavioralSources;
 using SpiceSharp.Components.CommonBehaviors;
 using SpiceSharp.Simulations;
 using System.Numerics;
@@ -10,7 +11,8 @@ namespace SpiceSharp.Components.LaplaceVoltageControlledCurrentSourceBehaviors
     /// Frequency behavior for a <see cref="LaplaceVoltageControlledCurrentSource"/>.
     /// </summary>
     [GeneratedParameters]
-    public partial class Frequency : LaplaceBehaviors.Frequency
+    public partial class Frequency : LaplaceBehaviors.Frequency,
+        ILinearCurrentBehavior
     {
         private readonly TwoPort<double> _dblVariables;
         private readonly ElementSet<double> _dblElements;
@@ -36,6 +38,11 @@ namespace SpiceSharp.Components.LaplaceVoltageControlledCurrentSourceBehaviors
         /// </value>
         [ParameterName("i"), ParameterName("i_c"), ParameterInfo("The complex current", Units = "A")]
         public Complex ComplexCurrent => _cplxDydu * (_cplxVariables.Left.Positive.Value - _cplxVariables.Left.Negative.Value);
+
+        /// <inheritdoc/>
+        LinearCurrent ILinearCurrentBehavior.LinearCurrent => new(null,
+            (_cplxVariables.Left.Positive, () => GetTransfer()),
+            (_cplxVariables.Left.Negative, () => -GetTransfer()));
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Frequency"/> class.

@@ -77,5 +77,14 @@ namespace SpiceSharpBehavioral.Properties {
                 return ResourceManager.GetString("LooseLinkCurrent", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The small-signal current through {0} can't be used by {1}, and is left out. Consider placing a voltage source in series and referencing the current through that instead..
+        /// </summary>
+        public static string UnlinkedSmallSignalCurrent {
+            get {
+                return ResourceManager.GetString("UnlinkedSmallSignalCurrent", resourceCulture);
+            }
+        }
     }
 }
