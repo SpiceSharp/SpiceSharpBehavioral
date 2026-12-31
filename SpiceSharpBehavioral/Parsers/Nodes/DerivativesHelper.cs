@@ -190,12 +190,14 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
                     Node.Zero);
             }
 
+            // The limits can be in any order. If they are equal, only the first one is used
+            // to avoid counting the slope twice.
             if (dargs[1] != null)
             {
                 result += Node.Conditional(
-                    Node.And(
-                        Node.LessThanOrEqual(y, z),
-                        Node.LessThanOrEqual(x, Node.Function("min", y, z))),
+                    Node.Or(
+                        Node.And(Node.LessThanOrEqual(y, z), Node.LessThanOrEqual(x, y)),
+                        Node.And(Node.GreaterThanOrEqual(y, z), Node.GreaterThanOrEqual(x, y))),
                     dargs[1],
                     Node.Zero);
             }
@@ -203,9 +205,9 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
             if (dargs[2] != null)
             {
                 result += Node.Conditional(
-                    Node.And(
-                        Node.LessThan(y, z),
-                        Node.GreaterThanOrEqual(x, Node.Function("max", y, z))),
+                    Node.Or(
+                        Node.And(Node.LessThan(y, z), Node.GreaterThanOrEqual(x, z)),
+                        Node.And(Node.GreaterThan(y, z), Node.LessThanOrEqual(x, z))),
                     dargs[2],
                     Node.Zero);
             }

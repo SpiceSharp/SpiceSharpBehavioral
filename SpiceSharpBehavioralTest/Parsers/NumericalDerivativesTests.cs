@@ -351,6 +351,21 @@ namespace SpiceSharpBehavioralTest.Parsers
                 yield return Case("limit(V(a), V(b), V(c))", -1.0, -2.0, 1.0);
                 yield return Case("limit(V(a), V(b), V(c))", 0.5, -2.0, 1.0);
                 yield return Case("limit(V(a), V(b), V(c))", 3.0, -2.0, 1.0);
+
+                // The limits can be swapped
+                yield return Case("limit(V(a), V(b), V(c))", -3.0, 1.0, -2.0);
+                yield return Case("limit(V(a), V(b), V(c))", -1.0, 1.0, -2.0);
+                yield return Case("limit(V(a), V(b), V(c))", 0.5, 1.0, -2.0);
+                yield return Case("limit(V(a), V(b), V(c))", 3.0, 1.0, -2.0);
+                yield return Case("limit(V(a), 2*V(b), 3*V(b))", 10.0, 1.0); // Both limits depend on the variable
+                yield return Case("limit(V(a), 2*V(b), 3*V(b))", 10.0, -1.0);
+                yield return Case("limit(V(a), 2*V(b), 3*V(b))", -10.0, 1.0);
+                yield return Case("limit(V(a), 2*V(b), 3*V(b))", -10.0, -1.0);
+
+                // Equal limits
+                yield return Case("limit(V(a), V(b), V(b))", -3.0, 1.0);
+                yield return Case("limit(V(a), V(b), V(b))", 1.0, 1.0);
+                yield return Case("limit(V(a), V(b), V(b))", 3.0, 1.0);
             }
         }
     }
