@@ -202,6 +202,34 @@ namespace SpiceSharpBehavioralTest.Components
             }
         }
 
+        [TestCase("idt(V(a))", 0.0)]
+        [TestCase("idt(-V(a))", 0.0)]
+        [TestCase("idt(V(a)-V(out))", 0.0)]
+        [TestCase("1+idt(V(a))", 1.0)]
+        public void When_IntegrateOperatingPoint_Expect_Reference(string expression, double expected)
+        {
+            // An integral is 0 in DC, whether or not the operating point is that of a transient
+            var ckt = new Circuit(
+                new VoltageSource("V1", "in", "0", 1.0),
+                new Resistor("R1", "in", "a", 1.0),
+                new Resistor("R2", "a", "out", 1.0),
+                new BehavioralVoltageSource("B1", "out", "0", expression));
+
+            var op = new OP("op");
+            foreach (int _ in op.Run(ckt))
+            {
+                Assert.That(op.GetVoltage("out"), Is.EqualTo(expected).Within(1e-9));
+                Assert.That(op.GetVoltage("a"), Is.EqualTo(0.5 * (1.0 + expected)).Within(1e-9));
+            }
+
+            var tran = new Transient("tran", 1e-3, 1e-2);
+            foreach (int _ in tran.Run(ckt, Transient.ExportOperatingPoint))
+            {
+                Assert.That(tran.GetVoltage("out"), Is.EqualTo(expected).Within(1e-9));
+                Assert.That(tran.GetVoltage("a"), Is.EqualTo(0.5 * (1.0 + expected)).Within(1e-9));
+            }
+        }
+
         [Test]
         public void When_CurrentSourceReference_Expect_Reference()
         {

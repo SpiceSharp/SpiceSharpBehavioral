@@ -150,6 +150,44 @@ namespace SpiceSharpBehavioralTest.Components
         }
 
         [Test]
+        public void When_IntegrateTransient_Expect_Reference()
+        {
+            // The behavioral source is an inductor of 1H without initial current
+            var ckt = new Circuit(
+                new CurrentSource("I1", "0", "out", 1.0),
+                new Resistor("R1", "out", "0", 2.0),
+                new BehavioralCurrentSource("L1", "out", "0", "idt(V(out))"));
+            var tran = new Transient("tran", 1e-3, 1);
+
+            // This includes the operating point at t = 0
+            foreach (int _ in tran.Run(ckt, Transient.ExportTransient))
+                Assert.That(tran.GetVoltage("out"), Is.EqualTo(2.0 * Math.Exp(-2.0 * tran.Time)).Within(1e-3));
+        }
+
+        [TestCase("idt(V(out))", 2.0)]
+        [TestCase("idt(-V(out))", 2.0)]
+        [TestCase("-idt(V(out))", 2.0)]
+        [TestCase("idt(V(out)-1)", 2.0)]
+        [TestCase("idt(V(out)^2)", 2.0)]
+        [TestCase("0.5+idt(V(out))", 1.0)]
+        public void When_IntegrateOperatingPoint_Expect_Reference(string expression, double expected)
+        {
+            // An integral is 0 in DC, whether or not the operating point is that of a transient
+            var ckt = new Circuit(
+                new CurrentSource("I1", "0", "out", 1.0),
+                new Resistor("R1", "out", "0", 2.0),
+                new BehavioralCurrentSource("B1", "out", "0", expression));
+
+            var op = new OP("op");
+            foreach (int _ in op.Run(ckt))
+                Assert.That(op.GetVoltage("out"), Is.EqualTo(expected).Within(1e-9));
+
+            var tran = new Transient("tran", 1e-3, 1e-2);
+            foreach (int _ in tran.Run(ckt, Transient.ExportOperatingPoint))
+                Assert.That(tran.GetVoltage("out"), Is.EqualTo(expected).Within(1e-9));
+        }
+
+        [Test]
         public void When_CapacitorAC_Expect_Reference()
         {
             var ckt = new Circuit(

@@ -122,7 +122,8 @@ Each numbered item is one commit containing the fix and its test.
   Test: a circuit whose only DC path runs through the resistor, and a floating node that is only used in its expression.
 - [x] **4.9 Repeated parsing** (`Components/BehavioralSources/Parameters.cs:56`). Clear `_isDirty` after parsing.
   Test: the number of times that a simulation parses the expression, and parsing again after a change of the expression or the parse action, or after a failure.
-- [ ] **4.10 Check `idt_slope` in DC** (`Components/BehavioralSources/BuilderHelper.cs:93`, `:124`) **(read)**. It returns `1e12` in one case and `1e-12` in the other. Find out which is intended before changing anything.
+- [x] **4.10 `idt_slope` in DC** (`Components/BehavioralSources/BuilderHelper.cs:93`, `:124`). It returned `1e12` for the operating point of a transient, and `1e-12` in simulations without an integration method. The intended value is `1e-12`: `idt` is constant in DC, and the comment next to `1e12` describes a large resistance. With `1e12`, the iterations stopped at a wrong operating point.
+  Test: the operating point of a transient against that of `OP`, and `idt(V(out))` as an inductor.
 - [ ] **4.11 `I(...)` in AC of a component without a branch current** (`.Where(d => state.Map.Contains(d.Variable))` in the `Frequency.cs` of the four behavioral components). The current of an independent or behavioral current source, or of a resistor, isn't a variable of the solver, so its contribution is left out and the gain is always 0. The operating point is right, because it iterates.
   Test: the AC gain of `3*I(I1)`, `3*I(B1)` and `3*I(R1)`, with a behavioral current source as `B1`.
 - [ ] **4.12 Timestep of higher-order Laplace numerators** (`Components/LaplaceSources/Time.cs`). With an `s^2` or higher numerator and an input with corners, such as a pulse, the timestep collapses to about 1e-15 s at the corners. The simulation then throws `TimestepTooSmallException`, or for `s^3` returns values that are off by orders of magnitude. This was already the case before 4.4. The likely cause is the truncation error of the higher derivatives of the input, which jump at a corner.
@@ -147,6 +148,7 @@ Mention these in the release notes:
 - `NodeReplacer.BuildNode` has a different return type (1.6).
 - `BehavioralContributions.Apply` is removed. Use `Load` instead (4.1).
 - The behaviors of `LaplaceVoltageControlledCurrentSource` no longer have a `Branch`, which was always `null`. Use the property `i` instead (4.6).
+- The operating point of a transient with `idt(...)` changes. It now matches that of `OP` (4.10).
 - `ParseAction` is only called again after `Expression` or `ParseAction` changes. A parse action that depends on anything else has to be assigned again as a new delegate (4.9).
 
 ## Done when

@@ -90,7 +90,7 @@ namespace SpiceSharp.Components.BehavioralSources
                             var config = context.GetSimulationParameterSet<BiasingParameters>();
                             args.ILState.Call(value => {
                                 if (time.UseDc)
-                                    return 1e12; // This is basically putting a large resistance in parallel...
+                                    return 1e-12; // The integral is constant in DC, so this is basically putting a large resistance in parallel...
                                 return value / method.Slope;
                             }, args.Function.Arguments);
                             args.Created = true;
