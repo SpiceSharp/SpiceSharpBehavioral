@@ -1,4 +1,5 @@
 ﻿using NUnit.Framework;
+using SpiceSharp.Components.BehavioralSources;
 using SpiceSharpBehavioral.Builders;
 using SpiceSharpBehavioral.Builders.Direct;
 using SpiceSharpBehavioral.Parsers;
@@ -18,6 +19,7 @@ namespace SpiceSharpBehavioralTest.Parsers
     {
         /// <summary>
         /// Compares the derivatives of an expression to all of its variables with central differences.
+        /// Names are not case-sensitive, like in a simulation.
         /// </summary>
         /// <param name="expression">The expression, using V(a), V(b) and V(c) as variables.</param>
         /// <param name="bias">The values of V(a), V(b) and V(c), in that order.</param>
@@ -26,7 +28,8 @@ namespace SpiceSharpBehavioralTest.Parsers
         public void When_Derive_Expect_CentralDifference(string expression, double[] bias)
         {
             var node = Parser.Parse(Lexer.FromString(expression));
-            var variables = new HashSet<VariableNode>(new NodeFinder().Build(node));
+            var ignoreCase = StringComparer.OrdinalIgnoreCase;
+            var variables = new HashSet<VariableNode>(new NodeFinder().Build(node), new VariableNodeComparer(ignoreCase, ignoreCase, ignoreCase));
             Assert.That(variables, Has.Count.EqualTo(bias.Length));
 
             // If all derivatives are zero, the result is null
@@ -157,7 +160,7 @@ namespace SpiceSharpBehavioralTest.Parsers
             Assert.That(missing, Is.Empty);
         }
 
-        private static int GetIndex(VariableNode variable) => variable.Name[0] - 'a';
+        private static int GetIndex(VariableNode variable) => char.ToLowerInvariant(variable.Name[0]) - 'a';
 
         private static double CentralDifference(Node node, double[] bias, int index)
         {
@@ -237,6 +240,17 @@ namespace SpiceSharpBehavioralTest.Parsers
                 yield return Case("7.3%V(a)", 2.0);
                 yield return Case("7.3%(1-2*V(a))", -0.5);
                 yield return Case("(5*V(a))%(1+V(a))", 1.3); // Both arguments depend on the variable
+
+                // Names that differ only in case are the same variable
+                yield return Case("V(a)+V(A)", 1.3);
+                yield return Case("V(A)-3*V(a)", 1.3);
+                yield return Case("V(a)*V(A)", 1.3);
+                yield return Case("V(a)/(1+V(A))", 1.3);
+                yield return Case("V(a)^V(A)", 1.3);
+                yield return Case("(5*V(a))%(1+V(A))", 1.3);
+                yield return Case("V(a)>0 ? V(a)^2 : 3*V(A)", 1.3);
+                yield return Case("V(a)>0 ? V(a)^2 : 3*V(A)", -1.3);
+                yield return Case("(V(a)+V(b))*(V(A)-V(B))", 1.3, 0.4);
             }
         }
 

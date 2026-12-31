@@ -48,6 +48,9 @@ namespace SpiceSharpBehavioralTest.Parsers
                 yield return new TestCaseData(Node.Minus(v1), new Dictionary<VariableNode, Node> { { v1, -Node.One } }).SetName("{m}(-v1)");
                 yield return new TestCaseData(Node.Not(v1), null).SetName("{m}(!v1)");
                 yield return new TestCaseData(Node.Add(v1, v2), new Dictionary<VariableNode, Node> { { v1, Node.One }, { v2, Node.One } }).SetName("{m}(v1+v2)");
+
+                // Names are case-sensitive unless the comparer of the variables says otherwise
+                yield return new TestCaseData(Node.Add(v1, VariableNode.Voltage("V1")), new Dictionary<VariableNode, Node> { { v1, Node.One }, { VariableNode.Voltage("V1"), Node.One } }).SetName("{m}(v1+V1)");
                 yield return new TestCaseData(Node.Subtract(v1, i1), new Dictionary<VariableNode, Node> { { v1, Node.One }, { i1, -Node.One } }).SetName("{m}(v1-i1)");
                 yield return new TestCaseData(Node.And(v1, v2), null).SetName("{m}(v1&v2)");
                 yield return new TestCaseData(Node.Or(v1, v2), null).SetName("{m}(v1|v2)");

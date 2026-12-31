@@ -224,7 +224,7 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
 
             // General case
             var result = new Dictionary<VariableNode, Node>(Variables.Comparer);
-            foreach (var key in left.Keys.Union(right.Keys).Distinct())
+            foreach (var key in left.Keys.Union(right.Keys, Variables.Comparer))
             {
                 var hasL = left.TryGetValue(key, out var valueL);
                 var hasR = right.TryGetValue(key, out var valueR);

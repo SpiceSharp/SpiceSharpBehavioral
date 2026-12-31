@@ -96,7 +96,7 @@ Each numbered item is one commit containing the fix and its test.
 - [x] **3.8 `pwr` and `pwrs`** (`:90`, `:100`). The slope of `pwrs` to its base is `y*|x|^(y-1)`, so use `pwr` there. `pow` no longer shares this rule since 3.1. Use `log(abs(x))` for the exponent of `pwr` and `pwrs` **(read)**.
 - [x] **3.9 `%`** (`Parsers/Nodes/Derivatives.cs:91`). The derivative of `a % b` to `b` is `-(a - a % b)/b`.
 - [x] **3.10 `limit` with swapped limits** (`:141`). The value supports it, but the slope to the limits is 0. Cover both orders.
-- [ ] **3.11 Names that differ only in case** (`Parsers/Nodes/Derivatives.cs:222`). Combine the keys using `Variables.Comparer`.
+- [x] **3.11 Names that differ only in case** (`Parsers/Nodes/Derivatives.cs:222`). Combine the keys using `Variables.Comparer`.
   Test: `V(a)+V(A)`.
 - [ ] **3.12 `VariableNode.Equals`** (`Parsers/Nodes/VariableNode.cs`). Compare `NodeType` too, so `V(a)` and `I(a)` differ.
 
