@@ -29,13 +29,14 @@ namespace SpiceSharp.Components.LaplaceBehaviors
         public double[] Denominator { get; set; } = new[] { 1.0 };
 
         /// <summary>
-        /// Gets or sets the delay.
+        /// Gets or sets the delay between the input and the output.
         /// </summary>
         /// <value>
-        /// The delay.
+        /// The delay in seconds.
         /// </value>
-        [ParameterName("delay"), ParameterName("td"), ParameterInfo("The delay")]
-        public double Delay { get; set; }
+        [ParameterName("delay"), ParameterName("td"), ParameterInfo("The delay", Units = "s")]
+        [GreaterThanOrEquals(0), Finite]
+        private double _delay;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Parameters"/> class.

@@ -54,7 +54,10 @@ namespace SpiceSharp.Components.LaplaceBehaviors
                 denominator = denominator * s + Parameters.Denominator[index];
             }
 
-            Load(numerator / denominator);
+            var transfer = numerator / denominator;
+            if (Parameters.Delay > 0)
+                transfer *= Complex.Exp(-s * Parameters.Delay);
+            Load(transfer);
         }
     }
 }

@@ -22,12 +22,16 @@ Paths are relative to `SpiceSharpBehavioral/` unless they start with another pro
 - The slope to `x` is `y*x^(y-1)`, evaluated with the same rules. ngspice's own default-mode derivative uses `pwr` and has the wrong sign for odd exponents, so we don't copy that part.
 - `pwr` and `pwrs` keep their meaning here, `|x|^y` and `sgn(x)*|x|^y`. In ngspice `pwr` is the signed one. Changing that would break existing netlists.
 
-### D2. What should the Laplace `Delay` do? (open, blocks 4.5)
+### D2. What should the Laplace `Delay` do? (decided: implement it)
 
 The parameter is accepted by all four Laplace sources and never used.
 
-- **Option A (recommended): implement it.** AC is a multiplication by `exp(-s*td)`. Transient needs the input history; SpiceSharp has `Components.Distributed.DelayedSignal` for this, if it is publicly accessible.
-- **Option B: throw when a non-zero delay is set**, until it is implemented. Small, and no longer silently wrong.
+We implement it, instead of throwing when a delay is set:
+
+- AC is a multiplication by `exp(-s*td)`. The operating point doesn't change.
+- Transient delays the output of the transfer function, using `Components.Distributed.DelayedSignal` of SpiceSharp. Delaying the input is equivalent, but would take derivatives of an interpolated signal.
+- Corners in the input get a breakpoint after the delay.
+- A negative or infinite delay throws.
 
 ## Order of work
 
@@ -108,7 +112,8 @@ Each numbered item is one commit containing the fix and its test.
 - [x] **4.3 AC properties that are always 0.** Compute `ComplexCurrent` in the current source from its contributions, and `ComplexVoltage` in the resistor from its nodes. The powers then follow. This doesn't fix `I(...)` of a behavioral current source in AC, see 4.11.
 - [x] **4.4 Second-order Laplace numerators in transient** (`Components/LaplaceSources/Time.cs:96`). Use `_dNumerator[i]`.
   Test: `s^2` high-pass against two first-order stages in cascade.
-- [ ] **4.5 Laplace delay.** Implement D2.
+- [x] **4.5 Laplace delay** (`Components/LaplaceSources/Time.cs`, `Frequency.cs`, `Parameters.cs`). Implement D2.
+  Test: all four sources in AC and transient, with delays longer and shorter than the timestep.
 - [ ] **4.6 Currents of Laplace sources.** `LaplaceVoltageControlledCurrentSource` claims to have a branch but never creates it, so remove `IBranchedBehavior` or provide a real current. `LaplaceCurrentControlledVoltageSource` has a branch in transient but doesn't declare the interface, so add it.
 - [ ] **4.7 `VariableNodeComparer.GetHashCode`** (`Components/BehavioralSources/VariableNodeComparer.cs:83`). Use `_variableComparer` for variables.
   Test: a capacitor with `1n*(X)`.
@@ -134,7 +139,7 @@ Mention these in the release notes:
 - `arg(x)`, and so `vp` and `ip`, is 180 for a negative real value instead of 0 (1.8).
 - `x^y` changes for a negative `x`: odd exponents give a negative result, and fractional exponents give 0. `pow(x, y)` gives 0 instead of `NaN` for fractional exponents (3.1).
 - `SpiceHelper.m()` and `SpiceHelper.T()` return different values.
-- A Laplace delay takes effect, or throws, depending on D2.
+- A Laplace delay takes effect, and a negative or infinite delay throws (4.5).
 - Some expressions that silently had a zero derivative now throw (3.4).
 - `NodeReplacer.BuildNode` has a different return type (1.6).
 - `BehavioralContributions.Apply` is removed. Use `Load` instead (4.1).
