@@ -120,7 +120,8 @@ Each numbered item is one commit containing the fix and its test.
   Test: a capacitor with `1n*(X)`, and names that differ in case for each type of node, also in a Turkish culture.
 - [x] **4.8 Validation of `BehavioralResistor`.** Implement `IRuleSubject` with a path between its nodes, as the voltage source does. Unlike the voltage source, it doesn't fix the voltage between them.
   Test: a circuit whose only DC path runs through the resistor, and a floating node that is only used in its expression.
-- [ ] **4.9 Repeated parsing** (`Components/BehavioralSources/Parameters.cs:56`). Clear `_isDirty` after parsing.
+- [x] **4.9 Repeated parsing** (`Components/BehavioralSources/Parameters.cs:56`). Clear `_isDirty` after parsing.
+  Test: the number of times that a simulation parses the expression, and parsing again after a change of the expression or the parse action, or after a failure.
 - [ ] **4.10 Check `idt_slope` in DC** (`Components/BehavioralSources/BuilderHelper.cs:93`, `:124`) **(read)**. It returns `1e12` in one case and `1e-12` in the other. Find out which is intended before changing anything.
 - [ ] **4.11 `I(...)` in AC of a component without a branch current** (`.Where(d => state.Map.Contains(d.Variable))` in the `Frequency.cs` of the four behavioral components). The current of an independent or behavioral current source, or of a resistor, isn't a variable of the solver, so its contribution is left out and the gain is always 0. The operating point is right, because it iterates.
   Test: the AC gain of `3*I(I1)`, `3*I(B1)` and `3*I(R1)`, with a behavioral current source as `B1`.
@@ -146,6 +147,7 @@ Mention these in the release notes:
 - `NodeReplacer.BuildNode` has a different return type (1.6).
 - `BehavioralContributions.Apply` is removed. Use `Load` instead (4.1).
 - The behaviors of `LaplaceVoltageControlledCurrentSource` no longer have a `Branch`, which was always `null`. Use the property `i` instead (4.6).
+- `ParseAction` is only called again after `Expression` or `ParseAction` changes. A parse action that depends on anything else has to be assigned again as a new delegate (4.9).
 
 ## Done when
 
