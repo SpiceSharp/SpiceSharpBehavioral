@@ -11,6 +11,12 @@ namespace SpiceSharp.Components.LaplaceBehaviors
     /// Time-dependent behavior for Laplace-based components.
     /// </summary>
     /// <remarks>
+    /// The input U is first divided by the denominator D(s). The states are X = U / D(s) and its
+    /// derivatives, and the output is the sum of the states weighted by the numerator. The states are
+    /// found by integrating the highest one instead of differentiating the input, because its higher
+    /// derivatives jump if the input has corners, which would make the timestep collapse. Only a
+    /// numerator with a higher order than the denominator still needs differentiation.
+    ///
     /// The delay is applied to the output of the transfer function rather than to its input. This is
     /// equivalent, but it avoids taking derivatives of an interpolated signal.
     /// </remarks>
@@ -27,7 +33,16 @@ namespace SpiceSharp.Components.LaplaceBehaviors
         private const double _noiseTolerance = 1e-12;
 
         private readonly Parameters _bp;
-        private readonly IDerivative[] _dNumerator, _dDenominator;
+
+        // The number of states that are integrated, which is the order of the denominator
+        private readonly int _order;
+
+        // Item i has state i as its value, and state i + 1 as its derivative
+        private readonly IDerivative[] _states;
+
+        // For each state, the slope to the highest integrated state and the value if that one is 0
+        private readonly double[] _slopes, _offsets;
+
         private readonly ITimeSimulationState _state;
         private readonly IIntegrationMethod _method;
 
@@ -53,36 +68,40 @@ namespace SpiceSharp.Components.LaplaceBehaviors
         {
             _bp = context.GetParameterSet<Parameters>();
 
-            // Create derivatives for the numerator and denominator
             _state = context.GetState<ITimeSimulationState>();
             _method = context.GetState<IIntegrationMethod>();
-            if (_bp.Numerator.Length > 1)
-            {
-                _dNumerator = new IDerivative[_bp.Numerator.Length - 1];
-                for (int i = 0; i < _dNumerator.Length; i++)
-                    _dNumerator[i] = _method.CreateDerivative();
-            }
-            else
-                _dNumerator = null;
-            if (_bp.Denominator.Length > 1)
-            {
-                _dDenominator = new IDerivative[_bp.Denominator.Length - 1];
-                for (int i = 0; i < _dDenominator.Length; i++)
-                    _dDenominator[i] = _method.CreateDerivative();
-            }
-            else
-                _dDenominator = null;
+
+            // If the order of the numerator is higher than that of the denominator, then the remaining
+            // derivatives can't be integrated. They can jump, so they shouldn't limit the timestep.
+            _order = GetOrder(_bp.Denominator);
+            _states = new IDerivative[Math.Max(_order, GetOrder(_bp.Numerator))];
+            for (int i = 0; i < _states.Length; i++)
+                _states[i] = _method.CreateDerivative(i <= _order);
+            _slopes = new double[_states.Length + 1];
+            _offsets = new double[_states.Length + 1];
             if (_bp.Delay > 0)
                 _output = new DelayedSignal(1, _bp.Delay);
+        }
+
+        /// <summary>
+        /// Gets the order of a polynomial.
+        /// </summary>
+        /// <param name="coefficients">The coefficients, starting with the constant.</param>
+        /// <returns>The order, ignoring the highest coefficients that are 0.</returns>
+        private static int GetOrder(double[] coefficients)
+        {
+            int order = coefficients.Length - 1;
+            while (order > 0 && coefficients[order].Equals(0.0))
+                order--;
+            return order;
         }
 
         /// <inheritdoc/>
         public void InitializeStates()
         {
-            if (_dNumerator != null)
-                _dNumerator[0].Value = Input;
-            if (_dDenominator != null)
-                _dDenominator[0].Value = Input / _bp.Denominator[0] * _bp.Numerator[0];
+            // All derivatives are 0 in the operating point
+            for (int i = 0; i < _states.Length; i++)
+                _states[i].Value = i == 0 ? Input / _bp.Denominator[0] : 0.0;
             if (_output != null)
             {
                 // The output is assumed to be constant before t = 0
@@ -176,7 +195,7 @@ namespace SpiceSharp.Components.LaplaceBehaviors
         /// <inheritdoc/>
         void IBiasingBehavior.Load()
         {
-            double du, dy, fu, fy;
+            double du, fy;
             if (_state.UseDc)
             {
                 du = _bp.Numerator[0] / _bp.Denominator[0];
@@ -184,75 +203,56 @@ namespace SpiceSharp.Components.LaplaceBehaviors
                 return;
             }
 
-            du = _bp.Numerator[0];
-            fu = _bp.Numerator[0] * Input;
-            if (_dNumerator != null)
+            // Write the states as x[i] = slopes[i] * x[order] + offsets[i]. The integration method uses
+            // x[i + 1] = g * x[i] + b(x_previous), where b can be found using any "fake" value of x[i].
+            // Solving this for x[i] integrates x[i + 1]. Doing it the other way around would amplify
+            // rounding errors for each derivative.
+            double g = _method.Slope;
+            _slopes[_order] = 1.0;
+            _offsets[_order] = 0.0;
+            double slope = _bp.Denominator[_order], offset = 0.0;
+            for (int i = _order - 1; i >= 0; i--)
             {
-                // There are derivatives
-                _dNumerator[0].Value = Input;
-                _dNumerator[0].Derive();
-                double g = _method.Slope; // Jacobian for derivative in time
-                du += _bp.Numerator[1] * g;
-                fu += _bp.Numerator[1] * _dNumerator[0].Derivative;
-
-                for (int i = 1; i < _dNumerator.Length; i++)
-                {
-                    _dNumerator[i].Value = _dNumerator[i - 1].Derivative;
-                    _dNumerator[i].Derive();
-                    g *= _method.Slope;
-                    du += _bp.Numerator[i + 1] * g;
-                    fu += _bp.Numerator[i + 1] * _dNumerator[i].Derivative;
-                }
+                double previous = _states[i].GetPreviousValue(1);
+                _states[i].Value = previous;
+                _states[i].Derive();
+                _slopes[i] = _slopes[i + 1] / g;
+                _offsets[i] = previous + (_offsets[i + 1] - _states[i].Derivative) / g;
+                slope += _bp.Denominator[i] * _slopes[i];
+                offset += _bp.Denominator[i] * _offsets[i];
             }
 
-            // The denominator is a bit less straight-forward
-            // We need the derivative of the output, but the output
-            // is solved by the solver. We need to assume that the
-            // output Y = dy*y + b(y_previous)
-            // "a" can be calculated relatively easily.
-            // The second term is independent of the solution, but to
-            // get it, we need a "fake" solution.
-            // Unfortunately, this also means we need to derive twice,
-            // once for the "fake" solution, and once for the "real"
-            // solution.
-            dy = _bp.Denominator[0];
-            double b = 0.0;
-            if (_dDenominator != null)
+            // The states weighted by the denominator add up to the input, which gives the highest state
+            double highest = (Input - offset) / slope;
+
+            // Update the states, and calculate the output by weighting them by the numerator
+            du = 0.0;
+            fy = 0.0;
+            for (int i = 0; i <= _states.Length; i++)
             {
-                // There are derivatives
-                double fake_solution = _dDenominator[0].GetPreviousValue(1);
-                _dDenominator[0].Value = fake_solution;
-                _dDenominator[0].Derive();
-                double g = _method.Slope; // Jacobian for derivative in time
-                dy += _bp.Denominator[1] * g;
-                b += _bp.Denominator[1] * (_dDenominator[0].Derivative - g * fake_solution);
-                for (int i = 1; i < _dDenominator.Length; i++)
+                double value;
+                if (i <= _order)
+                    value = _slopes[i] * highest + _offsets[i];
+                else
                 {
-                    _dDenominator[i].Value = _dDenominator[i - 1].Derivative;
-                    _dDenominator[i].Derive();
-                    g *= _method.Slope;
-                    dy += _bp.Denominator[i + 1] * g;
-                    b += _bp.Denominator[i + 1] * (_dDenominator[i].Derivative - g * fake_solution);
+                    // Differentiate the previous state
+                    value = _states[i - 1].Derivative;
+                    _slopes[i] = _slopes[i - 1] * g;
                 }
-            }
-
-            // We should now be able to calculate the actual output
-            fy = (fu - b) / dy;
-
-            // Update the actual derivatives and stuff
-            if (_dDenominator != null)
-            {
-                _dDenominator[0].Value = fy;
-                _dDenominator[0].Derive();
-                for (int i = 1; i < _dDenominator.Length; i++)
+                if (i < _states.Length)
                 {
-                    _dDenominator[i].Value = _dDenominator[i - 1].Derivative;
-                    _dDenominator[i].Derive();
+                    _states[i].Value = value;
+                    _states[i].Derive();
+                }
+                if (i < _bp.Numerator.Length)
+                {
+                    du += _bp.Numerator[i] * _slopes[i];
+                    fy += _bp.Numerator[i] * value;
                 }
             }
 
             // Apply to jacobian and rhs-vector
-            du /= dy;
+            du /= slope;
             if (_output != null)
             {
                 // Only depends on the current output if the delay is shorter than the timestep

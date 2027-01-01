@@ -10,6 +10,12 @@ namespace SpiceSharpBehavioralTest.Components
     [TestFixture]
     public class LaplaceVoltageControlledVoltageSourceTests
     {
+        /// <summary>
+        /// Creates an input that is either smooth or has corners.
+        /// </summary>
+        private static VoltageSource CreateInput(bool pulse)
+            => new("V1", "in", "0", pulse ? new Pulse(0, 1, 1e-6, 1e-9, 1e-9, 2e-6, 5e-6) : (IWaveformDescription)new Sine(0, 1, 1e5));
+
         [Test]
         public void When_Static_Expect_Reference()
         {
@@ -90,11 +96,11 @@ namespace SpiceSharpBehavioralTest.Components
         }
 
         [Test]
-        public void When_TransientSecondOrderHighPass_Expect_Reference()
+        public void When_TransientSecondOrderHighPass_Expect_Reference([Values] bool pulse)
         {
             // Two high-pass RC filters with time constants of 1us and 2us, separated by a buffer
             var ckt = new Circuit(
-                new VoltageSource("V1", "in", "0", new Sine(0, 1, 1e5)),
+                CreateInput(pulse),
                 new Capacitor("C1", "in", "x", 1e-9),
                 new Resistor("R1", "x", "0", 1e3),
                 new VoltageControlledVoltageSource("E1", "y", "0", "x", "0", 1.0),
@@ -114,13 +120,13 @@ namespace SpiceSharpBehavioralTest.Components
         }
 
         [Test]
-        public void When_TransientThirdOrderNumerator_Expect_Reference()
+        public void When_TransientThirdOrderNumerator_Expect_Reference([Values] bool pulse)
         {
             // Three identical stages (1 + 2us*s) / (1 + 1us*s), so all coefficients of the numerator are used
             var num = new[] { 1.0, 2.0e-6 };
             var den = new[] { 1.0, 1.0e-6 };
             var ckt = new Circuit(
-                new VoltageSource("V1", "in", "0", new Sine(0, 1, 1e5)),
+                CreateInput(pulse),
                 new LaplaceVoltageControlledVoltageSource("E1", "x", "0", "in", "0", num, den),
                 new LaplaceVoltageControlledVoltageSource("E2", "y", "0", "x", "0", num, den),
                 new LaplaceVoltageControlledVoltageSource("E3", "out", "0", "y", "0", num, den),
@@ -135,7 +141,7 @@ namespace SpiceSharpBehavioralTest.Components
 
             foreach (int _ in tran.Run(ckt, Transient.ExportTransient))
             {
-                Assert.That(a.Value, Is.EqualTo(r.Value).Within(1e-8));
+                Assert.That(a.Value, Is.EqualTo(r.Value).Within(1e-12));
             }
         }
 
