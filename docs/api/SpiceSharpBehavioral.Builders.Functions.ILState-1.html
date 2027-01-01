@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Class ILState&lt;T&gt; </title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="Class ILState&lt;T&gt; ">
+    <meta name="generator" content="docfx ">
+  
+    <link rel="shortcut icon" href="../api/images/favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link href="https://fonts.googleapis.com/css?family=Roboto" rel="stylesheet"> 
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    <script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+  
+  
+  
+  </head>  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../api/images/favicon.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1">
+
+
+
+  <h1 id="SpiceSharpBehavioral_Builders_Functions_ILState_1" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1" class="text-break">Class ILState&lt;T&gt;</h1>
+  <div class="markdown level0 summary"><p>An instance for building functions.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><span class="xref">ILState&lt;T&gt;</span></div>
+      <div class="level2"><a class="xref" href="SpiceSharpBehavioral.Builders.Functions.ComplexILState.html">ComplexILState</a></div>
+      <div class="level2"><a class="xref" href="SpiceSharpBehavioral.Builders.Functions.RealILState.html">RealILState</a></div>
+  </div>
+  <div class="implements">
+    <h5>Implements</h5>
+    <div><a class="xref" href="SpiceSharpBehavioral.Builders.Functions.IILState-1.html">IILState</a>&lt;T&gt;</div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="SpiceSharpBehavioral.html">SpiceSharpBehavioral</a>.<a class="xref" href="SpiceSharpBehavioral.Builders.html">Builders</a>.<a class="xref" href="SpiceSharpBehavioral.Builders.Functions.html">Functions</a></h6>
+  <h6><strong>Assembly</strong>: SpiceSharpBehavioral.dll</h6>
+  <h5 id="SpiceSharpBehavioral_Builders_Functions_ILState_1_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public abstract class ILState&lt;T&gt; : IILState&lt;T&gt;</code></pre>
+  </div>
+  <h5 class="typeParameters">Type Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="constructors">Constructors
+</h3>
+  <a id="SpiceSharpBehavioral_Builders_Functions_ILState_1__ctor_" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.#ctor*"></a>
+  <h4 id="SpiceSharpBehavioral_Builders_Functions_ILState_1__ctor_SpiceSharpBehavioral_Builders_Functions_IFunctionBuilder__0__" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.#ctor(SpiceSharpBehavioral.Builders.Functions.IFunctionBuilder{`0})">ILState(IFunctionBuilder&lt;T&gt;)</h4>
+  <div class="markdown level1 summary"><p>Initializes a new instance of the <a class="xref" href="SpiceSharpBehavioral.Builders.Functions.ILState-1.html">ILState&lt;T&gt;</a> class.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected ILState(IFunctionBuilder&lt;T&gt; parent)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SpiceSharpBehavioral.Builders.Functions.IFunctionBuilder-1.html">IFunctionBuilder</a>&lt;T&gt;</td>
+        <td><span class="parametername">parent</span></td>
+        <td><p>The parent function builder.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="properties">Properties
+</h3>
+  <a id="SpiceSharpBehavioral_Builders_Functions_ILState_1_Builder_" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.Builder*"></a>
+  <h4 id="SpiceSharpBehavioral_Builders_Functions_ILState_1_Builder" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.Builder">Builder</h4>
+  <div class="markdown level1 summary"><p>Gets the builder.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IFunctionBuilder&lt;T&gt; Builder { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SpiceSharpBehavioral.Builders.Functions.IFunctionBuilder-1.html">IFunctionBuilder</a>&lt;T&gt;</td>
+        <td><p>The builder.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="SpiceSharpBehavioral_Builders_Functions_ILState_1_Generator_" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.Generator*"></a>
+  <h4 id="SpiceSharpBehavioral_Builders_Functions_ILState_1_Generator" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.Generator">Generator</h4>
+  <div class="markdown level1 summary"><p>Gets the IL generator.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ILGenerator Generator { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.reflection.emit.ilgenerator">ILGenerator</a></td>
+        <td><p>The IL generator.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+</h3>
+  <a id="SpiceSharpBehavioral_Builders_Functions_ILState_1_Call_" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.Call*"></a>
+  <h4 id="SpiceSharpBehavioral_Builders_Functions_ILState_1_Call_System_Func__0__0__0__0__System_Collections_Generic_IReadOnlyList_SpiceSharpBehavioral_Parsers_Nodes_Node__" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.Call(System.Func{`0,`0,`0,`0},System.Collections.Generic.IReadOnlyList{SpiceSharpBehavioral.Parsers.Nodes.Node})">Call(Func&lt;T, T, T, T&gt;, IReadOnlyList&lt;Node&gt;)</h4>
+  <div class="markdown level1 summary"><p>Calls the specified function.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Call(Func&lt;T, T, T, T&gt; function, IReadOnlyList&lt;Node&gt; args)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-4">Func</a>&lt;T, T, T, T&gt;</td>
+        <td><span class="parametername">function</span></td>
+        <td><p>The function.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="SpiceSharpBehavioral.Parsers.Nodes.Node.html">Node</a>&gt;</td>
+        <td><span class="parametername">args</span></td>
+        <td><p>The arguments.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SpiceSharpBehavioral.Diagnostics.ArgumentMismatchException.html">ArgumentMismatchException</a></td>
+        <td><p>Thrown if there aren't three arguments.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="SpiceSharpBehavioral_Builders_Functions_ILState_1_Call_" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.Call*"></a>
+  <h4 id="SpiceSharpBehavioral_Builders_Functions_ILState_1_Call_System_Func__0__0__0__System_Collections_Generic_IReadOnlyList_SpiceSharpBehavioral_Parsers_Nodes_Node__" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.Call(System.Func{`0,`0,`0},System.Collections.Generic.IReadOnlyList{SpiceSharpBehavioral.Parsers.Nodes.Node})">Call(Func&lt;T, T, T&gt;, IReadOnlyList&lt;Node&gt;)</h4>
+  <div class="markdown level1 summary"><p>Calls the specified function.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Call(Func&lt;T, T, T&gt; function, IReadOnlyList&lt;Node&gt; args)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-3">Func</a>&lt;T, T, T&gt;</td>
+        <td><span class="parametername">function</span></td>
+        <td><p>The function.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="SpiceSharpBehavioral.Parsers.Nodes.Node.html">Node</a>&gt;</td>
+        <td><span class="parametername">args</span></td>
+        <td><p>The arguments.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SpiceSharpBehavioral.Diagnostics.ArgumentMismatchException.html">ArgumentMismatchException</a></td>
+        <td><p>Thrown if there aren't two arguments.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="SpiceSharpBehavioral_Builders_Functions_ILState_1_Call_" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.Call*"></a>
+  <h4 id="SpiceSharpBehavioral_Builders_Functions_ILState_1_Call_System_Func__0__0__System_Collections_Generic_IReadOnlyList_SpiceSharpBehavioral_Parsers_Nodes_Node__" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.Call(System.Func{`0,`0},System.Collections.Generic.IReadOnlyList{SpiceSharpBehavioral.Parsers.Nodes.Node})">Call(Func&lt;T, T&gt;, IReadOnlyList&lt;Node&gt;)</h4>
+  <div class="markdown level1 summary"><p>Calls the specified function.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Call(Func&lt;T, T&gt; function, IReadOnlyList&lt;Node&gt; args)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;T, T&gt;</td>
+        <td><span class="parametername">function</span></td>
+        <td><p>The function.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="SpiceSharpBehavioral.Parsers.Nodes.Node.html">Node</a>&gt;</td>
+        <td><span class="parametername">args</span></td>
+        <td><p>The arguments.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SpiceSharpBehavioral.Diagnostics.ArgumentMismatchException.html">ArgumentMismatchException</a></td>
+        <td><p>Thrown if there isn't one argument.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="SpiceSharpBehavioral_Builders_Functions_ILState_1_Call_" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.Call*"></a>
+  <h4 id="SpiceSharpBehavioral_Builders_Functions_ILState_1_Call_System_Func__0__" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.Call(System.Func{`0})">Call(Func&lt;T&gt;)</h4>
+  <div class="markdown level1 summary"><p>Calls the specified function.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Call(Func&lt;T&gt; function)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-1">Func</a>&lt;T&gt;</td>
+        <td><span class="parametername">function</span></td>
+        <td><p>The function.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="SpiceSharpBehavioral_Builders_Functions_ILState_1_Call_" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.Call*"></a>
+  <h4 id="SpiceSharpBehavioral_Builders_Functions_ILState_1_Call_System_Object_System_Reflection_MethodInfo_System_Collections_Generic_IReadOnlyList_SpiceSharpBehavioral_Parsers_Nodes_Node__" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.Call(System.Object,System.Reflection.MethodInfo,System.Collections.Generic.IReadOnlyList{SpiceSharpBehavioral.Parsers.Nodes.Node})">Call(object, MethodInfo, IReadOnlyList&lt;Node&gt;)</h4>
+  <div class="markdown level1 summary"><p>Calls the specified method where all arguments are doubles.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Call(object target, MethodInfo method, IReadOnlyList&lt;Node&gt; args)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></td>
+        <td><span class="parametername">target</span></td>
+        <td><p>The target.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.reflection.methodinfo">MethodInfo</a></td>
+        <td><span class="parametername">method</span></td>
+        <td><p>The method.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="SpiceSharpBehavioral.Parsers.Nodes.Node.html">Node</a>&gt;</td>
+        <td><span class="parametername">args</span></td>
+        <td><p>The arguments.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SpiceSharpBehavioral.Diagnostics.ArgumentMismatchException.html">ArgumentMismatchException</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="SpiceSharpBehavioral_Builders_Functions_ILState_1_CreateFunction_" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.CreateFunction*"></a>
+  <h4 id="SpiceSharpBehavioral_Builders_Functions_ILState_1_CreateFunction" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.CreateFunction">CreateFunction()</h4>
+  <div class="markdown level1 summary"><p>Creates the function.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Func&lt;T&gt; CreateFunction()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-1">Func</a>&lt;T&gt;</td>
+        <td><p>The function.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="SpiceSharpBehavioral_Builders_Functions_ILState_1_OnFunctionFound_" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.OnFunctionFound*"></a>
+  <h4 id="SpiceSharpBehavioral_Builders_Functions_ILState_1_OnFunctionFound_SpiceSharpBehavioral_Builders_Functions_FunctionFoundEventArgs__0__" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.OnFunctionFound(SpiceSharpBehavioral.Builders.Functions.FunctionFoundEventArgs{`0})">OnFunctionFound(FunctionFoundEventArgs&lt;T&gt;)</h4>
+  <div class="markdown level1 summary"><p>Call when a function has been encountered.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected void OnFunctionFound(FunctionFoundEventArgs&lt;T&gt; args)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SpiceSharpBehavioral.Builders.Functions.FunctionFoundEventArgs-1.html">FunctionFoundEventArgs</a>&lt;T&gt;</td>
+        <td><span class="parametername">args</span></td>
+        <td><p>The event arguments.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="SpiceSharpBehavioral_Builders_Functions_ILState_1_OnVariableFound_" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.OnVariableFound*"></a>
+  <h4 id="SpiceSharpBehavioral_Builders_Functions_ILState_1_OnVariableFound_SpiceSharpBehavioral_Builders_Functions_VariableFoundEventArgs__0__" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.OnVariableFound(SpiceSharpBehavioral.Builders.Functions.VariableFoundEventArgs{`0})">OnVariableFound(VariableFoundEventArgs&lt;T&gt;)</h4>
+  <div class="markdown level1 summary"><p>Call when a variable has been encountered.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected void OnVariableFound(VariableFoundEventArgs&lt;T&gt; args)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SpiceSharpBehavioral.Builders.Functions.VariableFoundEventArgs-1.html">VariableFoundEventArgs</a>&lt;T&gt;</td>
+        <td><span class="parametername">args</span></td>
+        <td><p>The event arguments.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="SpiceSharpBehavioral_Builders_Functions_ILState_1_Push_" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.Push*"></a>
+  <h4 id="SpiceSharpBehavioral_Builders_Functions_ILState_1_Push__0_" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.Push(`0)">Push(T)</h4>
+  <div class="markdown level1 summary"><p>Pushes a value on the stack.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public abstract void Push(T value)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">T</span></td>
+        <td><span class="parametername">value</span></td>
+        <td><p>The value.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="SpiceSharpBehavioral_Builders_Functions_ILState_1_Push_" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.Push*"></a>
+  <h4 id="SpiceSharpBehavioral_Builders_Functions_ILState_1_Push_SpiceSharpBehavioral_Parsers_Nodes_Node_" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.Push(SpiceSharpBehavioral.Parsers.Nodes.Node)">Push(Node)</h4>
+  <div class="markdown level1 summary"><p>Pushes an expression on the stack.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public abstract void Push(Node node)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SpiceSharpBehavioral.Parsers.Nodes.Node.html">Node</a></td>
+        <td><span class="parametername">node</span></td>
+        <td><p>The node.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="SpiceSharpBehavioral_Builders_Functions_ILState_1_PushCheck_" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.PushCheck*"></a>
+  <h4 id="SpiceSharpBehavioral_Builders_Functions_ILState_1_PushCheck_System_Reflection_Emit_OpCode_SpiceSharpBehavioral_Parsers_Nodes_Node_SpiceSharpBehavioral_Parsers_Nodes_Node_" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.PushCheck(System.Reflection.Emit.OpCode,SpiceSharpBehavioral.Parsers.Nodes.Node,SpiceSharpBehavioral.Parsers.Nodes.Node)">PushCheck(OpCode, Node, Node)</h4>
+  <div class="markdown level1 summary"><p>Pushes a check on the stack.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void PushCheck(OpCode opCode, Node ifTrue, Node ifFalse)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.reflection.emit.opcode">OpCode</a></td>
+        <td><span class="parametername">opCode</span></td>
+        <td><p>The opcode that checks and jumps.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SpiceSharpBehavioral.Parsers.Nodes.Node.html">Node</a></td>
+        <td><span class="parametername">ifTrue</span></td>
+        <td><p>The result if true.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SpiceSharpBehavioral.Parsers.Nodes.Node.html">Node</a></td>
+        <td><span class="parametername">ifFalse</span></td>
+        <td><p>The result if false.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">SpiceSharpException</span></td>
+        <td><p>Thrown if the operator code is invalid.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="SpiceSharpBehavioral_Builders_Functions_ILState_1_PushDouble_" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.PushDouble*"></a>
+  <h4 id="SpiceSharpBehavioral_Builders_Functions_ILState_1_PushDouble_System_Double_" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.PushDouble(System.Double)">PushDouble(double)</h4>
+  <div class="markdown level1 summary"><p>Pushes the specified double value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void PushDouble(double value)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></td>
+        <td><span class="parametername">value</span></td>
+        <td><p>The value.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="SpiceSharpBehavioral_Builders_Functions_ILState_1_PushInt_" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.PushInt*"></a>
+  <h4 id="SpiceSharpBehavioral_Builders_Functions_ILState_1_PushInt_System_Int32_" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.PushInt(System.Int32)">PushInt(int)</h4>
+  <div class="markdown level1 summary"><p>Pushes the specified index.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void PushInt(int index)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">index</span></td>
+        <td><p>The index.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="events">Events
+</h3>
+  <h4 id="SpiceSharpBehavioral_Builders_Functions_ILState_1_FunctionFound" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.FunctionFound">FunctionFound</h4>
+  <div class="markdown level1 summary"><p>Occurs when a function was encountered.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event EventHandler&lt;FunctionFoundEventArgs&lt;T&gt;&gt; FunctionFound</code></pre>
+  </div>
+  <h5 class="eventType">Event Type</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler-1">EventHandler</a>&lt;<a class="xref" href="SpiceSharpBehavioral.Builders.Functions.FunctionFoundEventArgs-1.html">FunctionFoundEventArgs</a>&lt;T&gt;&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h4 id="SpiceSharpBehavioral_Builders_Functions_ILState_1_VariableFound" data-uid="SpiceSharpBehavioral.Builders.Functions.ILState`1.VariableFound">VariableFound</h4>
+  <div class="markdown level1 summary"><p>Occurs when a variable was encountered.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event EventHandler&lt;VariableFoundEventArgs&lt;T&gt;&gt; VariableFound</code></pre>
+  </div>
+  <h5 class="eventType">Event Type</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler-1">EventHandler</a>&lt;<a class="xref" href="SpiceSharpBehavioral.Builders.Functions.VariableFoundEventArgs-1.html">VariableFoundEventArgs</a>&lt;T&gt;&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="implements">Implements</h3>
+  <div>
+      <a class="xref" href="SpiceSharpBehavioral.Builders.Functions.IILState-1.html">IILState&lt;T&gt;</a>
+  </div>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

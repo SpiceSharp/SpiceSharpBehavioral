@@ -1,6 +1,6 @@
 {
-  "homepages": [],
-  "source_base_path": "D:/Sven/Documents/Visual Studio/Projects/SpiceSharpBehavioral",
+  "docfx_version": "2.82.0+313077c44426d596596696a799f0d672bf347920",
+  "source_base_path": "C:/Users/sven.boulanger/Documents/Visual Studio 2022/Projects/SpiceSharpBehavioral/SpiceSharpBehavioral",
   "xrefmap": "xrefmap.yml",
   "files": [
     {
@@ -8,635 +8,1576 @@
       "source_relative_path": "README.md",
       "output": {
         ".html": {
-          "relative_path": "README.html",
-          "hash": "zb31el9F0DbnQF6aVqHiqw=="
+          "relative_path": "README.html"
         }
       },
-      "is_incremental": false,
       "version": ""
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralComponents.BehavioralBindingContext.yml",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralCapacitor.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharp.Components.BehavioralComponents.BehavioralBindingContext.html",
-          "hash": "BU7dHrI1wA1lpcQGbuavtw=="
+          "relative_path": "api/SpiceSharp.Components.BehavioralCapacitor.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.BehavioralCapacitor",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralCapacitor.yml\" sourcestartlinenumber=\"1\">A behavioral capacitor.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralComponents.BehavioralComponent.yml",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralCapacitorBehaviors.Biasing.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharp.Components.BehavioralComponents.BehavioralComponent.html",
-          "hash": "cN941nJv3T9HuMGgtyf7oA=="
+          "relative_path": "api/SpiceSharp.Components.BehavioralCapacitorBehaviors.Biasing.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.BehavioralCapacitorBehaviors.Biasing",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralCapacitorBehaviors.Biasing.yml\" sourcestartlinenumber=\"1\">Biasing behavior for a <xref href=\"SpiceSharp.Components.BehavioralCapacitor\" data-throw-if-not-resolved=\"false\"></xref></p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralComponents.Parameters.BuilderFactoryMethod.yml",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralCapacitorBehaviors.Frequency.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharp.Components.BehavioralComponents.Parameters.BuilderFactoryMethod.html",
-          "hash": "6/29U+BQ22UnP/AiTcO6Iw=="
+          "relative_path": "api/SpiceSharp.Components.BehavioralCapacitorBehaviors.Frequency.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.BehavioralCapacitorBehaviors.Frequency",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralCapacitorBehaviors.Frequency.yml\" sourcestartlinenumber=\"1\">Frequency behavior for a <xref href=\"SpiceSharp.Components.BehavioralCapacitor\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralComponents.Parameters.yml",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralCapacitorBehaviors.Time.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharp.Components.BehavioralComponents.Parameters.html",
-          "hash": "jejV8hFSPlfK5sLatEYDBg=="
+          "relative_path": "api/SpiceSharp.Components.BehavioralCapacitorBehaviors.Time.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.BehavioralCapacitorBehaviors.Time",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralCapacitorBehaviors.Time.yml\" sourcestartlinenumber=\"1\">Time-dependent behavior for a <xref href=\"SpiceSharp.Components.BehavioralCapacitor\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralComponents.yml",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralCapacitorBehaviors.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharp.Components.BehavioralComponents.html",
-          "hash": "pF3rHPuh84uMbK1kVeveVQ=="
+          "relative_path": "api/SpiceSharp.Components.BehavioralCapacitorBehaviors.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.BehavioralCapacitorBehaviors",
+      "Summary": null
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralCurrentSource.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharp.Components.BehavioralCurrentSource.html",
-          "hash": "0GbihF3QUsRYnpriytiwWA=="
+          "relative_path": "api/SpiceSharp.Components.BehavioralCurrentSource.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.BehavioralCurrentSource",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralCurrentSource.yml\" sourcestartlinenumber=\"1\">A behavioral current source.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralCurrentSourceBehaviors.BiasingBehavior.yml",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralCurrentSourceBehaviors.Biasing.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharp.Components.BehavioralCurrentSourceBehaviors.BiasingBehavior.html",
-          "hash": "gxRc7p3GOi0YfqzAuEa/PA=="
+          "relative_path": "api/SpiceSharp.Components.BehavioralCurrentSourceBehaviors.Biasing.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.BehavioralCurrentSourceBehaviors.Biasing",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralCurrentSourceBehaviors.Biasing.yml\" sourcestartlinenumber=\"1\">Biasing behavior for a <xref href=\"SpiceSharp.Components.BehavioralCurrentSource\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralCurrentSourceBehaviors.FrequencyBehavior.yml",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralCurrentSourceBehaviors.Frequency.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharp.Components.BehavioralCurrentSourceBehaviors.FrequencyBehavior.html",
-          "hash": "pRffKHng2sle2CO9AFr2SQ=="
+          "relative_path": "api/SpiceSharp.Components.BehavioralCurrentSourceBehaviors.Frequency.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.BehavioralCurrentSourceBehaviors.Frequency",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralCurrentSourceBehaviors.Frequency.yml\" sourcestartlinenumber=\"1\">Frequency behavior for a <xref href=\"SpiceSharp.Components.BehavioralCurrentSource\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralCurrentSourceBehaviors.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharp.Components.BehavioralCurrentSourceBehaviors.html",
-          "hash": "RXQp5hg1MPIYLYkuplF9Lw=="
+          "relative_path": "api/SpiceSharp.Components.BehavioralCurrentSourceBehaviors.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.BehavioralCurrentSourceBehaviors",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralResistor.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.BehavioralResistor.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.BehavioralResistor",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralResistor.yml\" sourcestartlinenumber=\"1\">A behavioral resistor.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralResistorBehaviors.Biasing.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.BehavioralResistorBehaviors.Biasing.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.BehavioralResistorBehaviors.Biasing",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralResistorBehaviors.Biasing.yml\" sourcestartlinenumber=\"1\">Biasing behavior for a <xref href=\"SpiceSharp.Components.BehavioralResistor\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralResistorBehaviors.Frequency.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.BehavioralResistorBehaviors.Frequency.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.BehavioralResistorBehaviors.Frequency",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralResistorBehaviors.Frequency.yml\" sourcestartlinenumber=\"1\">Frequency behavior for a <xref href=\"SpiceSharp.Components.BehavioralVoltageSource\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralResistorBehaviors.ResistorParameters.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.BehavioralResistorBehaviors.ResistorParameters.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.BehavioralResistorBehaviors.ResistorParameters",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralResistorBehaviors.ResistorParameters.yml\" sourcestartlinenumber=\"1\">Parameters that are specific to a <xref href=\"SpiceSharp.Components.BehavioralResistor\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralResistorBehaviors.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.BehavioralResistorBehaviors.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.BehavioralResistorBehaviors",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralSources.BehavioralBindingContext.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.BehavioralSources.BehavioralBindingContext.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.BehavioralSources.BehavioralBindingContext",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralSources.BehavioralBindingContext.yml\" sourcestartlinenumber=\"1\">A context for behavioral components.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralSources.BehavioralComponent.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.BehavioralSources.BehavioralComponent.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.BehavioralSources.BehavioralComponent",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralSources.BehavioralComponent.yml\" sourcestartlinenumber=\"1\">A base implementation for behavioral components.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralSources.BehavioralContributions-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.BehavioralSources.BehavioralContributions-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.BehavioralSources.BehavioralContributions<T>",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralSources.BehavioralContributions-1.yml\" sourcestartlinenumber=\"1\">A class for handling matrix/rhs contributions for behavioral components.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralSources.BuilderCreatedEventArgs-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.BehavioralSources.BuilderCreatedEventArgs-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.BehavioralSources.BuilderCreatedEventArgs<T>",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralSources.BuilderCreatedEventArgs-1.yml\" sourcestartlinenumber=\"1\">Event arguments for when a builder has been created.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralSources.BuilderHelper.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.BehavioralSources.BuilderHelper.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.BehavioralSources.BuilderHelper",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralSources.BuilderHelper.yml\" sourcestartlinenumber=\"1\">Helper methods for behavioral components.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralSources.ILinearCurrentBehavior.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.BehavioralSources.ILinearCurrentBehavior.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.BehavioralSources.ILinearCurrentBehavior",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralSources.ILinearCurrentBehavior.yml\" sourcestartlinenumber=\"1\">A frequency behavior without a branch current, that can describe its current using the variables of the solver.\nImplement this to allow behavioral components to use the current in small-signal analysis.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralSources.LinearCurrent.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.BehavioralSources.LinearCurrent.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.BehavioralSources.LinearCurrent",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralSources.LinearCurrent.yml\" sourcestartlinenumber=\"1\">A small-signal current that isn't a variable of the solver, but that is a linear function of those variables.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralSources.Parameters.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.BehavioralSources.Parameters.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.BehavioralSources.Parameters",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralSources.Parameters.yml\" sourcestartlinenumber=\"1\">Base parameters for a behavioral component.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralSources.VariableNodeComparer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.BehavioralSources.VariableNodeComparer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.BehavioralSources.VariableNodeComparer",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralSources.VariableNodeComparer.yml\" sourcestartlinenumber=\"1\">A specialized comparer for <xref href=\"SpiceSharpBehavioral.Parsers.Nodes.VariableNode\" data-throw-if-not-resolved=\"false\"></xref> that can account for\nnode and entity names.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralSources.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.BehavioralSources.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.BehavioralSources",
+      "Summary": null
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralVoltageSource.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharp.Components.BehavioralVoltageSource.html",
-          "hash": "29v9goriSOrwuO1Xgb6+kA=="
+          "relative_path": "api/SpiceSharp.Components.BehavioralVoltageSource.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.BehavioralVoltageSource",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralVoltageSource.yml\" sourcestartlinenumber=\"1\">A behavioral voltage source.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralVoltageSourceBehaviors.BiasingBehavior.yml",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralVoltageSourceBehaviors.Biasing.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharp.Components.BehavioralVoltageSourceBehaviors.BiasingBehavior.html",
-          "hash": "iSw2HwWiE8JmBCLynw/h6w=="
+          "relative_path": "api/SpiceSharp.Components.BehavioralVoltageSourceBehaviors.Biasing.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.BehavioralVoltageSourceBehaviors.Biasing",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralVoltageSourceBehaviors.Biasing.yml\" sourcestartlinenumber=\"1\">Biasing behavior for a <xref href=\"SpiceSharp.Components.BehavioralVoltageSource\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralVoltageSourceBehaviors.FrequencyBehavior.yml",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralVoltageSourceBehaviors.Frequency.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharp.Components.BehavioralVoltageSourceBehaviors.FrequencyBehavior.html",
-          "hash": "8tJZlmMa2PwrJeAgi2ZOLw=="
+          "relative_path": "api/SpiceSharp.Components.BehavioralVoltageSourceBehaviors.Frequency.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.BehavioralVoltageSourceBehaviors.Frequency",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralVoltageSourceBehaviors.Frequency.yml\" sourcestartlinenumber=\"1\">Frequency behavior for a <xref href=\"SpiceSharp.Components.BehavioralVoltageSource\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.BehavioralVoltageSourceBehaviors.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharp.Components.BehavioralVoltageSourceBehaviors.html",
-          "hash": "Uielaj2rayMCaL5aktKjvQ=="
+          "relative_path": "api/SpiceSharp.Components.BehavioralVoltageSourceBehaviors.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.BehavioralVoltageSourceBehaviors",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceBehaviors.Biasing.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.LaplaceBehaviors.Biasing.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.LaplaceBehaviors.Biasing",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceBehaviors.Biasing.yml\" sourcestartlinenumber=\"1\">A generic biasing behavior for Laplace components.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceBehaviors.Frequency.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.LaplaceBehaviors.Frequency.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.LaplaceBehaviors.Frequency",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceBehaviors.Frequency.yml\" sourcestartlinenumber=\"1\">Frequency behavior for Laplace-based components.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceBehaviors.Parameters.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.LaplaceBehaviors.Parameters.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.LaplaceBehaviors.Parameters",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceBehaviors.Parameters.yml\" sourcestartlinenumber=\"1\">Base parameters for a Laplace-based component.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceBehaviors.Time.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.LaplaceBehaviors.Time.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.LaplaceBehaviors.Time",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceBehaviors.Time.yml\" sourcestartlinenumber=\"1\">Time-dependent behavior for Laplace-based components.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceBehaviors.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.LaplaceBehaviors.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.LaplaceBehaviors",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceCurrentControlledCurrentSource.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.LaplaceCurrentControlledCurrentSource.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.LaplaceCurrentControlledCurrentSource",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceCurrentControlledCurrentSource.yml\" sourcestartlinenumber=\"1\">A current-controlled current source that is described by a transfer function.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceCurrentControlledCurrentSourceBehaviors.Biasing.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.LaplaceCurrentControlledCurrentSourceBehaviors.Biasing.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.LaplaceCurrentControlledCurrentSourceBehaviors.Biasing",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceCurrentControlledCurrentSourceBehaviors.Biasing.yml\" sourcestartlinenumber=\"1\">A biasing behavior for a <xref href=\"SpiceSharp.Components.LaplaceCurrentControlledCurrentSource\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceCurrentControlledCurrentSourceBehaviors.Frequency.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.LaplaceCurrentControlledCurrentSourceBehaviors.Frequency.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.LaplaceCurrentControlledCurrentSourceBehaviors.Frequency",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceCurrentControlledCurrentSourceBehaviors.Frequency.yml\" sourcestartlinenumber=\"1\">A frequency behavior for a <xref href=\"SpiceSharp.Components.LaplaceCurrentControlledCurrentSource\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceCurrentControlledCurrentSourceBehaviors.Time.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.LaplaceCurrentControlledCurrentSourceBehaviors.Time.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.LaplaceCurrentControlledCurrentSourceBehaviors.Time",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceCurrentControlledCurrentSourceBehaviors.Time.yml\" sourcestartlinenumber=\"1\">The time-dependent behavior for a <xref href=\"SpiceSharp.Components.LaplaceCurrentControlledCurrentSource\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceCurrentControlledCurrentSourceBehaviors.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.LaplaceCurrentControlledCurrentSourceBehaviors.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.LaplaceCurrentControlledCurrentSourceBehaviors",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceCurrentControlledVoltageSource.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.LaplaceCurrentControlledVoltageSource.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.LaplaceCurrentControlledVoltageSource",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceCurrentControlledVoltageSource.yml\" sourcestartlinenumber=\"1\">A current-controlled current source that is described by a transfer function.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceCurrentControlledVoltageSourceBehaviors.Biasing.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.LaplaceCurrentControlledVoltageSourceBehaviors.Biasing.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.LaplaceCurrentControlledVoltageSourceBehaviors.Biasing",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceCurrentControlledVoltageSourceBehaviors.Biasing.yml\" sourcestartlinenumber=\"1\">Biasing behavior for a <xref href=\"SpiceSharp.Components.LaplaceCurrentControlledVoltageSource\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceCurrentControlledVoltageSourceBehaviors.Frequency.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.LaplaceCurrentControlledVoltageSourceBehaviors.Frequency.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.LaplaceCurrentControlledVoltageSourceBehaviors.Frequency",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceCurrentControlledVoltageSourceBehaviors.Frequency.yml\" sourcestartlinenumber=\"1\">Frequency behavior for a <xref href=\"SpiceSharp.Components.LaplaceCurrentControlledVoltageSource\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceCurrentControlledVoltageSourceBehaviors.Time.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.LaplaceCurrentControlledVoltageSourceBehaviors.Time.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.LaplaceCurrentControlledVoltageSourceBehaviors.Time",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceCurrentControlledVoltageSourceBehaviors.Time.yml\" sourcestartlinenumber=\"1\">Time behavior for a <xref href=\"SpiceSharp.Components.LaplaceCurrentControlledVoltageSource\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceCurrentControlledVoltageSourceBehaviors.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.LaplaceCurrentControlledVoltageSourceBehaviors.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.LaplaceCurrentControlledVoltageSourceBehaviors",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceVoltageControlledCurrentSource.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.LaplaceVoltageControlledCurrentSource.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.LaplaceVoltageControlledCurrentSource",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceVoltageControlledCurrentSource.yml\" sourcestartlinenumber=\"1\">A voltage-controlled voltage source that is described by a transfer function.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceVoltageControlledCurrentSourceBehaviors.Biasing.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.LaplaceVoltageControlledCurrentSourceBehaviors.Biasing.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.LaplaceVoltageControlledCurrentSourceBehaviors.Biasing",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceVoltageControlledCurrentSourceBehaviors.Biasing.yml\" sourcestartlinenumber=\"1\">Biasing behavior for a <xref href=\"SpiceSharp.Components.LaplaceVoltageControlledCurrentSource\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceVoltageControlledCurrentSourceBehaviors.Frequency.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.LaplaceVoltageControlledCurrentSourceBehaviors.Frequency.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.LaplaceVoltageControlledCurrentSourceBehaviors.Frequency",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceVoltageControlledCurrentSourceBehaviors.Frequency.yml\" sourcestartlinenumber=\"1\">Frequency behavior for a <xref href=\"SpiceSharp.Components.LaplaceVoltageControlledCurrentSource\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceVoltageControlledCurrentSourceBehaviors.Time.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.LaplaceVoltageControlledCurrentSourceBehaviors.Time.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.LaplaceVoltageControlledCurrentSourceBehaviors.Time",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceVoltageControlledCurrentSourceBehaviors.Time.yml\" sourcestartlinenumber=\"1\">Time behavior for a <xref href=\"SpiceSharp.Components.LaplaceVoltageControlledVoltageSource\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceVoltageControlledCurrentSourceBehaviors.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.LaplaceVoltageControlledCurrentSourceBehaviors.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.LaplaceVoltageControlledCurrentSourceBehaviors",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceVoltageControlledVoltageSource.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.LaplaceVoltageControlledVoltageSource.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.LaplaceVoltageControlledVoltageSource",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceVoltageControlledVoltageSource.yml\" sourcestartlinenumber=\"1\">A voltage-controlled voltage source that is described by a transfer function.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceVoltageControlledVoltageSourceBehaviors.Biasing.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.LaplaceVoltageControlledVoltageSourceBehaviors.Biasing.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.LaplaceVoltageControlledVoltageSourceBehaviors.Biasing",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceVoltageControlledVoltageSourceBehaviors.Biasing.yml\" sourcestartlinenumber=\"1\">Biasing behavior for a <xref href=\"SpiceSharp.Components.LaplaceVoltageControlledVoltageSource\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceVoltageControlledVoltageSourceBehaviors.Frequency.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.LaplaceVoltageControlledVoltageSourceBehaviors.Frequency.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.LaplaceVoltageControlledVoltageSourceBehaviors.Frequency",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceVoltageControlledVoltageSourceBehaviors.Frequency.yml\" sourcestartlinenumber=\"1\">Biasing behavior for a <xref href=\"SpiceSharp.Components.LaplaceVoltageControlledVoltageSource\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceVoltageControlledVoltageSourceBehaviors.Time.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.LaplaceVoltageControlledVoltageSourceBehaviors.Time.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.LaplaceVoltageControlledVoltageSourceBehaviors.Time",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceVoltageControlledVoltageSourceBehaviors.Time.yml\" sourcestartlinenumber=\"1\">Biasing behavior for a <xref href=\"SpiceSharp.Components.LaplaceVoltageControlledVoltageSource\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.LaplaceVoltageControlledVoltageSourceBehaviors.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharp.Components.LaplaceVoltageControlledVoltageSourceBehaviors.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components.LaplaceVoltageControlledVoltageSourceBehaviors",
+      "Summary": null
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharp.Components.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharp.Components.html",
-          "hash": "Z7i6jcLLDNJEo6X1o0YQ4g=="
+          "relative_path": "api/SpiceSharp.Components.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharp.Components",
+      "Summary": null
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.ApplyFunction.yml",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Direct.ComplexBuilder.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Builders.ApplyFunction.html",
-          "hash": "u8VsCrgFO0MD3UA28u4uhg=="
+          "relative_path": "api/SpiceSharpBehavioral.Builders.Direct.ComplexBuilder.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Builders.Direct.ComplexBuilder",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Direct.ComplexBuilder.yml\" sourcestartlinenumber=\"1\">A builder that can compute values.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.DoubleBuilder.yml",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Direct.ComplexBuilderHelper.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Builders.DoubleBuilder.html",
-          "hash": "91GeZeXfkhepeyxPwRsuug=="
+          "relative_path": "api/SpiceSharpBehavioral.Builders.Direct.ComplexBuilderHelper.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Builders.Direct.ComplexBuilderHelper",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Direct.ComplexBuilderHelper.yml\" sourcestartlinenumber=\"1\">Helper methods for a <xref href=\"SpiceSharpBehavioral.Builders.Direct.ComplexBuilder\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.DoubleBuilderHelper.yml",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Direct.FunctionFoundEventArgs-1.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Builders.DoubleBuilderHelper.html",
-          "hash": "aPkurptyhf26QDEs5lXOVA=="
+          "relative_path": "api/SpiceSharpBehavioral.Builders.Direct.FunctionFoundEventArgs-1.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Builders.Direct.FunctionFoundEventArgs<T>",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Direct.FunctionFoundEventArgs-1.yml\" sourcestartlinenumber=\"1\">Event arguments for when a function has been found.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.FunctionBuilder.yml",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Direct.IDirectBuilder-1.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Builders.FunctionBuilder.html",
-          "hash": "6ljYXOyR9Ws2EumYHH5k4A=="
+          "relative_path": "api/SpiceSharpBehavioral.Builders.Direct.IDirectBuilder-1.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Builders.Direct.IDirectBuilder<T>",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Direct.IDirectBuilder-1.yml\" sourcestartlinenumber=\"1\">A direct builder.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.FunctionBuilderHelper.yml",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Direct.RealBuilder.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Builders.FunctionBuilderHelper.html",
-          "hash": "wWgaADm2S3mtaul0MIaUbA=="
+          "relative_path": "api/SpiceSharpBehavioral.Builders.Direct.RealBuilder.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Builders.Direct.RealBuilder",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Direct.RealBuilder.yml\" sourcestartlinenumber=\"1\">A builder that can compute values.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.FunctionFoundEventArgs-1.yml",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Direct.RealBuilderHelper.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Builders.FunctionFoundEventArgs-1.html",
-          "hash": "dCaZOmoDgiRMM+0sUe/71Q=="
+          "relative_path": "api/SpiceSharpBehavioral.Builders.Direct.RealBuilderHelper.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Builders.Direct.RealBuilderHelper",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Direct.RealBuilderHelper.yml\" sourcestartlinenumber=\"1\">Helper methods for a <xref href=\"SpiceSharpBehavioral.Builders.Direct.RealBuilder\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Direct.VariableFoundEventArgs-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharpBehavioral.Builders.Direct.VariableFoundEventArgs-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Builders.Direct.VariableFoundEventArgs<T>",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Direct.VariableFoundEventArgs-1.yml\" sourcestartlinenumber=\"1\">Event arguments used when a variable was found.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Direct.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharpBehavioral.Builders.Direct.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Builders.Direct",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Functions.ComplexFunctionBuilder.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharpBehavioral.Builders.Functions.ComplexFunctionBuilder.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Builders.Functions.ComplexFunctionBuilder",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Functions.ComplexFunctionBuilder.yml\" sourcestartlinenumber=\"1\">A function builder for complex numbers.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Functions.ComplexFunctionBuilderHelper.ApplyFunction.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharpBehavioral.Builders.Functions.ComplexFunctionBuilderHelper.ApplyFunction.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Builders.Functions.ComplexFunctionBuilderHelper.ApplyFunction",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Functions.ComplexFunctionBuilderHelper.ApplyFunction.yml\" sourcestartlinenumber=\"1\">A delegate for applying a function to an IL state.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Functions.ComplexFunctionBuilderHelper.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharpBehavioral.Builders.Functions.ComplexFunctionBuilderHelper.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Builders.Functions.ComplexFunctionBuilderHelper",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Functions.ComplexFunctionBuilderHelper.yml\" sourcestartlinenumber=\"1\">Helper methods for a <xref href=\"SpiceSharpBehavioral.Builders.Functions.RealFunctionBuilder\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Functions.ComplexILState.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharpBehavioral.Builders.Functions.ComplexILState.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Builders.Functions.ComplexILState",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Functions.ComplexILState.yml\" sourcestartlinenumber=\"1\">An IL state for complex values.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Functions.FunctionFoundEventArgs-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharpBehavioral.Builders.Functions.FunctionFoundEventArgs-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Builders.Functions.FunctionFoundEventArgs<T>",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Functions.FunctionFoundEventArgs-1.yml\" sourcestartlinenumber=\"1\">Event arguments for when a function has been found.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Functions.IFunctionBuilder-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharpBehavioral.Builders.Functions.IFunctionBuilder-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Builders.Functions.IFunctionBuilder<T>",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Functions.IFunctionBuilder-1.yml\" sourcestartlinenumber=\"1\">A function builder.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Functions.IILComplexState.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharpBehavioral.Builders.Functions.IILComplexState.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Builders.Functions.IILComplexState",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Functions.IILComplexState.yml\" sourcestartlinenumber=\"1\">Additional methods that can be supplied by a complex IL state.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Functions.IILState-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharpBehavioral.Builders.Functions.IILState-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Builders.Functions.IILState<T>",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Functions.IILState-1.yml\" sourcestartlinenumber=\"1\">Describes a state for writing IL code.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Functions.ILState-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharpBehavioral.Builders.Functions.ILState-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Builders.Functions.ILState<T>",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Functions.ILState-1.yml\" sourcestartlinenumber=\"1\">An instance for building functions.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Functions.RealFunctionBuilder.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharpBehavioral.Builders.Functions.RealFunctionBuilder.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Builders.Functions.RealFunctionBuilder",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Functions.RealFunctionBuilder.yml\" sourcestartlinenumber=\"1\">A function builder for real numbers.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Functions.RealFunctionBuilderHelper.ApplyFunction.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharpBehavioral.Builders.Functions.RealFunctionBuilderHelper.ApplyFunction.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Builders.Functions.RealFunctionBuilderHelper.ApplyFunction",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Functions.RealFunctionBuilderHelper.ApplyFunction.yml\" sourcestartlinenumber=\"1\">Delegjate for applying a function to the IL state.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Functions.RealFunctionBuilderHelper.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharpBehavioral.Builders.Functions.RealFunctionBuilderHelper.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Builders.Functions.RealFunctionBuilderHelper",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Functions.RealFunctionBuilderHelper.yml\" sourcestartlinenumber=\"1\">Helper methods for a <xref href=\"SpiceSharpBehavioral.Builders.Functions.RealFunctionBuilder\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Functions.RealILState.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharpBehavioral.Builders.Functions.RealILState.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Builders.Functions.RealILState",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Functions.RealILState.yml\" sourcestartlinenumber=\"1\">An IL state for real values.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Functions.VariableFoundEventArgs-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharpBehavioral.Builders.Functions.VariableFoundEventArgs-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Builders.Functions.VariableFoundEventArgs<T>",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Functions.VariableFoundEventArgs-1.yml\" sourcestartlinenumber=\"1\">Event arguments for when a variable was found.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Functions.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Builders.Functions.html",
-          "hash": "2G1Kwl/v7hUDyzUiwDKPiQ=="
+          "relative_path": "api/SpiceSharpBehavioral.Builders.Functions.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Builders.Functions",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.HelperFunctions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharpBehavioral.Builders.HelperFunctions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Builders.HelperFunctions",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.HelperFunctions.yml\" sourcestartlinenumber=\"1\">Supporting functions for behavioral models.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.IBuilder-1.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Builders.IBuilder-1.html",
-          "hash": "DkRQEthOfhja6/gJktNT4A=="
+          "relative_path": "api/SpiceSharpBehavioral.Builders.IBuilder-1.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.ILState.yml",
-      "output": {
-        ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Builders.ILState.html",
-          "hash": "/qY3X3QWp4p5dy/jLXnn7A=="
-        }
-      },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Builders.IBuilder<T>",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.IBuilder-1.yml\" sourcestartlinenumber=\"1\">A builder for parsing expressions.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.NodeFinder.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Builders.NodeFinder.html",
-          "hash": "AKL9y8zUXHpUfjfBaQGN+Q=="
+          "relative_path": "api/SpiceSharpBehavioral.Builders.NodeFinder.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Builders.NodeFinder",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.NodeFinder.yml\" sourcestartlinenumber=\"1\">A builder that evaluates which nodes are in the expression.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.NodeReplacer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharpBehavioral.Builders.NodeReplacer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Builders.NodeReplacer",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.NodeReplacer.yml\" sourcestartlinenumber=\"1\">A builder for replacing nodes.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Point.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Builders.Point.html",
-          "hash": "+/vVJHlCzyWkvu+qE5DnLQ=="
+          "relative_path": "api/SpiceSharpBehavioral.Builders.Point.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Builders.Point",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.Point.yml\" sourcestartlinenumber=\"1\">A point with two coordinates.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Builders.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Builders.html",
-          "hash": "gveBcD69RXoVNXwSSTNZNQ=="
+          "relative_path": "api/SpiceSharpBehavioral.Builders.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Builders",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.ConstantVariable-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharpBehavioral.ConstantVariable-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.ConstantVariable<T>",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.ConstantVariable-1.yml\" sourcestartlinenumber=\"1\">A constant variable.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Diagnostics.ArgumentMismatchException.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Diagnostics.ArgumentMismatchException.html",
-          "hash": "3xihoY9/FXxLvUcpndNfSw=="
+          "relative_path": "api/SpiceSharpBehavioral.Diagnostics.ArgumentMismatchException.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Diagnostics.ArgumentMismatchException",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Diagnostics.ArgumentMismatchException.yml\" sourcestartlinenumber=\"1\">An exception thrown when the arguments don't match what is expected.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Diagnostics.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Diagnostics.html",
-          "hash": "aSP948JLDE6gSygE+yMO5w=="
+          "relative_path": "api/SpiceSharpBehavioral.Diagnostics.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Diagnostics",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.FuncVariable-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharpBehavioral.FuncVariable-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.FuncVariable<T>",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.FuncVariable-1.yml\" sourcestartlinenumber=\"1\">A variable that returns the value of a function.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.GetSetVariable-1.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.GetSetVariable-1.html",
-          "hash": "ku/yEyVyzOkdKf7l5fcEBA=="
+          "relative_path": "api/SpiceSharpBehavioral.GetSetVariable-1.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.ILexer.yml",
-      "output": {
-        ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Parsers.ILexer.html",
-          "hash": "bt5dZOVqjDOIuJXRHsL7jw=="
-        }
-      },
-      "is_incremental": false,
-      "version": ""
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.IParser.yml",
-      "output": {
-        ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Parsers.IParser.html",
-          "hash": "4CbQLSdVzZrJK6GgGZZefQ=="
-        }
-      },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.GetSetVariable<T>",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.GetSetVariable-1.yml\" sourcestartlinenumber=\"1\">An <xref href=\"SpiceSharp.Simulations.IVariable%601\" data-throw-if-not-resolved=\"false\"></xref> that just has a value that has read-write access.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.Lexer.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Parsers.Lexer.html",
-          "hash": "uLgz+mu6eF9JOHA+wmvR1g=="
+          "relative_path": "api/SpiceSharpBehavioral.Parsers.Lexer.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Parsers.Lexer",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.Lexer.yml\" sourcestartlinenumber=\"1\">A lexer that can tokenize Spice expressions.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.Nodes.BinaryOperatorNode.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Parsers.Nodes.BinaryOperatorNode.html",
-          "hash": "HjplP3xobrkr1Z7jLdShQQ=="
+          "relative_path": "api/SpiceSharpBehavioral.Parsers.Nodes.BinaryOperatorNode.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Parsers.Nodes.BinaryOperatorNode",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.Nodes.BinaryOperatorNode.yml\" sourcestartlinenumber=\"1\">A binary operator.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.Nodes.ConstantNode.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Parsers.Nodes.ConstantNode.html",
-          "hash": "da0WliQntSie0OhcX8nN4w=="
+          "relative_path": "api/SpiceSharpBehavioral.Parsers.Nodes.ConstantNode.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Parsers.Nodes.ConstantNode",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.Nodes.ConstantNode.yml\" sourcestartlinenumber=\"1\">A constant node.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.Nodes.Derivatives.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Parsers.Nodes.Derivatives.html",
-          "hash": "0615rx7b8KLoxH554wReTg=="
+          "relative_path": "api/SpiceSharpBehavioral.Parsers.Nodes.Derivatives.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Parsers.Nodes.Derivatives",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.Nodes.Derivatives.yml\" sourcestartlinenumber=\"1\">A class that can derive an expression node tree.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.Nodes.DerivativesHelper.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Parsers.Nodes.DerivativesHelper.html",
-          "hash": "JDdPt0xLNMpy1grXi6yy2Q=="
+          "relative_path": "api/SpiceSharpBehavioral.Parsers.Nodes.DerivativesHelper.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Parsers.Nodes.DerivativesHelper",
+      "Summary": ""
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.Nodes.FunctionNode.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Parsers.Nodes.FunctionNode.html",
-          "hash": "Gm6hnJVpbPYPSPzRRsGf8Q=="
+          "relative_path": "api/SpiceSharpBehavioral.Parsers.Nodes.FunctionNode.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Parsers.Nodes.FunctionNode",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.Nodes.FunctionNode.yml\" sourcestartlinenumber=\"1\">A function node.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.Nodes.FunctionRule.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Parsers.Nodes.FunctionRule.html",
-          "hash": "8skwzWLGlLdwm0x6fW9kUw=="
+          "relative_path": "api/SpiceSharpBehavioral.Parsers.Nodes.FunctionRule.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Parsers.Nodes.FunctionRule",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.Nodes.FunctionRule.yml\" sourcestartlinenumber=\"1\">A function rule that can derive a function.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.Nodes.Node.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Parsers.Nodes.Node.html",
-          "hash": "jqHzwUCz8mUE3eBspdM/EA=="
+          "relative_path": "api/SpiceSharpBehavioral.Parsers.Nodes.Node.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Parsers.Nodes.Node",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.Nodes.Node.yml\" sourcestartlinenumber=\"1\">An abstract class representing an expression tree node.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.Nodes.NodeProperties.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Parsers.Nodes.NodeProperties.html",
-          "hash": "Sz0K3rCEoSgrylCk+ZJRAA=="
+          "relative_path": "api/SpiceSharpBehavioral.Parsers.Nodes.NodeProperties.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Parsers.Nodes.NodeProperties",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.Nodes.NodeProperties.yml\" sourcestartlinenumber=\"1\">Node properties.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.Nodes.NodeTypes.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Parsers.Nodes.NodeTypes.html",
-          "hash": "kQJjZYp9b/k6W4nMFr5nyg=="
+          "relative_path": "api/SpiceSharpBehavioral.Parsers.Nodes.NodeTypes.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Parsers.Nodes.NodeTypes",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.Nodes.NodeTypes.yml\" sourcestartlinenumber=\"1\">Node types.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.Nodes.PropertyNode.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Parsers.Nodes.PropertyNode.html",
-          "hash": "SnKn+rtoRHa0U6X+DFBU0Q=="
+          "relative_path": "api/SpiceSharpBehavioral.Parsers.Nodes.PropertyNode.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Parsers.Nodes.PropertyNode",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.Nodes.PropertyNode.yml\" sourcestartlinenumber=\"1\">A property node.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.Nodes.TernaryOperatorNode.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Parsers.Nodes.TernaryOperatorNode.html",
-          "hash": "/hooUMgd+mqcABkdhWlqgQ=="
+          "relative_path": "api/SpiceSharpBehavioral.Parsers.Nodes.TernaryOperatorNode.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Parsers.Nodes.TernaryOperatorNode",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.Nodes.TernaryOperatorNode.yml\" sourcestartlinenumber=\"1\">A ternary operator.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.Nodes.UnaryOperatorNode.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Parsers.Nodes.UnaryOperatorNode.html",
-          "hash": "FES/wCdzw+qS9xyLwNk75g=="
+          "relative_path": "api/SpiceSharpBehavioral.Parsers.Nodes.UnaryOperatorNode.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Parsers.Nodes.UnaryOperatorNode",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.Nodes.UnaryOperatorNode.yml\" sourcestartlinenumber=\"1\">A unary operator.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.Nodes.VariableNode.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Parsers.Nodes.VariableNode.html",
-          "hash": "wKsPNm67KlTLrIPVtca1Yg=="
+          "relative_path": "api/SpiceSharpBehavioral.Parsers.Nodes.VariableNode.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Parsers.Nodes.VariableNode",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.Nodes.VariableNode.yml\" sourcestartlinenumber=\"1\">A variable node.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.Nodes.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Parsers.Nodes.html",
-          "hash": "gF1F4oagH+dN5NivD0LhDw=="
+          "relative_path": "api/SpiceSharpBehavioral.Parsers.Nodes.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Parsers.Nodes",
+      "Summary": null
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.Parser.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Parsers.Parser.html",
-          "hash": "poFqZ6I2kFxY6vVIuPuM1w=="
+          "relative_path": "api/SpiceSharpBehavioral.Parsers.Parser.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Parsers.Parser",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.Parser.yml\" sourcestartlinenumber=\"1\">Methods for parsing expressions.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.ParserException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharpBehavioral.Parsers.ParserException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Parsers.ParserException",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.ParserException.yml\" sourcestartlinenumber=\"1\">An exception that is thrown while parsing.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.SpiceHelper.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Parsers.SpiceHelper.html",
-          "hash": "P4DYR9GMKXsctkPDKHIuGg=="
+          "relative_path": "api/SpiceSharpBehavioral.Parsers.SpiceHelper.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Parsers.SpiceHelper",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.SpiceHelper.yml\" sourcestartlinenumber=\"1\">Spice-specific helper methods.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.TokenType.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Parsers.TokenType.html",
-          "hash": "UgVomC71za1vWA0QatG4Zw=="
+          "relative_path": "api/SpiceSharpBehavioral.Parsers.TokenType.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Parsers.TokenType",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.TokenType.yml\" sourcestartlinenumber=\"1\">The token types (also function as a state).</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Parsers.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.Parsers.html",
-          "hash": "HM8gbzy6J3tshJRydFfr2w=="
+          "relative_path": "api/SpiceSharpBehavioral.Parsers.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Parsers",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Properties.Resources.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharpBehavioral.Properties.Resources.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Properties.Resources",
+      "Summary": "<p sourcefile=\"SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Properties.Resources.yml\" sourcestartlinenumber=\"1\">A strongly-typed resource class, for looking up localized strings, etc.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.Properties.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SpiceSharpBehavioral.Properties.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral.Properties",
+      "Summary": null
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/SpiceSharpBehavioral.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SpiceSharpBehavioral.html",
-          "hash": "DwbLSiM4qvSoWVLxLBC2lQ=="
+          "relative_path": "api/SpiceSharpBehavioral.html"
         }
       },
-      "is_incremental": false,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SpiceSharpBehavioral",
+      "Summary": null
     },
     {
       "type": "Toc",
       "source_relative_path": "SpiceSharpBehavioral/bin/api/toc.yml",
       "output": {
         ".html": {
-          "relative_path": "api/toc.html",
-          "hash": "Q9RxO0XQW6rkO3WF9+Yx/g=="
+          "relative_path": "api/toc.html"
+        },
+        ".json": {
+          "relative_path": "api/toc.json"
         }
       },
-      "is_incremental": false,
       "version": ""
     },
     {
@@ -647,7 +1588,6 @@
           "relative_path": "api/images/favicon.ico"
         }
       },
-      "is_incremental": false,
       "version": ""
     },
     {
@@ -658,7 +1598,6 @@
           "relative_path": "api/images/favicon.png"
         }
       },
-      "is_incremental": false,
       "version": ""
     },
     {
@@ -669,7 +1608,6 @@
           "relative_path": "api/images/favicon.svg"
         }
       },
-      "is_incremental": false,
       "version": ""
     },
     {
@@ -680,7 +1618,6 @@
           "relative_path": "api/images/logo_full.png"
         }
       },
-      "is_incremental": false,
       "version": ""
     },
     {
@@ -691,7 +1628,6 @@
           "relative_path": "api/images/logo_full.svg"
         }
       },
-      "is_incremental": false,
       "version": ""
     },
     {
@@ -699,11 +1635,9 @@
       "source_relative_path": "api/index.md",
       "output": {
         ".html": {
-          "relative_path": "api/index.html",
-          "hash": "8iivSY82OyfFYGwqvA4lDA=="
+          "relative_path": "api/index.html"
         }
       },
-      "is_incremental": false,
       "version": ""
     },
     {
@@ -711,11 +1645,9 @@
       "source_relative_path": "index.md",
       "output": {
         ".html": {
-          "relative_path": "index.html",
-          "hash": "3+Fc+QdF+zHe1oT1PzU6zA=="
+          "relative_path": "index.html"
         }
       },
-      "is_incremental": false,
       "version": ""
     },
     {
@@ -723,65 +1655,15 @@
       "source_relative_path": "toc.yml",
       "output": {
         ".html": {
-          "relative_path": "toc.html",
-          "hash": "nyS83TN8WuLzem/X9102HQ=="
+          "relative_path": "toc.html"
+        },
+        ".json": {
+          "relative_path": "toc.json"
         }
       },
-      "is_incremental": false,
       "version": ""
     }
   ],
-  "incremental_info": [
-    {
-      "status": {
-        "can_incremental": false,
-        "details": "Disable incremental build by force rebuild option.",
-        "incrementalPhase": "build",
-        "total_file_count": 0,
-        "skipped_file_count": 0,
-        "full_build_reason_code": "ForceRebuild"
-      },
-      "processors": {
-        "ConceptualDocumentProcessor": {
-          "can_incremental": false,
-          "incrementalPhase": "build",
-          "total_file_count": 3,
-          "skipped_file_count": 0
-        },
-        "ManagedReferenceDocumentProcessor": {
-          "can_incremental": false,
-          "incrementalPhase": "build",
-          "total_file_count": 51,
-          "skipped_file_count": 0
-        },
-        "ResourceDocumentProcessor": {
-          "can_incremental": false,
-          "details": "Processor ResourceDocumentProcessor cannot support incremental build because the processor doesn't implement ISupportIncrementalDocumentProcessor interface.",
-          "incrementalPhase": "build",
-          "total_file_count": 0,
-          "skipped_file_count": 0
-        },
-        "TocDocumentProcessor": {
-          "can_incremental": false,
-          "details": "Processor TocDocumentProcessor cannot support incremental build because the processor doesn't implement ISupportIncrementalDocumentProcessor interface.",
-          "incrementalPhase": "build",
-          "total_file_count": 0,
-          "skipped_file_count": 0
-        }
-      }
-    },
-    {
-      "status": {
-        "can_incremental": false,
-        "details": "Cannot support incremental post processing, the reason is: it's disabled.",
-        "incrementalPhase": "postProcessing",
-        "total_file_count": 0,
-        "skipped_file_count": 0
-      },
-      "processors": {}
-    }
-  ],
-  "version_info": {},
   "groups": [
     {
       "xrefmap": "xrefmap.yml"
