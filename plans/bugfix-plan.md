@@ -153,6 +153,9 @@ Mention these in the release notes:
 - The operating point of a transient with `idt(...)` changes. It now matches that of `OP` (4.10).
 - `I(...)` of a current source or resistor contributes to AC and noise analysis, where it was 0. For diodes and switches it is still 0, but generates a warning (4.11).
 - Laplace sources can use different timepoints in a transient, because the input itself no longer limits the timestep (4.12).
+- The package now depends on SpiceSharp 3.4.0. That version also changes the behavior and properties of several of its own models.
+- The power `p` of a behavioral capacitor in a transient has the opposite sign. It is now positive when the capacitor absorbs power, as in AC and as for the capacitor of SpiceSharp 3.4.0.
+- `BehavioralResistor` has a new parameter `rmin`, 1e-12 by default. It is the smallest resistance that is used as slope while iterating, because a resistance of 0 for the initial guess can make the matrix singular. Use 0 to always use the exact slope.
 - `ParseAction` is only called again after `Expression` or `ParseAction` changes. A parse action that depends on anything else has to be assigned again as a new delegate (4.9).
 
 ## Done when

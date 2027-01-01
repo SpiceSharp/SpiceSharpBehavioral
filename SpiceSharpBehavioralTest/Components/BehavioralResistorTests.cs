@@ -117,6 +117,105 @@ namespace SpiceSharpBehavioralTest.Components
         }
 
         [Test]
+        public void When_ZeroResistanceSweep_Expect_Reference()
+        {
+            // The resistance is 0 at the start of the sweep, and for the initial guess of the next point
+            var ckt = new Circuit(
+                new VoltageSource("V1", "out", "0", 0),
+                new BehavioralResistor("R1", "out", "0", "V(out)"));
+            var dc = new DC("dc", "V1", 0, 5, 1);
+            var current = new RealPropertyExport(dc, "R1", "i");
+
+            int points = 0;
+            foreach (int _ in dc.Run(ckt, DC.ExportSweep))
+            {
+                double expected = dc.GetCurrentSweepValue()[0] > 0.5 ? 1.0 : 0.0;
+                Assert.That(current.Value, Is.EqualTo(expected).Within(1e-9));
+                points++;
+            }
+            Assert.That(points, Is.EqualTo(6));
+        }
+
+        [TestCase(0.0)]
+        [TestCase(1e-9)]
+        [TestCase(-1e-9)]
+        [TestCase(1e-3)]
+        public void When_SmallResistance_Expect_Reference(double resistance)
+        {
+            // The resistance itself may not be limited
+            var ckt = new Circuit(
+                new VoltageSource("V1", "in", "0", 1),
+                new VoltageSource("V2", "ctrl", "0", resistance),
+                new Resistor("R1", "in", "out", 1.0),
+                new BehavioralResistor("R2", "out", "0", "V(ctrl)"));
+            var op = new OP("op");
+            var current = new RealPropertyExport(op, "R2", "i");
+
+            foreach (int _ in op.Run(ckt, OP.ExportOperatingPoint))
+            {
+                Assert.That(current.Value, Is.EqualTo(1.0 / (1.0 + resistance)).Within(1e-11));
+                Assert.That(op.GetVoltage("out"), Is.EqualTo(resistance / (1.0 + resistance)).Within(1e-11));
+            }
+        }
+
+        [TestCase("1e-7", 1e-12)]
+        [TestCase("1e-9", 1e-12)]
+        [TestCase("-1e-9", 1e-12)]
+        [TestCase("1e-7", 0.0)]
+        [TestCase("1e-9", 0.0)]
+        public void When_SmallResistanceAcrossSource_Expect_Reference(string expression, double minimum)
+        {
+            // There is no other resistance, so the current converges slowly if the minimum is too high
+            var ckt = new Circuit(
+                new VoltageSource("V1", "in", "0", 10),
+                new BehavioralResistor("R1", "in", "0", expression).SetParameter("rmin", minimum));
+            var op = new OP("op");
+            var current = new RealPropertyExport(op, "R1", "i");
+
+            double expected = 10.0 / double.Parse(expression, System.Globalization.CultureInfo.InvariantCulture);
+            foreach (int _ in op.Run(ckt, OP.ExportOperatingPoint))
+                Assert.That(current.Value, Is.EqualTo(expected).Within(1e-9).Percent);
+        }
+
+        [Test]
+        public void When_NoMinimumResistance_Expect_NoOperatingPoint()
+        {
+            // The resistance is 0 for the initial guess, and 0 disables the limit that would avoid a singular matrix
+            var resistor = new BehavioralResistor("R1", "OUT", "0", "V(OUT)");
+            Assert.That(resistor.ResistorParameters.MinimumResistance, Is.EqualTo(1e-12));
+            resistor.ResistorParameters.MinimumResistance = 0.0;
+            var ckt = new Circuit(new VoltageSource("V1", "OUT", "0", 10), resistor);
+            var op = new OP("op");
+
+            Assert.Throws<SpiceSharpException>(() =>
+            {
+                foreach (int _ in op.Run(ckt, OP.ExportOperatingPoint)) { }
+            });
+        }
+
+        [TestCase(-1e-12)]
+        [TestCase(double.NaN)]
+        [TestCase(double.PositiveInfinity)]
+        public void When_InvalidMinimumResistance_Expect_Exception(double minimum)
+        {
+            var resistor = new BehavioralResistor("R1", "a", "0", "1k");
+            Assert.That(() => resistor.SetParameter("rmin", minimum), Throws.InstanceOf<Exception>());
+        }
+
+        [Test]
+        public void When_CloneMinimumResistance_Expect_OriginalUnchanged()
+        {
+            var resistor = new BehavioralResistor("R1", "a", "0", "1k");
+            resistor.SetParameter("rmin", 1e-9);
+            var clone = (BehavioralResistor)resistor.Clone();
+            Assert.That(clone.ResistorParameters.MinimumResistance, Is.EqualTo(1e-9));
+
+            clone.SetParameter("rmin", 0.0);
+            Assert.That(resistor.ResistorParameters.MinimumResistance, Is.EqualTo(1e-9));
+            Assert.That(clone.Parameters.Expression, Is.EqualTo("1k"));
+        }
+
+        [Test]
         public void When_If_Expect_Reference()
         {
             var ckt = new Circuit(

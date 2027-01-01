@@ -52,7 +52,7 @@ namespace SpiceSharp.Components.BehavioralCapacitorBehaviors
         /// The power.
         /// </value>
         [ParameterName("p"), ParameterInfo("Instantaneous power", Units = "W")]
-        public double Power => -Voltage * Current;
+        public double Power => Voltage * Current;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Time"/> class.
