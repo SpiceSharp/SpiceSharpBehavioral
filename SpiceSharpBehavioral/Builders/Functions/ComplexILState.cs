@@ -67,25 +67,25 @@ namespace SpiceSharpBehavioral.Builders.Functions
                         case NodeTypes.GreaterThan:
                             PushReal(bn.Left);
                             PushReal(bn.Right);
-                            PushCheck(OpCodes.Bgt_S, 1.0, 0.0);
+                            PushCheck(OpCodes.Bgt, 1.0, 0.0);
                             return;
 
                         case NodeTypes.LessThan:
                             PushReal(bn.Left);
                             PushReal(bn.Right);
-                            PushCheck(OpCodes.Blt_S, 1.0, 0.0);
+                            PushCheck(OpCodes.Blt, 1.0, 0.0);
                             return;
 
                         case NodeTypes.GreaterThanOrEqual:
                             PushReal(bn.Left);
                             PushReal(bn.Right);
-                            PushCheck(OpCodes.Bge_S, 1.0, 0.0);
+                            PushCheck(OpCodes.Bge, 1.0, 0.0);
                             return;
 
                         case NodeTypes.LessThanOrEqual:
                             PushReal(bn.Left);
                             PushReal(bn.Right);
-                            PushCheck(OpCodes.Ble_S, 1.0, 0.0);
+                            PushCheck(OpCodes.Ble, 1.0, 0.0);
                             return;
 
                         case NodeTypes.Equals:
@@ -94,7 +94,7 @@ namespace SpiceSharpBehavioral.Builders.Functions
                             PushDouble(Builder.RelativeTolerance);
                             PushDouble(Builder.AbsoluteTolerance);
                             Generator.Emit(OpCodes.Call, _equals);
-                            PushCheck(OpCodes.Brtrue_S, 1.0, 0.0);
+                            PushCheck(OpCodes.Brtrue, 1.0, 0.0);
                             return;
 
                         case NodeTypes.NotEquals:
@@ -103,7 +103,7 @@ namespace SpiceSharpBehavioral.Builders.Functions
                             PushDouble(Builder.RelativeTolerance);
                             PushDouble(Builder.AbsoluteTolerance);
                             Generator.Emit(OpCodes.Call, _equals);
-                            PushCheck(OpCodes.Brfalse_S, 1.0, 0.0);
+                            PushCheck(OpCodes.Brfalse, 1.0, 0.0);
                             return;
 
                         case NodeTypes.And:
@@ -111,11 +111,11 @@ namespace SpiceSharpBehavioral.Builders.Functions
                             lblEnd = Generator.DefineLabel();
 
                             PushReal(bn.Left); PushDouble(0.5);
-                            Generator.Emit(OpCodes.Ble_S, lblBypass);
+                            Generator.Emit(OpCodes.Ble, lblBypass);
                             PushReal(bn.Right); PushDouble(0.5);
-                            Generator.Emit(OpCodes.Ble_S, lblBypass);
+                            Generator.Emit(OpCodes.Ble, lblBypass);
                             Push(new Complex(1.0, 0.0));
-                            Generator.Emit(OpCodes.Br_S, lblEnd);
+                            Generator.Emit(OpCodes.Br, lblEnd);
                             Generator.MarkLabel(lblBypass);
                             Push(new Complex());
                             Generator.MarkLabel(lblEnd);
@@ -126,11 +126,11 @@ namespace SpiceSharpBehavioral.Builders.Functions
                             lblEnd = Generator.DefineLabel();
 
                             PushReal(bn.Left); PushDouble(0.5);
-                            Generator.Emit(OpCodes.Bgt_S, lblBypass);
+                            Generator.Emit(OpCodes.Bgt, lblBypass);
                             PushReal(bn.Right); PushDouble(0.5);
-                            Generator.Emit(OpCodes.Bgt_S, lblBypass);
+                            Generator.Emit(OpCodes.Bgt, lblBypass);
                             Push(new Complex());
-                            Generator.Emit(OpCodes.Br_S, lblEnd);
+                            Generator.Emit(OpCodes.Br, lblEnd);
                             Generator.MarkLabel(lblBypass);
                             Push(new Complex(1, 0));
                             Generator.MarkLabel(lblEnd);
@@ -146,7 +146,7 @@ namespace SpiceSharpBehavioral.Builders.Functions
                             return;
 
                         case NodeTypes.Pow:
-                            Call(HelperFunctions.Power, new[] { bn.Left, bn.Right });
+                            Call(HelperFunctions.Pow, new[] { bn.Left, bn.Right });
                             return;
                     }
                     break;
@@ -169,7 +169,7 @@ namespace SpiceSharpBehavioral.Builders.Functions
                         case NodeTypes.Not:
                             PushReal(un.Argument);
                             PushDouble(0.5);
-                            PushCheck(OpCodes.Ble_S, 1.0, 0.0);
+                            PushCheck(OpCodes.Ble, 1.0, 0.0);
                             return;
                     }
                     break;
@@ -194,9 +194,9 @@ namespace SpiceSharpBehavioral.Builders.Functions
                     lblBypass = Generator.DefineLabel();
                     lblEnd = Generator.DefineLabel();
                     PushReal(tn.Condition); PushDouble(0.5);
-                    Generator.Emit(OpCodes.Ble_S, lblBypass);
+                    Generator.Emit(OpCodes.Ble, lblBypass);
                     Push(tn.IfTrue);
-                    Generator.Emit(OpCodes.Br_S, lblEnd);
+                    Generator.Emit(OpCodes.Br, lblEnd);
                     Generator.MarkLabel(lblBypass);
                     Push(tn.IfFalse);
                     Generator.MarkLabel(lblEnd);

@@ -65,28 +65,18 @@ namespace SpiceSharp.Components.BehavioralSources
         {
             if (obj == null)
                 return 0;
+
+            // Use the same comparers as Equals, such that equal nodes always have the same hash code
             switch (obj.NodeType)
             {
                 case NodeTypes.Voltage:
-                    if (_nodeComparer.Equals(obj.Name, obj.Name.ToLower()))
-                        return obj.NodeType.GetHashCode() ^ obj.Name.ToLower().GetHashCode();
-                    else
-                        return obj.NodeType.GetHashCode() ^ obj.Name.GetHashCode();
-
+                    return obj.NodeType.GetHashCode() ^ _nodeComparer.GetHashCode(obj.Name);
                 case NodeTypes.Current:
-                    if (_entityComparer.Equals(obj.Name, obj.Name.ToLower()))
-                        return obj.NodeType.GetHashCode() ^ obj.Name.ToLower().GetHashCode();
-                    else
-                        return obj.NodeType.GetHashCode() ^ obj.Name.GetHashCode();
-
+                    return obj.NodeType.GetHashCode() ^ _entityComparer.GetHashCode(obj.Name);
                 case NodeTypes.Variable:
-                    if (_entityComparer.Equals(obj.Name, obj.Name.ToLower()))
-                        return obj.NodeType.GetHashCode() ^ obj.Name.ToLower().GetHashCode();
-                    else
-                        return obj.NodeType.GetHashCode() ^ obj.Name.GetHashCode();
-
+                    return obj.NodeType.GetHashCode() ^ _variableComparer.GetHashCode(obj.Name);
                 default:
-                    return obj.NodeType.GetHashCode() ^ obj.Name.GetHashCode();
+                    return obj.NodeType.GetHashCode();
             }
         }
     }

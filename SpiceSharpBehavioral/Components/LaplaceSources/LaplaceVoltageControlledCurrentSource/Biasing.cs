@@ -1,4 +1,5 @@
 ﻿using SpiceSharp.Algebra;
+using SpiceSharp.Attributes;
 using SpiceSharp.Components.CommonBehaviors;
 using SpiceSharp.Simulations;
 
@@ -7,14 +8,21 @@ namespace SpiceSharp.Components.LaplaceVoltageControlledCurrentSourceBehaviors
     /// <summary>
     /// Biasing behavior for a <see cref="LaplaceVoltageControlledCurrentSource"/>.
     /// </summary>
-    public class Biasing : LaplaceBehaviors.Biasing,
-        IBranchedBehavior<double>
+    [GeneratedParameters]
+    public partial class Biasing : LaplaceBehaviors.Biasing
     {
         private readonly TwoPort<double> _variables;
         private readonly ElementSet<double> _elements;
+        private double _dydu;
 
-        /// <inheritdoc/>
-        public IVariable<double> Branch { get; }
+        /// <summary>
+        /// Gets the current.
+        /// </summary>
+        /// <value>
+        /// The current.
+        /// </value>
+        [ParameterName("i"), ParameterName("c"), ParameterInfo("Instantaneous current", Units = "A")]
+        public double Current => _dydu * (_variables.Left.Positive.Value - _variables.Left.Negative.Value);
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Biasing"/> class.
@@ -43,6 +51,7 @@ namespace SpiceSharp.Components.LaplaceVoltageControlledCurrentSourceBehaviors
         /// <inheritdoc/>
         protected override void Load(double dydu)
         {
+            _dydu = dydu;
             _elements.Add(dydu, -dydu, -dydu, dydu);
         }
     }

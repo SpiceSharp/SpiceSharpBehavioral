@@ -1,30 +1,30 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <!--[if IE]><![endif]-->
 <html>
-  
+
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
     <title>Home </title>
     <meta name="viewport" content="width=device-width">
     <meta name="title" content="Home ">
-    <meta name="generator" content="docfx 2.52.0.0">
-    
+    <meta name="generator" content="docfx ">
+  
     <link rel="shortcut icon" href="api/images/favicon.ico">
-    <link rel="stylesheet" href="styles/docfx.vendor.css">
+    <link rel="stylesheet" href="styles/docfx.vendor.min.css">
     <link rel="stylesheet" href="styles/docfx.css">
     <link rel="stylesheet" href="styles/main.css">
     <link href="https://fonts.googleapis.com/css?family=Roboto" rel="stylesheet"> 
     <meta property="docfx:navrel" content="toc.html">
     <meta property="docfx:tocrel" content="toc.html">
-    <script type="text/javascript" async="" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML"></script>
-    
-    
-    
+    <script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+  
+  
+  
   </head>  <body data-spy="scroll" data-target="#affix" data-offset="120">
     <div id="wrapper">
       <header>
-        
+
         <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
           <div class="container">
             <div class="navbar-header">
@@ -34,7 +34,7 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
               </button>
-              
+
               <a class="navbar-brand" href="index.html">
                 <img id="logo" class="svg" src="api/images/favicon.svg" alt="">
               </a>
@@ -48,7 +48,7 @@
             </div>
           </div>
         </nav>
-        
+
         <div class="subnav navbar navbar-default">
           <div class="container hide-when-search" id="breadcrumb">
             <ul class="breadcrumb">
@@ -64,41 +64,115 @@
 <h1 id="home">Home</h1>
 
 <p align="center"><img width="150px" src="api/images/logo_full.svg" alt="SpiceSharp"></p>
+<p>Spice#.Behavioral extends <a href="https://github.com/SpiceSharp/SpiceSharp">Spice#</a> with behavioral components for modelling electronic circuits: components that are described by an expression or by a transfer function.</p>
+<h2 id="installation">Installation</h2>
+<p>Spice#.Behavioral is available as a <a href="https://www.nuget.org/packages/SpiceSharpBehavioral/">NuGet package</a>.</p>
+<pre><code>dotnet add package SpiceSharpBehavioral
+</code></pre>
+<p>The library targets .NET Standard 2.0.</p>
+<h2 id="quickstart">Quickstart</h2>
+<pre><code class="lang-csharp">using System;
+using SpiceSharp;
+using SpiceSharp.Components;
+using SpiceSharp.Simulations;
 
-<p>Spice#.Behavioral is an extension for Spice# that enables you to use behavioral components. Currently supported are:</p>
+namespace Example
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            var ckt = new Circuit(
+                new VoltageSource(&quot;V1&quot;, &quot;in&quot;, &quot;0&quot;, 0.0),
+                new BehavioralVoltageSource(&quot;B1&quot;, &quot;out&quot;, &quot;0&quot;, &quot;V(in)^2+2&quot;));
+
+            var dc = new DC(&quot;dc&quot;, &quot;V1&quot;, -1, 1, 0.1);
+            foreach (int _ in dc.Run(ckt, DC.ExportSweep))
+            {
+                Console.WriteLine(dc.GetVoltage(&quot;out&quot;));
+            }
+        }
+    }
+}
+</code></pre>
+<h2 id="components">Components</h2>
+<h3 id="described-by-an-expression">Described by an expression</h3>
 <table>
 <thead>
 <tr>
-<th style="text-align:left">Component</th>
-<th style="text-align:left">Class</th>
+<th style="text-align: left;">Component</th>
+<th style="text-align: left;">The expression describes</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left">Behavioral voltage source</td>
-<td style="text-align:left"><strong><a class="xref" href="api/SpiceSharp.Components.BehavioralVoltageSource.html">BehavioralVoltageSource</a></strong></td>
+<td style="text-align: left;"><strong><a class="xref" href="api/SpiceSharp.Components.BehavioralVoltageSource.html">BehavioralVoltageSource</a></strong></td>
+<td style="text-align: left;">The voltage, in volt</td>
 </tr>
 <tr>
-<td style="text-align:left">Behavioral current source</td>
-<td style="text-align:left"><strong><a class="xref" href="api/SpiceSharp.Components.BehavioralCurrentSource.html">BehavioralCurrentSource</a></strong></td>
+<td style="text-align: left;"><strong><a class="xref" href="api/SpiceSharp.Components.BehavioralCurrentSource.html">BehavioralCurrentSource</a></strong></td>
+<td style="text-align: left;">The current, in ampere</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><a class="xref" href="api/SpiceSharp.Components.BehavioralResistor.html">BehavioralResistor</a></strong></td>
+<td style="text-align: left;">The resistance, in ohm</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><a class="xref" href="api/SpiceSharp.Components.BehavioralCapacitor.html">BehavioralCapacitor</a></strong></td>
+<td style="text-align: left;">The <strong>charge</strong>, in coulomb. The voltage across the capacitor is <code>x</code>, so a capacitor of 1 uF is <code>1u*x</code></td>
 </tr>
 </tbody>
 </table>
+<h3 id="described-by-a-transfer-function">Described by a transfer function</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Component</th>
+<th style="text-align: left;">Input</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><a class="xref" href="api/SpiceSharp.Components.LaplaceVoltageControlledVoltageSource.html">LaplaceVoltageControlledVoltageSource</a></strong></td>
+<td style="text-align: left;">Voltage</td>
+<td style="text-align: left;">Voltage</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><a class="xref" href="api/SpiceSharp.Components.LaplaceVoltageControlledCurrentSource.html">LaplaceVoltageControlledCurrentSource</a></strong></td>
+<td style="text-align: left;">Voltage</td>
+<td style="text-align: left;">Current</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><a class="xref" href="api/SpiceSharp.Components.LaplaceCurrentControlledVoltageSource.html">LaplaceCurrentControlledVoltageSource</a></strong></td>
+<td style="text-align: left;">Current through a voltage source</td>
+<td style="text-align: left;">Voltage</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><a class="xref" href="api/SpiceSharp.Components.LaplaceCurrentControlledCurrentSource.html">LaplaceCurrentControlledCurrentSource</a></strong></td>
+<td style="text-align: left;">Current through a voltage source</td>
+<td style="text-align: left;">Current</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="README.html">readme</a> describes the syntax of the expressions and how to specify a transfer function.</p>
 <h2 id="api">API</h2>
 <p>The API can be found <a href="api/index.html">here</a>.</p>
+
 </article>
           </div>
-          
+
           <div class="hidden-sm col-md-2" role="complementary">
             <div class="sideaffix">
               <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
-              <!-- <p><a class="back-to-top" href="#top">Back to top</a><p> -->
+                <h5>In this article</h5>
+                <div></div>
               </nav>
             </div>
           </div>
         </div>
       </div>
-      
+
       <footer>
         <div class="grad-bottom"></div>
         <div class="footer">
@@ -106,14 +180,14 @@
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            
-            <span>Generated by <strong>DocFX</strong></span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
           </div>
         </div>
       </footer>
     </div>
-    
-    <script type="text/javascript" src="styles/docfx.vendor.js"></script>
+
+    <script type="text/javascript" src="styles/docfx.vendor.min.js"></script>
     <script type="text/javascript" src="styles/docfx.js"></script>
     <script type="text/javascript" src="styles/main.js"></script>
   </body>

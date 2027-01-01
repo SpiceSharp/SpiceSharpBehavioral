@@ -93,6 +93,23 @@ namespace SpiceSharpBehavioralTest.Components
             }
         }
 
+        [TestCase("pwl(1, 0, v(in), 2, 3)", "dpwl(2)")]
+        [TestCase("table(v(in), 0, v(in), 2, 3)", "dtable(2)")]
+        public void When_VariablePoint_Expect_Exception(string expression, string derivative)
+        {
+            // There is no derivative to the points, which may not be treated as a derivative of 0
+            var ckt = new Circuit(
+                new VoltageSource("V1", "in", "0", 1.0),
+                new BehavioralVoltageSource("B1", "out", "0", expression));
+            var op = new OP("op");
+
+            var exception = Assert.Throws<SpiceSharpException>(() =>
+            {
+                foreach (int _ in op.Run(ckt, OP.ExportOperatingPoint)) { }
+            });
+            Assert.That(exception.Message, Does.Contain(derivative));
+        }
+
         [Test]
         public void When_TimeDependent_Expect_Reference()
         {
@@ -185,6 +202,34 @@ namespace SpiceSharpBehavioralTest.Components
             }
         }
 
+        [TestCase("idt(V(a))", 0.0)]
+        [TestCase("idt(-V(a))", 0.0)]
+        [TestCase("idt(V(a)-V(out))", 0.0)]
+        [TestCase("1+idt(V(a))", 1.0)]
+        public void When_IntegrateOperatingPoint_Expect_Reference(string expression, double expected)
+        {
+            // An integral is 0 in DC, whether or not the operating point is that of a transient
+            var ckt = new Circuit(
+                new VoltageSource("V1", "in", "0", 1.0),
+                new Resistor("R1", "in", "a", 1.0),
+                new Resistor("R2", "a", "out", 1.0),
+                new BehavioralVoltageSource("B1", "out", "0", expression));
+
+            var op = new OP("op");
+            foreach (int _ in op.Run(ckt))
+            {
+                Assert.That(op.GetVoltage("out"), Is.EqualTo(expected).Within(1e-9));
+                Assert.That(op.GetVoltage("a"), Is.EqualTo(0.5 * (1.0 + expected)).Within(1e-9));
+            }
+
+            var tran = new Transient("tran", 1e-3, 1e-2);
+            foreach (int _ in tran.Run(ckt, Transient.ExportOperatingPoint))
+            {
+                Assert.That(tran.GetVoltage("out"), Is.EqualTo(expected).Within(1e-9));
+                Assert.That(tran.GetVoltage("a"), Is.EqualTo(0.5 * (1.0 + expected)).Within(1e-9));
+            }
+        }
+
         [Test]
         public void When_CurrentSourceReference_Expect_Reference()
         {
@@ -210,9 +255,34 @@ namespace SpiceSharpBehavioralTest.Components
             get
             {
                 yield return new TestCaseData("v(in)*3", 2.0, 0.0, 6.0);
+                yield return new TestCaseData("0*v(in)", 2.0, 0.0, 0.0);
+                yield return new TestCaseData("v(in)-0*i(V1)", 2.0, 3.0, 2.0);
                 yield return new TestCaseData("v(in)*v(in)", 3.0, 0.0, 9.0);
+                yield return new TestCaseData("v(in)+v(IN)", 2.0, 0.0, 4.0); // Names are not case-sensitive
                 yield return new TestCaseData("i(V1)*2", 0.0, 2.5, -5.0);
+                yield return new TestCaseData("i(V1)+i(v1)", 0.0, 2.5, -5.0);
                 yield return new TestCaseData("v(in)*i(V1)", 2.0, 3.0, -6.0);
+                yield return new TestCaseData("v(in)*!(v(in)>1)", 0.75, 0.0, 0.75);
+                yield return new TestCaseData("v(in)*!(v(in)>1)", 2.0, 0.0, 0.0);
+                yield return new TestCaseData("v(in)^-2", 2.0, 0.0, 0.25);
+                yield return new TestCaseData("v(in)^3", -2.0, 0.0, -8.0);
+                yield return new TestCaseData("v(in)^2.5", -2.0, 0.0, 0.0);
+                yield return new TestCaseData("pow(v(in),2.5)", -2.0, 0.0, 0.0);
+
+                // Voltages and currents that are passed to a function
+                yield return new TestCaseData("vr(in)", -2.0, 0.0, -2.0);
+                yield return new TestCaseData("vi(in)", -2.0, 0.0, 0.0);
+                yield return new TestCaseData("vm(in)", -2.0, 0.0, 2.0);
+                yield return new TestCaseData("vm(0,in)", 2.0, 0.0, 2.0);
+                yield return new TestCaseData("vdb(in)", -10.0, 0.0, 20.0);
+                yield return new TestCaseData("vp(in)", 2.0, 0.0, 0.0);
+                yield return new TestCaseData("vp(in)", -2.0, 0.0, 180.0);
+                yield return new TestCaseData("ir(V1)", 0.0, 2.5, -2.5);
+                yield return new TestCaseData("ii(V1)", 0.0, 2.5, 0.0);
+                yield return new TestCaseData("im(V1)", 0.0, 2.5, 2.5);
+                yield return new TestCaseData("idb(V1)", 0.0, 10.0, 20.0);
+                yield return new TestCaseData("ip(V1)", 0.0, 2.5, 180.0);
+                yield return new TestCaseData("ip(V1)", 0.0, -2.5, 0.0);
             }
         }
         public static IEnumerable<TestCaseData> Ac
@@ -221,10 +291,48 @@ namespace SpiceSharpBehavioralTest.Components
             {
                 yield return new TestCaseData("v(in)*3", 1.0, 0.0, 0.0, 0.0, new Func<Complex, Complex>(s => 0.0));
                 yield return new TestCaseData("v(in)*3", 0.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 3.0));
+                yield return new TestCaseData("0*v(in)", 2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 0.0));
+                yield return new TestCaseData("v(in)-0*i(V1)", 2.0, 1.0, 3.0, 4.0, new Func<Complex, Complex>(s => 1.0));
                 yield return new TestCaseData("i(V1)*2", 0.0, 0.0, 1.0, 0.0, new Func<Complex, Complex>(s => 0.0));
                 yield return new TestCaseData("i(V1)*2", 0.0, 0.0, 0.0, 1.0, new Func<Complex, Complex>(s => -2.0));
+                yield return new TestCaseData("v(in)+v(IN)", 2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 2.0)); // Names are not case-sensitive
+                yield return new TestCaseData("v(in)*v(IN)", 3.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 6.0));
+                yield return new TestCaseData("i(V1)+i(v1)", 0.0, 0.0, 3.0, 1.0, new Func<Complex, Complex>(s => -2.0));
                 yield return new TestCaseData("v(in)^2", 3.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 6.0)); // Gain is (v^2)' = 2*v
+                yield return new TestCaseData("v(in)^2", -3.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => -6.0));
+                yield return new TestCaseData("v(in)^3", -2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 12.0)); // Gain is (v^3)' = 3*v^2
+                yield return new TestCaseData("pow(v(in),2)", -3.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => -6.0));
+                yield return new TestCaseData("pow(v(in),3)", -2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 12.0));
+                yield return new TestCaseData("pwr(v(in),3)", -2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => -12.0)); // Gain is (|v|^3)' = 3*sgn(v)*|v|^2
+                yield return new TestCaseData("pwrs(v(in),2)", -3.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 6.0)); // Gain is (sgn(v)*|v|^2)' = 2*|v|
+                yield return new TestCaseData("if(v(in)>1,3*v(in),v(in))", 2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 3.0));
+                yield return new TestCaseData("if(v(in)>1,3*v(in),v(in))", 0.5, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 1.0));
+                yield return new TestCaseData("pwl(v(in),0,1,2,5)", 1.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 2.0)); // Gain is the slope between the points
                 yield return new TestCaseData("v(in)*i(V1)", 1.0, 2.0, 3.0, 4.0, new Func<Complex, Complex>(s => -10.0)); // Gain is 3.0
+                yield return new TestCaseData("10/v(in)", 2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => -2.5)); // Gain is (10/v)' = -10/v^2
+                yield return new TestCaseData("i(V1)/v(in)", 2.0, 1.0, 3.0, 4.0, new Func<Complex, Complex>(s => -1.25)); // d(i/v) = di/v - i*dv/v^2 = -4/2 - (-3)*1/4
+                yield return new TestCaseData("abs(v(in))", 2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 1.0)); // Gain is |v|' = sgn(v)
+                yield return new TestCaseData("abs(v(in))", -2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => -1.0));
+
+                // The gain is the derivative at the operating point
+                yield return new TestCaseData("vr(in)", -2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 1.0));
+                yield return new TestCaseData("vi(in)", -2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 0.0));
+                yield return new TestCaseData("vm(in)", -2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => -1.0));
+                yield return new TestCaseData("vdb(in)", -2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 8.68588963807 / -2.0)); // Gain is db(v)' = 20/ln(10)/v, using the rounded constant of the derivative
+                yield return new TestCaseData("vp(in)", 2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 0.0));
+                yield return new TestCaseData("im(V1)", 0.0, 0.0, 3.0, 1.0, new Func<Complex, Complex>(s => 1.0));
+                yield return new TestCaseData("ip(V1)", 0.0, 0.0, 3.0, 1.0, new Func<Complex, Complex>(s => 0.0));
+
+                // The derivative and integral depend on the frequency
+                yield return new TestCaseData("ddt(v(in))", 2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => s));
+                yield return new TestCaseData("v(in)+1m*ddt(v(in))", 2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 1.0 + 1e-3 * s));
+                yield return new TestCaseData("idt(v(in))", 0.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 1.0 / s));
+
+                // The values of the derivative and integral are 0 at the operating point
+                yield return new TestCaseData("v(in)*ddt(v(in))", 2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 2.0 * s));
+                yield return new TestCaseData("v(in)*idt(v(in))", 2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 2.0 / s));
+                yield return new TestCaseData("exp(ddt(v(in)))", 2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => s)); // Gain is exp(0)*s
+                yield return new TestCaseData("exp(idt(v(in)))", 2.0, 1.0, 0.0, 0.0, new Func<Complex, Complex>(s => 1.0 / s)); // Gain is exp(0)/s
             }
         }
         public static IEnumerable<TestCaseData> AdmittanceOp

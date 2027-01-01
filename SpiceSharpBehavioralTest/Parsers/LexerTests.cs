@@ -15,11 +15,35 @@ namespace SpiceSharpBehavioralTest.Parsers
             Assert.That(lexer.Content, Is.EqualTo(input));
         }
 
+        [TestCaseSource(typeof(LexerTestData), nameof(LexerTestData.Identifiers))]
+        public void When_Identifier_Expect_Token(string input)
+        {
+            var lexer = Lexer.FromString(input);
+            Assert.That(lexer.Type, Is.EqualTo(TokenType.Identifier));
+            Assert.That(lexer.Content, Is.EqualTo(input));
+            lexer.Next();
+            Assert.That(lexer.Type, Is.EqualTo(TokenType.EndOfExpression));
+        }
+
         [TestCaseSource(typeof(LexerTestData), nameof(LexerTestData.Operators))]
         public void When_Operator_Expect_Token(string input, TokenType expected)
         {
             var lexer = Lexer.FromString(input);
             Assert.That(lexer.Type, Is.EqualTo(expected));
+        }
+
+        [TestCase("&&", TokenType.And)]
+        [TestCase("&", TokenType.Unknown)]
+        [TestCase("||", TokenType.Or)]
+        [TestCase("|", TokenType.Unknown)]
+        public void When_LogicalOperatorAtEnd_Expect_Token(string input, TokenType expected)
+        {
+            var lexer = Lexer.FromString("1" + input);
+            lexer.Next();
+            Assert.That(lexer.Type, Is.EqualTo(expected));
+            Assert.That(lexer.Content, Is.EqualTo(input));
+            lexer.Next();
+            Assert.That(lexer.Type, Is.EqualTo(TokenType.EndOfExpression));
         }
 
         [TestCaseSource(typeof(LexerTestData), nameof(LexerTestData.Sequences))]
@@ -68,6 +92,23 @@ namespace SpiceSharpBehavioralTest.Parsers
                 yield return new TestCaseData("2.e2A");
                 yield return new TestCaseData("2e3");
                 yield return new TestCaseData(".2");
+                yield return new TestCaseData("1\u00b5").SetName("{m}(1[U+00B5])"); // Micro sign
+                yield return new TestCaseData("1\u03bc").SetName("{m}(1[U+03BC])"); // Greek letter mu
+                yield return new TestCaseData("2.5\u00b5F").SetName("{m}(2.5[U+00B5]F)"); // Micro sign with a unit
+                yield return new TestCaseData("2.5\u03bcF").SetName("{m}(2.5[U+03BC]F)"); // Greek letter mu with a unit
+            }
+        }
+        public static IEnumerable<TestCaseData> Identifiers
+        {
+            get
+            {
+                yield return new TestCaseData("x");
+                yield return new TestCaseData("time");
+                yield return new TestCaseData("x1");
+                yield return new TestCaseData("TIME");
+                yield return new TestCaseData("x_");
+                yield return new TestCaseData("_");
+                yield return new TestCaseData("a_1B");
             }
         }
         public static IEnumerable<TestCaseData> Operators
@@ -112,6 +153,13 @@ namespace SpiceSharpBehavioralTest.Parsers
                     new[] { TokenType.Number, TokenType.Plus, TokenType.Identifier, TokenType.GreaterThan, TokenType.Number,
                         TokenType.Huh, TokenType.Number, TokenType.Times, TokenType.Number,
                         TokenType.Colon, TokenType.LeftParenthesis, TokenType.Minus, TokenType.Number, TokenType.Divide, TokenType.Number, TokenType.RightParenthesis,
+                        TokenType.EndOfExpression });
+                yield return new TestCaseData(
+                    "1&&2",
+                    new[] { TokenType.Number, TokenType.And, TokenType.Number, TokenType.EndOfExpression });
+                yield return new TestCaseData(
+                    "1&(2)",
+                    new[] { TokenType.Number, TokenType.Unknown, TokenType.LeftParenthesis, TokenType.Number, TokenType.RightParenthesis,
                         TokenType.EndOfExpression });
             }
         }

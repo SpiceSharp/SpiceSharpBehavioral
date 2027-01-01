@@ -79,8 +79,33 @@ namespace SpiceSharpBehavioralTest.Components
             Entry(ckt, "X_entry2", "N1", "0", "N3", a0_entry, b0_entry, density, viscosity, rout_entry, rin_entry, r1_entry2, r2_entry2);
 
             var op = new OP("op");
-            op.Run(ckt);
 
+            // The equations of the subcircuit
+            double area = a0_entry * b0_entry;
+            double MassFlow(double velocity) => velocity * density * area;
+            double PressureDrop(double velocity, double r1, double r2)
+            {
+                double D0 = 2 * a0_entry * b0_entry / (a0_entry + b0_entry);
+                double F1 = (rout_entry - rin_entry) * a0_entry * (rout_entry + rin_entry) / (r2 + r1);
+                double F0 = (r2 - r1) * a0_entry;
+                double xi = 40 * Math.Pow(velocity * D0 / viscosity, -0.9) + 90 * Math.Pow(F0 / F1, -0.003) - 80;
+                return xi * density * velocity * velocity / 2 + 1e-6 * MassFlow(velocity); // Includes Rmas
+            }
+
+            int exports = 0;
+            foreach (int _ in op.Run(ckt, OP.ExportOperatingPoint))
+            {
+                double pressure = op.GetVoltage("N1");
+                double velocity1 = op.GetVoltage("N2");
+                double velocity2 = op.GetVoltage("N3");
+
+                // The flow is split over both entries, which have the same pressure drop
+                Assert.That(MassFlow(velocity1) + MassFlow(velocity2), Is.EqualTo(FlowRate).Within(1e-6));
+                Assert.That(pressure, Is.EqualTo(PressureDrop(velocity1, r1_entry1, r2_entry1)).Within(1e-6));
+                Assert.That(pressure, Is.EqualTo(PressureDrop(velocity2, r1_entry2, r2_entry2)).Within(1e-6));
+                exports++;
+            }
+            Assert.That(exports, Is.EqualTo(1));
         }
 
         private static void Entry(Circuit ckt, string name, string m_in, string m_out, string v_vel, double a0, double b0, double ro, double v, double rout, double rin, double r1, double r2)
@@ -92,7 +117,7 @@ namespace SpiceSharpBehavioralTest.Components
             Func<string, string> Q = (m) => $"({m}/{ro})";
             Func<string, string> vel = (m) => $"{Q(m)}/{a0 * b0}";
             Func<string, string> R = (x) => $"{x}*{D0 / v}";
-            Func<string, string> xi = (x) => $"40*pow({R(x)},-0.9) + 90*pow({fraction},-0.003)-80";
+            Func<string, string> xi = (x) => $"(40*pow({R(x)},-0.9) + 90*pow({fraction},-0.003)-80)";
 
             string msx = $"{name}.msx", msy = $"{name}.msy", mss = $"{name}.mss";
             ckt.Add(new VoltageSource($"{name}.Vmas", m_in, msx, 0.0));

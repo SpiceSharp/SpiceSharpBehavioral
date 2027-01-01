@@ -79,17 +79,18 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
                         case NodeTypes.Divide:
                             return Combine(a, b,
                                 n1 => n1 / bn.Right,
-                                n2 => -(n2 / Node.Power(bn.Right, Node.Two)),
+                                n2 => -(bn.Left * n2) / Node.Power(bn.Right, Node.Two),
                                 (n1, n2) => (n1 * bn.Right - bn.Left * n2) / Node.Power(bn.Right, Node.Two));
                         case NodeTypes.Pow:
                             return Combine(a, b,
                                 n1 => n1 * bn.Right * Node.Power(bn.Left, bn.Right - Node.One),
-                                n2 => n2 * Node.Function("log", bn.Left) * bn);
+                                n2 => n2 * Node.Function("log", Node.Function("abs", bn.Left)) * bn);
                         case NodeTypes.Modulo:
+                            // a % b = a - n * b, where n = (a - a % b) / b is a whole number
                             return Combine(a, b,
                                 n1 => n1,
-                                n2 => n2 * -bn,
-                                (n1, n2) => n1 - n2 * bn);
+                                n2 => n2 * -((bn.Left - bn) / bn.Right),
+                                (n1, n2) => n1 - n2 * ((bn.Left - bn) / bn.Right));
                     }
                     break;
 
@@ -165,18 +166,18 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
         /// Applies the chain rule on a function.
         /// </summary>
         /// <param name="function">The function definition.</param>
-        /// <param name="dargs">The derivatives of the arguments.</param>
+        /// <param name="dargs">The derivatives of the arguments. An element is <c>null</c> if the derivative of that argument is zero.</param>
         /// <param name="format">The format of the new function. {0} denotes the old name, while {1} will hold the index to which the function should be derived.</param>
-        /// <returns></returns>
+        /// <returns>The derivative of the function, or <c>null</c> if it is zero.</returns>
         public static Node ChainRule(FunctionNode function, IReadOnlyList<Node> dargs, string format)
         {
             Node result = null;
             for (var i = 0; i < dargs.Count; i++)
             {
+                // Arguments that don't depend on the variable don't contribute
                 if (dargs[i] == null)
-                    break;
-                var b = Node.Function(format.FormatString(function.Name, i), function.Arguments) * dargs[i];
-                result = result == null ? b : Node.Add(result, b);
+                    continue;
+                result += Node.Function(format.FormatString(function.Name, i), function.Arguments) * dargs[i];
             }
             return result;
         }
@@ -185,16 +186,20 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
         /// Applies the specified argument.
         /// </summary>
         /// <param name="argument">The argument.</param>
-        /// <param name="func">The function.</param>
-        /// <returns></returns>
+        /// <param name="func">The function. It can return <c>null</c> if the derivative is zero.</param>
+        /// <returns>The result without the derivatives that are zero, or <c>null</c> if all derivatives are zero.</returns>
         public Dictionary<VariableNode, Node> Apply(Dictionary<VariableNode, Node> argument, Func<Node, Node> func)
         {
             if (argument == null)
                 return null;
             var result = new Dictionary<VariableNode, Node>(Variables.Comparer);
             foreach (var pair in argument)
-                result.Add(pair.Key, func(pair.Value));
-            return result;
+            {
+                var r = func(pair.Value);
+                if (r != null)
+                    result.Add(pair.Key, r);
+            }
+            return result.Count > 0 ? result : null;
         }
 
         /// <summary>
@@ -205,7 +210,7 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
         /// <param name="leftOnly">The function called when the left argument is not zero.</param>
         /// <param name="rightOnly">The function called when the right argument is not zero.</param>
         /// <param name="both">The function called when both arguments are not zero.</param>
-        /// <returns>The result.</returns>
+        /// <returns>The result without the derivatives that are zero, or <c>null</c> if all derivatives are zero.</returns>
         public Dictionary<VariableNode, Node> Combine(Dictionary<VariableNode, Node> left, Dictionary<VariableNode, Node> right,
             Func<Node, Node> leftOnly, Func<Node, Node> rightOnly, Func<Node, Node, Node> both = null)
         {
@@ -219,28 +224,22 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
 
             // General case
             var result = new Dictionary<VariableNode, Node>(Variables.Comparer);
-            foreach (var key in left.Keys.Union(right.Keys).Distinct())
+            foreach (var key in left.Keys.Union(right.Keys, Variables.Comparer))
             {
                 var hasL = left.TryGetValue(key, out var valueL);
                 var hasR = right.TryGetValue(key, out var valueR);
 
+                Node r = null;
                 if (hasL && hasR)
-                {
-                    if (both == null)
-                    {
-                        var r = leftOnly(valueL) + rightOnly(valueR);
-                        if (r != null)
-                            result.Add(key, r);
-                    }
-                    else
-                        result.Add(key, both(valueL, valueR));
-                }
+                    r = both == null ? leftOnly(valueL) + rightOnly(valueR) : both(valueL, valueR);
                 else if (hasL)
-                    result.Add(key, leftOnly(valueL));
+                    r = leftOnly(valueL);
                 else if (hasR)
-                    result.Add(key, rightOnly(valueR));
+                    r = rightOnly(valueR);
+                if (r != null)
+                    result.Add(key, r);
             }
-            return result;
+            return result.Count > 0 ? result : null;
         }
     }
 

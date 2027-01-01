@@ -147,7 +147,7 @@ namespace SpiceSharpBehavioral.Builders.Functions
                             return;
 
                         case NodeTypes.Pow:
-                            Call(HelperFunctions.Power, new[] { bn.Left, bn.Right });
+                            Call(HelperFunctions.Pow, new[] { bn.Left, bn.Right });
                             return;
                     }
                     break;

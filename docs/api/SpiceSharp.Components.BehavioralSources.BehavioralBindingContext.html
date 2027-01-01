@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Class BehavioralBindingContext </title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="Class BehavioralBindingContext ">
+    <meta name="generator" content="docfx ">
+  
+    <link rel="shortcut icon" href="../api/images/favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link href="https://fonts.googleapis.com/css?family=Roboto" rel="stylesheet"> 
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    <script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+  
+  
+  
+  </head>  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../api/images/favicon.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="SpiceSharp.Components.BehavioralSources.BehavioralBindingContext">
+
+
+
+  <h1 id="SpiceSharp_Components_BehavioralSources_BehavioralBindingContext" data-uid="SpiceSharp.Components.BehavioralSources.BehavioralBindingContext" class="text-break">Class BehavioralBindingContext</h1>
+  <div class="markdown level0 summary"><p>A context for behavioral components.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><span class="xref">BindingContext</span></div>
+    <div class="level2"><span class="xref">ComponentBindingContext</span></div>
+    <div class="level3"><span class="xref">BehavioralBindingContext</span></div>
+  </div>
+  <div class="implements">
+    <h5>Implements</h5>
+    <div><span class="xref">IComponentBindingContext</span></div>
+    <div><span class="xref">IBindingContext</span></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <span class="xref">ComponentBindingContext.ModelBehaviors</span>
+    </div>
+    <div>
+      <span class="xref">ComponentBindingContext.Nodes</span>
+    </div>
+    <div>
+      <span class="xref">BindingContext.GetState&lt;S&gt;()</span>
+    </div>
+    <div>
+      <span class="xref">BindingContext.TryGetState&lt;S&gt;(out S)</span>
+    </div>
+    <div>
+      <span class="xref">BindingContext.UsesState&lt;S&gt;()</span>
+    </div>
+    <div>
+      <span class="xref">BindingContext.GetSimulationParameterSet&lt;P&gt;()</span>
+    </div>
+    <div>
+      <span class="xref">BindingContext.TryGetSimulationParameterSet&lt;P&gt;(out P)</span>
+    </div>
+    <div>
+      <span class="xref">BindingContext.GetParameterSet&lt;P&gt;()</span>
+    </div>
+    <div>
+      <span class="xref">BindingContext.TryGetParameterSet&lt;P&gt;(out P)</span>
+    </div>
+    <div>
+      <span class="xref">BindingContext.Simulation</span>
+    </div>
+    <div>
+      <span class="xref">BindingContext.Entity</span>
+    </div>
+    <div>
+      <span class="xref">BindingContext.Behaviors</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <span class="xref">SpiceSharp</span>.<a class="xref" href="SpiceSharp.Components.html">Components</a>.<a class="xref" href="SpiceSharp.Components.BehavioralSources.html">BehavioralSources</a></h6>
+  <h6><strong>Assembly</strong>: SpiceSharpBehavioral.dll</h6>
+  <h5 id="SpiceSharp_Components_BehavioralSources_BehavioralBindingContext_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[BindingContextFor(typeof(BehavioralCapacitor))]
+[BindingContextFor(typeof(BehavioralResistor))]
+[BindingContextFor(typeof(BehavioralVoltageSource))]
+[BindingContextFor(typeof(BehavioralCurrentSource))]
+public class BehavioralBindingContext : ComponentBindingContext, IComponentBindingContext, IBindingContext</code></pre>
+  </div>
+  <h3 id="constructors">Constructors
+</h3>
+  <a id="SpiceSharp_Components_BehavioralSources_BehavioralBindingContext__ctor_" data-uid="SpiceSharp.Components.BehavioralSources.BehavioralBindingContext.#ctor*"></a>
+  <h4 id="SpiceSharp_Components_BehavioralSources_BehavioralBindingContext__ctor_SpiceSharp_Components_IComponent_SpiceSharp_Simulations_ISimulation_SpiceSharp_Behaviors_IBehaviorContainer_" data-uid="SpiceSharp.Components.BehavioralSources.BehavioralBindingContext.#ctor(SpiceSharp.Components.IComponent,SpiceSharp.Simulations.ISimulation,SpiceSharp.Behaviors.IBehaviorContainer)">BehavioralBindingContext(IComponent, ISimulation, IBehaviorContainer)</h4>
+  <div class="markdown level1 summary"><p>Initializes a new instance of the <a class="xref" href="SpiceSharp.Components.BehavioralSources.BehavioralBindingContext.html">BehavioralBindingContext</a> class.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BehavioralBindingContext(IComponent component, ISimulation simulation, IBehaviorContainer behaviors)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">IComponent</span></td>
+        <td><span class="parametername">component</span></td>
+        <td><p>The component creating the behavior.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">ISimulation</span></td>
+        <td><span class="parametername">simulation</span></td>
+        <td><p>The simulation for which a behavior is created.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">IBehaviorContainer</span></td>
+        <td><span class="parametername">behaviors</span></td>
+        <td><p>The created behaviors.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+</h3>
+  <a id="SpiceSharp_Components_BehavioralSources_BehavioralBindingContext_ConvertVariables_" data-uid="SpiceSharp.Components.BehavioralSources.BehavioralBindingContext.ConvertVariables*"></a>
+  <h4 id="SpiceSharp_Components_BehavioralSources_BehavioralBindingContext_ConvertVariables_System_Collections_Generic_IReadOnlyDictionary_SpiceSharpBehavioral_Parsers_Nodes_VariableNode_SpiceSharp_Simulations_IVariable_System_Double___SpiceSharpBehavioral_Builders_Functions_IFunctionBuilder_System_Numerics_Complex__" data-uid="SpiceSharp.Components.BehavioralSources.BehavioralBindingContext.ConvertVariables(System.Collections.Generic.IReadOnlyDictionary{SpiceSharpBehavioral.Parsers.Nodes.VariableNode,SpiceSharp.Simulations.IVariable{System.Double}},SpiceSharpBehavioral.Builders.Functions.IFunctionBuilder{System.Numerics.Complex})">ConvertVariables(IReadOnlyDictionary&lt;VariableNode, IVariable&lt;double&gt;&gt;, IFunctionBuilder&lt;Complex&gt;)</h4>
+  <div class="markdown level1 summary"><p>Converts any variables in a dictionary for a complex behavior that wishes to reuse it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ConvertVariables(IReadOnlyDictionary&lt;VariableNode, IVariable&lt;double&gt;&gt; variables, IFunctionBuilder&lt;Complex&gt; builder)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2">IReadOnlyDictionary</a>&lt;<a class="xref" href="SpiceSharpBehavioral.Parsers.Nodes.VariableNode.html">VariableNode</a>, <span class="xref">IVariable</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a>&gt;&gt;</td>
+        <td><span class="parametername">variables</span></td>
+        <td><p>The variables.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SpiceSharpBehavioral.Builders.Functions.IFunctionBuilder-1.html">IFunctionBuilder</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.numerics.complex">Complex</a>&gt;</td>
+        <td><span class="parametername">builder</span></td>
+        <td><p>The complex function builder.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="SpiceSharp_Components_BehavioralSources_BehavioralBindingContext_CreateDerivatives_" data-uid="SpiceSharp.Components.BehavioralSources.BehavioralBindingContext.CreateDerivatives*"></a>
+  <h4 id="SpiceSharp_Components_BehavioralSources_BehavioralBindingContext_CreateDerivatives_SpiceSharpBehavioral_Parsers_Nodes_Node_" data-uid="SpiceSharp.Components.BehavioralSources.BehavioralBindingContext.CreateDerivatives(SpiceSharpBehavioral.Parsers.Nodes.Node)">CreateDerivatives(Node)</h4>
+  <div class="markdown level1 summary"><p>Creates the derivatives for the specified function.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Dictionary&lt;VariableNode, Node&gt; CreateDerivatives(Node function)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SpiceSharpBehavioral.Parsers.Nodes.Node.html">Node</a></td>
+        <td><span class="parametername">function</span></td>
+        <td><p>The function.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="SpiceSharpBehavioral.Parsers.Nodes.VariableNode.html">VariableNode</a>, <a class="xref" href="SpiceSharpBehavioral.Parsers.Nodes.Node.html">Node</a>&gt;</td>
+        <td><p>The derivatives with respect to all variables.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="SpiceSharp_Components_BehavioralSources_BehavioralBindingContext_CreateLinearCurrent_" data-uid="SpiceSharp.Components.BehavioralSources.BehavioralBindingContext.CreateLinearCurrent*"></a>
+  <h4 id="SpiceSharp_Components_BehavioralSources_BehavioralBindingContext_CreateLinearCurrent_SpiceSharp_Simulations_IComplexSimulationState_System_Collections_Generic_IEnumerable_System_ValueTuple_SpiceSharpBehavioral_Parsers_Nodes_VariableNode_System_Func_System_Numerics_Complex____SpiceSharp_Simulations_IVariable_System_Numerics_Complex__" data-uid="SpiceSharp.Components.BehavioralSources.BehavioralBindingContext.CreateLinearCurrent(SpiceSharp.Simulations.IComplexSimulationState,System.Collections.Generic.IEnumerable{System.ValueTuple{SpiceSharpBehavioral.Parsers.Nodes.VariableNode,System.Func{System.Numerics.Complex}}},SpiceSharp.Simulations.IVariable{System.Numerics.Complex})">CreateLinearCurrent(IComplexSimulationState, IEnumerable&lt;(VariableNode Node, Func&lt;Complex&gt; Derivative)&gt;, IVariable&lt;Complex&gt;)</h4>
+  <div class="markdown level1 summary"><p>Creates the small-signal current of a component using the derivatives of its function. The current of a
+component without a branch current isn't a variable of the solver, so it is replaced by the variables that
+it depends on. There are no iterations in small-signal analysis that could take care of it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public LinearCurrent CreateLinearCurrent(IComplexSimulationState state, IEnumerable&lt;(VariableNode Node, Func&lt;Complex&gt; Derivative)&gt; derivatives, IVariable&lt;Complex&gt; ownBranch = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">IComplexSimulationState</span></td>
+        <td><span class="parametername">state</span></td>
+        <td><p>The complex simulation state.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;(<a class="xref" href="SpiceSharpBehavioral.Parsers.Nodes.VariableNode.html">VariableNode</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-spicesharpbehavioral.parsers.nodes.variablenode,system.func-system.numerics.complex--.node">Node</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-1">Func</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.numerics.complex">Complex</a>&gt; <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-spicesharpbehavioral.parsers.nodes.variablenode,system.func-system.numerics.complex--.derivative">Derivative</a>)&gt;</td>
+        <td><span class="parametername">derivatives</span></td>
+        <td><p>The nodes and their derivatives.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">IVariable</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.numerics.complex">Complex</a>&gt;</td>
+        <td><span class="parametername">ownBranch</span></td>
+        <td><p>Optionally, a branch for the current behavior branch current.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SpiceSharp.Components.BehavioralSources.LinearCurrent.html">LinearCurrent</a></td>
+        <td><p>The small-signal current.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="SpiceSharp_Components_BehavioralSources_BehavioralBindingContext_GetVariableNode_" data-uid="SpiceSharp.Components.BehavioralSources.BehavioralBindingContext.GetVariableNode*"></a>
+  <h4 id="SpiceSharp_Components_BehavioralSources_BehavioralBindingContext_GetVariableNode__1_SpiceSharp_Simulations_IVariableFactory_SpiceSharp_Simulations_IVariable___0___SpiceSharpBehavioral_Parsers_Nodes_VariableNode_SpiceSharp_Simulations_IVariable___0__" data-uid="SpiceSharp.Components.BehavioralSources.BehavioralBindingContext.GetVariableNode``1(SpiceSharp.Simulations.IVariableFactory{SpiceSharp.Simulations.IVariable{``0}},SpiceSharpBehavioral.Parsers.Nodes.VariableNode,SpiceSharp.Simulations.IVariable{``0})">GetVariableNode&lt;T&gt;(IVariableFactory&lt;IVariable&lt;T&gt;&gt;, VariableNode, IVariable&lt;T&gt;)</h4>
+  <div class="markdown level1 summary"><p>Remap a variable node to an <span class="xref">SpiceSharp.Simulations.IVariable&lt;T&gt;</span>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IVariable&lt;T&gt; GetVariableNode&lt;T&gt;(IVariableFactory&lt;IVariable&lt;T&gt;&gt; factory, VariableNode node, IVariable&lt;T&gt; ownBranch = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">IVariableFactory</span>&lt;<span class="xref">IVariable</span>&lt;T&gt;&gt;</td>
+        <td><span class="parametername">factory</span></td>
+        <td><p>The variable factory.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SpiceSharpBehavioral.Parsers.Nodes.VariableNode.html">VariableNode</a></td>
+        <td><span class="parametername">node</span></td>
+        <td><p>The node.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">IVariable</span>&lt;T&gt;</td>
+        <td><span class="parametername">ownBranch</span></td>
+        <td><p>The branch.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">IVariable</span>&lt;T&gt;</td>
+        <td><p>The variable.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParameters">Type Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td><p>the variable type.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="SpiceSharp_Components_BehavioralSources_BehavioralBindingContext_GetVariableNodes_" data-uid="SpiceSharp.Components.BehavioralSources.BehavioralBindingContext.GetVariableNodes*"></a>
+  <h4 id="SpiceSharp_Components_BehavioralSources_BehavioralBindingContext_GetVariableNodes__1_SpiceSharp_Simulations_IVariableFactory_SpiceSharp_Simulations_IVariable___0___SpiceSharpBehavioral_Parsers_Nodes_Node_SpiceSharp_Simulations_IVariable___0__" data-uid="SpiceSharp.Components.BehavioralSources.BehavioralBindingContext.GetVariableNodes``1(SpiceSharp.Simulations.IVariableFactory{SpiceSharp.Simulations.IVariable{``0}},SpiceSharpBehavioral.Parsers.Nodes.Node,SpiceSharp.Simulations.IVariable{``0})">GetVariableNodes&lt;T&gt;(IVariableFactory&lt;IVariable&lt;T&gt;&gt;, Node, IVariable&lt;T&gt;)</h4>
+  <div class="markdown level1 summary"><p>Maps all the nodes that are referenced in the function.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Dictionary&lt;VariableNode, IVariable&lt;T&gt;&gt; GetVariableNodes&lt;T&gt;(IVariableFactory&lt;IVariable&lt;T&gt;&gt; factory, Node function, IVariable&lt;T&gt; ownBranch = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">IVariableFactory</span>&lt;<span class="xref">IVariable</span>&lt;T&gt;&gt;</td>
+        <td><span class="parametername">factory</span></td>
+        <td><p>The factory for variables.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SpiceSharpBehavioral.Parsers.Nodes.Node.html">Node</a></td>
+        <td><span class="parametername">function</span></td>
+        <td><p>The function containing the variables.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">IVariable</span>&lt;T&gt;</td>
+        <td><span class="parametername">ownBranch</span></td>
+        <td><p>Optionally a branch for the current behavior branch current.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="SpiceSharpBehavioral.Parsers.Nodes.VariableNode.html">VariableNode</a>, <span class="xref">IVariable</span>&lt;T&gt;&gt;</td>
+        <td><p>The variables by their nodes.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParameters">Type Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td><p>The variable value type.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="SpiceSharp_Components_BehavioralSources_BehavioralBindingContext_MapVariableNodes_" data-uid="SpiceSharp.Components.BehavioralSources.BehavioralBindingContext.MapVariableNodes*"></a>
+  <h4 id="SpiceSharp_Components_BehavioralSources_BehavioralBindingContext_MapVariableNodes__1_SpiceSharp_Simulations_IVariableFactory_SpiceSharp_Simulations_IVariable___0___SpiceSharpBehavioral_Parsers_Nodes_Node_SpiceSharpBehavioral_Builders_Functions_IFunctionBuilder___0__SpiceSharp_Simulations_IVariable___0__" data-uid="SpiceSharp.Components.BehavioralSources.BehavioralBindingContext.MapVariableNodes``1(SpiceSharp.Simulations.IVariableFactory{SpiceSharp.Simulations.IVariable{``0}},SpiceSharpBehavioral.Parsers.Nodes.Node,SpiceSharpBehavioral.Builders.Functions.IFunctionBuilder{``0},SpiceSharp.Simulations.IVariable{``0})">MapVariableNodes&lt;T&gt;(IVariableFactory&lt;IVariable&lt;T&gt;&gt;, Node, IFunctionBuilder&lt;T&gt;, IVariable&lt;T&gt;)</h4>
+  <div class="markdown level1 summary"><p>Maps all the nodes that are referenced in the function and makes them discoverable by the function builder.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Dictionary&lt;VariableNode, IVariable&lt;T&gt;&gt; MapVariableNodes&lt;T&gt;(IVariableFactory&lt;IVariable&lt;T&gt;&gt; factory, Node function, IFunctionBuilder&lt;T&gt; builder, IVariable&lt;T&gt; ownBranch = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">IVariableFactory</span>&lt;<span class="xref">IVariable</span>&lt;T&gt;&gt;</td>
+        <td><span class="parametername">factory</span></td>
+        <td><p>The factory for variables.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SpiceSharpBehavioral.Parsers.Nodes.Node.html">Node</a></td>
+        <td><span class="parametername">function</span></td>
+        <td><p>The function containing the variables.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SpiceSharpBehavioral.Builders.Functions.IFunctionBuilder-1.html">IFunctionBuilder</a>&lt;T&gt;</td>
+        <td><span class="parametername">builder</span></td>
+        <td><p>The function builder.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">IVariable</span>&lt;T&gt;</td>
+        <td><span class="parametername">ownBranch</span></td>
+        <td><p>Optionally, a branch for the current behavior branch current.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="SpiceSharpBehavioral.Parsers.Nodes.VariableNode.html">VariableNode</a>, <span class="xref">IVariable</span>&lt;T&gt;&gt;</td>
+        <td><p>The variables by their nodes.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParameters">Type Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td><p>The variable value type.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="SpiceSharp_Components_BehavioralSources_BehavioralBindingContext_MapVariableNodes_" data-uid="SpiceSharp.Components.BehavioralSources.BehavioralBindingContext.MapVariableNodes*"></a>
+  <h4 id="SpiceSharp_Components_BehavioralSources_BehavioralBindingContext_MapVariableNodes__1_System_Collections_Generic_Dictionary_SpiceSharpBehavioral_Parsers_Nodes_VariableNode_SpiceSharp_Simulations_IVariable___0___SpiceSharpBehavioral_Builders_Functions_IFunctionBuilder___0__" data-uid="SpiceSharp.Components.BehavioralSources.BehavioralBindingContext.MapVariableNodes``1(System.Collections.Generic.Dictionary{SpiceSharpBehavioral.Parsers.Nodes.VariableNode,SpiceSharp.Simulations.IVariable{``0}},SpiceSharpBehavioral.Builders.Functions.IFunctionBuilder{``0})">MapVariableNodes&lt;T&gt;(Dictionary&lt;VariableNode, IVariable&lt;T&gt;&gt;, IFunctionBuilder&lt;T&gt;)</h4>
+  <div class="markdown level1 summary"><p>Maps the nodes in the dictionary such that they are discoverable by the function builder.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void MapVariableNodes&lt;T&gt;(Dictionary&lt;VariableNode, IVariable&lt;T&gt;&gt; variables, IFunctionBuilder&lt;T&gt; builder)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="SpiceSharpBehavioral.Parsers.Nodes.VariableNode.html">VariableNode</a>, <span class="xref">IVariable</span>&lt;T&gt;&gt;</td>
+        <td><span class="parametername">variables</span></td>
+        <td><p>The dictionary of variables.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SpiceSharpBehavioral.Builders.Functions.IFunctionBuilder-1.html">IFunctionBuilder</a>&lt;T&gt;</td>
+        <td><span class="parametername">builder</span></td>
+        <td><p>The function builder.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParameters">Type Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td><p>The variable value type.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="implements">Implements</h3>
+  <div>
+      <span class="xref">SpiceSharp.Components.IComponentBindingContext</span>
+  </div>
+  <div>
+      <span class="xref">SpiceSharp.Entities.IBindingContext</span>
+  </div>
+  <h3 id="seealso">See Also</h3>
+  <div class="seealso">
+      <div><span class="xref">ComponentBindingContext</span></div>
+  </div>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

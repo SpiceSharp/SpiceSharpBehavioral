@@ -46,7 +46,7 @@ namespace SpiceSharp.Components.BehavioralResistorBehaviors
         /// The complex voltage.
         /// </value>
         [ParameterName("v"), ParameterName("v_c"), ParameterInfo("The complex voltage", Units = "V")]
-        public Complex ComplexVoltage { get; private set; }
+        public Complex ComplexVoltage => _variables.Positive.Value - _variables.Negative.Value;
 
         /// <summary>
         /// Gets the complex current.
@@ -87,11 +87,10 @@ namespace SpiceSharp.Components.BehavioralResistorBehaviors
             bp.RegisterBuilder(context, builder);
 
             // Get the contributions
-            _contributions = new(state, null, _branch, Derivatives
-                .Select(d => (Variable: context.GetVariableNode(state, d.Key, _branch), Derivative: d.Value))
-                .Where(d => state.Map.Contains(d.Variable))
-                .Select(d => (d.Variable, builder.Build(d.Derivative)))
-                .ToList(), null);
+            var current = context.CreateLinearCurrent(state, Derivatives
+                .Select(d => (d.Key, builder.Build(d.Value))), _branch);
+            _contributions = BehavioralContributions<Complex>.CreateLinear(state, null, _branch,
+                current.Derivatives.ToList(), current.Constant);
             int br = state.Map[_branch];
             int pos = state.Map[_variables.Positive];
             int neg = state.Map[_variables.Negative];
@@ -108,7 +107,6 @@ namespace SpiceSharp.Components.BehavioralResistorBehaviors
         /// </summary>
         void IFrequencyBehavior.InitializeParameters()
         {
-            _contributions.Calculate();
         }
 
         /// <summary>
@@ -116,7 +114,8 @@ namespace SpiceSharp.Components.BehavioralResistorBehaviors
         /// </summary>
         void IFrequencyBehavior.Load()
         {
-            _contributions.Apply();
+            // The derivatives can depend on the frequency
+            _contributions.Load();
             _coreElements.Add(1.0, -1.0, 1.0, -1.0);
         }
     }

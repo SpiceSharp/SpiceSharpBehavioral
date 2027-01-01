@@ -16,7 +16,7 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
         {
             { "abs", (f, da) => Derivatives.ChainRule(f, da.Check(1), "sgn") },
             { "sgn", Zero },
-            { "pow", DPwrs }, // We can reuse here
+            { "pow", DPow },
             { "pwr", DPwr },
             { "pwrs", DPwrs },
             { "sqrt", (f, da) => 0.5 / f * da.Check(1)[0] },
@@ -25,7 +25,7 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
             { "log10", (f, da) => da.Check(1)[0] / Node.Constant(Math.Log(10.0)) / f.Arguments[0] },
             { "exp", (f, da) => f * da.Check(1)[0] },
             { "sin", (f, da) => Derivatives.ChainRule(f, da.Check(1), "cos") },
-            { "cos", (f, da) => Node.Minus(Derivatives.ChainRule(f, da.Check(1), "sin")) },
+            { "cos", (f, da) => -Derivatives.ChainRule(f, da.Check(1), "sin") },
             { "tan", (f, da) => Node.Divide(da.Check(1)[0], Node.Power(Node.Function("cos", f.Arguments), Node.Two)) },
             { "sinh", (f, da) => Derivatives.ChainRule(f, da.Check(1), "cosh") },
             { "cosh", (f, da) => Derivatives.ChainRule(f, da.Check(1), "sinh") },
@@ -45,11 +45,12 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
             { "square", (f, da) => Node.Two * da.Check(1)[0] * f.Arguments[0] },
             { "ddt", (f, da) => Node.Function("ddt_slope", new[] { da.Check(1)[0] }) },
             { "idt", (f, da) => Node.Function("idt_slope", new[] { da.Check(1)[0] }) },
+            { "if", If },
             { "limit", Limit },
             { "db", (f, da) => Node.Constant(8.68588963807) * da.Check(1)[0] / f.Arguments[0] },
             { "real", (f, da) => Node.Function("real", da.Check(1)[0]) },
             { "imag", (f, da) => Node.Function("imag", da.Check(1)[0]) },
-            { "arg", (f, da) => DAtan2(f, new[] { Node.Function("imag", da.Check(1)[0]), Node.Function("real", da[0]) }) },
+            { "arg", DArg },
         };
 
         /// <summary>
@@ -85,8 +86,27 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
             Node result = Node.Conditional(Node.GreaterThan(f.Arguments[0], f.Arguments[1]), dargs[0] ?? Node.Zero, dargs[1] ?? Node.Zero);
             return result;
         }
+        private static Node If(FunctionNode f, IReadOnlyList<Node> dargs)
+        {
+            dargs.Check(3);
+
+            // The condition only selects a branch, so its own derivative isn't used
+            if (dargs[1] == null && dargs[2] == null)
+                return null;
+            return Node.Conditional(f.Arguments[0], dargs[1] ?? Node.Zero, dargs[2] ?? Node.Zero);
+        }
         private static Node DAsin(FunctionNode f, IReadOnlyList<Node> dargs) => dargs.Check(1)[0] / Node.Function("sqrt", Node.One - Node.Power(f.Arguments[0], Node.Two));
         private static Node DAtan(FunctionNode f, IReadOnlyList<Node> dargs) =>  dargs.Check(1)[0] / (Node.One + Node.Power(f.Arguments[0], Node.Two));
+        private static Node DPow(FunctionNode f, IReadOnlyList<Node> dargs)
+        {
+            dargs.Check(2);
+            Node result = null;
+            if (dargs[0] != null)
+                result = f.Arguments[1] * dargs[0] * Node.Function(f.Name, f.Arguments[0], f.Arguments[1] - 1.0);
+            if (dargs[1] != null)
+                result += dargs[1] * Node.Function("log", Node.Function("abs", f.Arguments[0])) * f;
+            return result;
+        }
         private static Node DPwr(FunctionNode f, IReadOnlyList<Node> dargs)
         {
             dargs.Check(2);
@@ -94,7 +114,7 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
             if (dargs[0] != null)
                 result = Node.Function("sgn", f.Arguments[0]) * f.Arguments[1] * dargs[0] * Node.Function(f.Name, f.Arguments[0], f.Arguments[1] - 1.0);
             if (dargs[1] != null)
-                result += dargs[1] * Node.Function("log", f.Arguments[0]) * f;
+                result += dargs[1] * Node.Function("log", Node.Function("abs", f.Arguments[0])) * f;
             return result;
         }
         private static Node DPwrs(FunctionNode f, IReadOnlyList<Node> dargs)
@@ -102,9 +122,12 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
             dargs.Check(2);
             Node result = null;
             if (dargs[0] != null)
-                result = f.Arguments[1] * dargs[0] * Node.Function(f.Name, f.Arguments[0], f.Arguments[1] - 1.0);
+            {
+                // The slope of an antisymmetrical function is symmetrical
+                result = f.Arguments[1] * dargs[0] * Node.Function("pwr", f.Arguments[0], f.Arguments[1] - 1.0);
+            }
             if (dargs[1] != null)
-                result += dargs[1] * Node.Function("log", f.Arguments[0]) * f;
+                result += dargs[1] * Node.Function("log", Node.Function("abs", f.Arguments[0])) * f;
             return result;
         }
         private static Node DAtan2(FunctionNode f, IReadOnlyList<Node> dargs)
@@ -121,6 +144,16 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
             else
                 return (f.Arguments[1] * dargs[0] - f.Arguments[0] * dargs[1]) / (Node.Function("square", f.Arguments[0]) + Node.Function("square", f.Arguments[1]));
         }
+        private static Node DArg(FunctionNode f, IReadOnlyList<Node> dargs)
+        {
+            // This is the derivative of atan2(imag(x), real(x)), converted to degrees
+            var darg = dargs.Check(1)[0];
+            var real = Node.Function("real", f.Arguments);
+            var imag = Node.Function("imag", f.Arguments);
+            return Node.Constant(180.0 / Math.PI)
+                * (real * Node.Function("imag", darg) - imag * Node.Function("real", darg))
+                / (Node.Function("square", real) + Node.Function("square", imag));
+        }
         private static Node DAtanh(FunctionNode f, IReadOnlyList<Node> dargs) => dargs.Check(1)[0] / (1 - Node.Function("square", f.Arguments[0]));
         private static Node DHypot(FunctionNode f, IReadOnlyList<Node> dargs)
         {
@@ -129,12 +162,12 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
             {
                 if (dargs[0] == null)
                     return null;
-                return 0.5 * f.Arguments[0] * dargs[0] / f;
+                return f.Arguments[0] * dargs[0] / f;
             }
             else if (dargs[0] == null)
-                return 0.5 * f.Arguments[1] * dargs[1] / f;
+                return f.Arguments[1] * dargs[1] / f;
             else
-                return 0.5 * (f.Arguments[0] * dargs[0] + f.Arguments[1] * dargs[1]) / f;
+                return (f.Arguments[0] * dargs[0] + f.Arguments[1] * dargs[1]) / f;
         }
         private static Node DPassThrough(FunctionNode f, IReadOnlyList<Node> dargs) => Node.Function(f.Name, dargs);
 
@@ -157,12 +190,14 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
                     Node.Zero);
             }
 
+            // The limits can be in any order. If they are equal, only the first one is used
+            // to avoid counting the slope twice.
             if (dargs[1] != null)
             {
                 result += Node.Conditional(
-                    Node.And(
-                        Node.LessThanOrEqual(y, z),
-                        Node.LessThanOrEqual(x, Node.Function("min", y, z))),
+                    Node.Or(
+                        Node.And(Node.LessThanOrEqual(y, z), Node.LessThanOrEqual(x, y)),
+                        Node.And(Node.GreaterThanOrEqual(y, z), Node.GreaterThanOrEqual(x, y))),
                     dargs[1],
                     Node.Zero);
             }
@@ -170,9 +205,9 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
             if (dargs[2] != null)
             {
                 result += Node.Conditional(
-                    Node.And(
-                        Node.LessThan(y, z),
-                        Node.GreaterThanOrEqual(x, Node.Function("max", y, z))),
+                    Node.Or(
+                        Node.And(Node.LessThan(y, z), Node.GreaterThanOrEqual(x, z)),
+                        Node.And(Node.GreaterThan(y, z), Node.LessThanOrEqual(x, z))),
                     dargs[2],
                     Node.Zero);
             }

@@ -56,7 +56,7 @@ namespace SpiceSharpBehavioral.Builders.Direct
             { "if", If },
             { "limit", Limit },
             { "db", Decibels },
-            { "arg", args => args.Check(1)[0].Phase * 180.0 / Math.PI },
+            { "arg", args => HelperFunctions.Phase(args.Check(1)[0]) },
             { "real", args => args.Check(1)[0].Real },
             { "imag", args => args.Check(1)[0].Imaginary },
         };
@@ -149,7 +149,7 @@ namespace SpiceSharpBehavioral.Builders.Direct
         }
 
         // Two-argument functions
-        private static Complex Pow(Complex[] args) { args.Check(2); return Complex.Pow(args[0], args[1]); }
+        private static Complex Pow(Complex[] args) { args.Check(2); return HelperFunctions.Pow(args[0], args[1]); }
         private static Complex Pwr(Complex[] args) { args.Check(2); return HelperFunctions.Power(args[0], args[1]); }
         private static Complex Pwrs(Complex[] args) { args.Check(2); return HelperFunctions.Power2(args[0], args[1]); }
         private static Complex Min(Complex[] args) { args.Check(2); return Math.Min(args[0].Real, args[1].Real); }

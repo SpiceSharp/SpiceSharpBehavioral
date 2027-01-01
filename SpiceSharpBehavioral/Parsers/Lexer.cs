@@ -144,7 +144,6 @@ namespace SpiceSharpBehavioral.Parsers
                         Type = TokenType.And;
                         Continue();
                     }
-                    Continue();
                     break;
                 case '|':
                     Type = TokenType.Unknown;
@@ -191,20 +190,21 @@ namespace SpiceSharpBehavioral.Parsers
                             Continue();
                     }
 
-                    // Just any subsequent stuff
+                    // Just any subsequent stuff, including the micro sign (U+00B5) and the Greek letter mu (U+03BC)
                     while (Index < _expression.Length && (
                         (number = _expression[Index]) >= 'a' && number <= 'z' ||
-                        number >= 'A' && number <= 'Z'))
+                        number >= 'A' && number <= 'Z' ||
+                        number == '\u00b5' || number == '\u03bc'))
                         Continue();
                     break;
                 case char letter when letter >= 'a' && letter <= 'z' || letter >= 'A' && letter <= 'Z' || letter == '_':
                     Type = TokenType.Identifier;
                     Continue();
                     while (Index < _expression.Length && (
-                        letter = _expression[Index]) >= 'a' && letter <= 'z' ||
+                        (letter = _expression[Index]) >= 'a' && letter <= 'z' ||
                         letter >= 'A' && letter <= 'Z' ||
                         letter >= '0' && letter <= '9' ||
-                        letter == '_')
+                        letter == '_'))
                         Continue();
                     break;
 

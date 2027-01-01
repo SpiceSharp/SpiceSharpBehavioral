@@ -185,6 +185,10 @@ namespace SpiceSharpBehavioral.Parsers
                     lexer.Next();
                     argument = ParseUnary(lexer);
                     return Node.Minus(argument);
+                case TokenType.Bang:
+                    lexer.Next();
+                    argument = ParseUnary(lexer);
+                    return Node.Not(argument);
                 default:
                     return ParsePower(lexer);
             }
@@ -196,7 +200,9 @@ namespace SpiceSharpBehavioral.Parsers
             if (lexer.Type == TokenType.Power)
             {
                 lexer.Next();
-                var right = ParsePower(lexer);
+
+                // The exponent can have its own unary operators. This also keeps the power right-associative.
+                var right = ParseUnary(lexer);
                 result = Node.Power(result, right);
             }
             return result;
@@ -305,7 +311,7 @@ namespace SpiceSharpBehavioral.Parsers
                         }
                         if (function != null)
                         {
-                            Node.Function(function, new[] { result });
+                            result = Node.Function(function, new[] { result });
                         }
                     }
                     else
@@ -322,8 +328,10 @@ namespace SpiceSharpBehavioral.Parsers
                     lexer.Next();
                     lexer.ContinueWhileNode();
                     result = Node.Property(name, lexer.Content);
+                    lexer.Next();
                     if (lexer.Type != TokenType.RightIndex)
                         throw new ParserException("Expected closing indexer, but found '{0}'".FormatString(lexer.Content));
+                    lexer.Next();
                     break;
 
                 default:

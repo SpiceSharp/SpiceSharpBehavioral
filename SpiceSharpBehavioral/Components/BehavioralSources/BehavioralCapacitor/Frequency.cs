@@ -62,14 +62,14 @@ namespace SpiceSharp.Components.BehavioralCapacitorBehaviors
             bp.RegisterBuilder(context, builder);
 
             // Get the contributions
-            _contributions = new(_state, _variables, Derivatives
-                .Select(d => (Variable: context.GetVariableNode(_state, d.Key), Derivative: d.Value))
-                .Where(d => _state.Map.Contains(d.Variable))
+            var current = context.CreateLinearCurrent(_state, Derivatives
                 .Select(d =>
                 {
-                    var f = builder.Build(d.Derivative);
-                    return (d.Variable, new Func<Complex>(() => _state.Laplace * f()));
-                }).ToList(), null);
+                    var f = builder.Build(d.Value);
+                    return (d.Key, new Func<Complex>(() => _state.Laplace * f()));
+                }));
+            _contributions = BehavioralContributions<Complex>.CreateLinear(_state, _variables.Positive, _variables.Negative,
+                current.Derivatives.ToList(), current.Constant);
         }
 
         /// <summary>

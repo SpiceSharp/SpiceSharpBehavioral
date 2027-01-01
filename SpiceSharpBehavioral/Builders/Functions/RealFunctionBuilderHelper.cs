@@ -71,7 +71,7 @@ namespace SpiceSharpBehavioral.Builders.Functions
             { "if", If },
             { "limit", Limit },
             { "db", Decibels },
-            { "arg", Zero },
+            { "arg", Argument },
             { "real", (ils, args) => ils.Push(args.Check(1)[0]) },
             { "imag", Zero },
         };
@@ -110,7 +110,7 @@ namespace SpiceSharpBehavioral.Builders.Functions
 
         private static void OnFunctionFound(object sender, FunctionFoundEventArgs<double> args)
         {
-            if (Defaults.TryGetValue(args.Function.Name, out var func))
+            if (!args.Created && Defaults.TryGetValue(args.Function.Name, out var func))
             {
                 func(args.ILState, args.Function.Arguments);
                 args.Created = true;
@@ -146,12 +146,8 @@ namespace SpiceSharpBehavioral.Builders.Functions
         private static void Log10(IILState<double> ils, IReadOnlyList<Node> arguments) => ils.Call(HelperFunctions.Log10, arguments);
         private static void Square(IILState<double> ils, IReadOnlyList<Node> arguments) { ils.Push(arguments.Check(1)[0]); ils.Generator.Emit(OpCodes.Dup); ils.Generator.Emit(OpCodes.Mul); }
         private static void Nint(IILState<double> ils, IReadOnlyList<Node> arguments) { ils.Push(arguments.Check(1)[0]); ils.PushInt(0); ils.Generator.Emit(OpCodes.Call, _round); }
-        private static void Decibels(IILState<double> ils, IReadOnlyList<Node> arguments)
-        {
-            ils.Call(HelperFunctions.Log10, arguments);
-            ils.Push(20.0);
-            ils.Generator.Emit(OpCodes.Mul);
-        }
+        private static void Decibels(IILState<double> ils, IReadOnlyList<Node> arguments) => ils.Call(HelperFunctions.Decibels, arguments);
+        private static void Argument(IILState<double> ils, IReadOnlyList<Node> arguments) => ils.Call(HelperFunctions.Phase, arguments);
 
         // Two-argument functions
         private static void Pow(IILState<double> ils, IReadOnlyList<Node> arguments) => ils.Call(HelperFunctions.Pow, arguments);

@@ -123,4 +123,7 @@
   <data name="LooseLinkCurrent" xml:space="preserve">
     <value>The current through {0} is only loosely linked. This might result in less accurate results, or instability. Consider placing a voltage source in series and referencing the current through that instead.</value>
   </data>
+  <data name="UnlinkedSmallSignalCurrent" xml:space="preserve">
+    <value>The small-signal current through {0} can't be used by {1}, and is left out. Consider placing a voltage source in series and referencing the current through that instead.</value>
+  </data>
 </root>

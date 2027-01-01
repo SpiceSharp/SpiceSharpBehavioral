@@ -1,4 +1,5 @@
 ﻿using SpiceSharp.Algebra;
+using SpiceSharp.Attributes;
 using SpiceSharp.Components.CommonBehaviors;
 using SpiceSharp.Simulations;
 
@@ -7,17 +8,24 @@ namespace SpiceSharp.Components.LaplaceVoltageControlledCurrentSourceBehaviors
     /// <summary>
     /// Time behavior for a <see cref="LaplaceVoltageControlledVoltageSource"/>.
     /// </summary>
-    public class Time : LaplaceBehaviors.Time,
-        IBranchedBehavior<double>
+    [GeneratedParameters]
+    public partial class Time : LaplaceBehaviors.Time
     {
         private readonly TwoPort<double> _variables;
         private readonly ElementSet<double> _elements;
+        private double _dydu, _offset;
 
         /// <inheritdoc/>
         protected override double Input => _variables.Left.Positive.Value - _variables.Left.Negative.Value;
 
-        /// <inheritdoc/>
-        public IVariable<double> Branch { get; }
+        /// <summary>
+        /// Gets the current.
+        /// </summary>
+        /// <value>
+        /// The current.
+        /// </value>
+        [ParameterName("i"), ParameterName("c"), ParameterInfo("Instantaneous current", Units = "A")]
+        public double Current => _dydu * Input + _offset;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Time"/> class.
@@ -47,6 +55,8 @@ namespace SpiceSharp.Components.LaplaceVoltageControlledCurrentSourceBehaviors
         protected override void Load(double dydu, double fy)
         {
             fy -= dydu * Input;
+            _dydu = dydu;
+            _offset = fy;
             _elements.Add(dydu, -dydu, -dydu, dydu, -fy, fy);
         }
     }

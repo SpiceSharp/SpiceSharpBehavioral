@@ -57,6 +57,8 @@ namespace SpiceSharpBehavioral.Parsers.Nodes
                 return true;
             if (obj is VariableNode vn)
             {
+                if (NodeType != vn.NodeType)
+                    return false;
                 if (!Name.Equals(vn.Name))
                     return false;
                 return true;

@@ -1,4 +1,5 @@
 - name: Home
   href: index.md
 - name: API
-  href: SpiceSharpBehavioral/obj/api/
+  href: SpiceSharpBehavioral/bin/api/
+  topicHref: api/index.md

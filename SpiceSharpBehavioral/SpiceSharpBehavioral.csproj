@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Description>Spice# is a circuit simulator based on and improved from Spice 3f5 by Berkeley. The framework allows custom components and simulations to be added.</Description>
+    <Description>Spice#.Behavioral extends the Spice# circuit simulator with behavioral components that are described by an expression or by a transfer function.</Description>
     <UseGitInfo>true</UseGitInfo>
     <GitTagRegex>v*</GitTagRegex>
   </PropertyGroup>
@@ -18,6 +18,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="SpiceSharp" Version="3.4.0" />
+    <PackageReference Include="SpiceSharpGenerator" Version="1.0.7">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
     <PackageReference Include="System.Reflection.Emit.Lightweight" Version="4.7.0" />
   </ItemGroup>
 </Project>

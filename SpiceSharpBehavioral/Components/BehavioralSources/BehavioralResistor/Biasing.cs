@@ -28,6 +28,7 @@ namespace SpiceSharp.Components.BehavioralResistorBehaviors
         private readonly IVariable<double> _branch;
         private readonly ElementSet<double> _coreElements;
         private readonly BehavioralContributions<double> _contributions;
+        private readonly ResistorParameters _rp;
 
         /// <summary>
         /// Gets the variables that are associated with each variable node.
@@ -88,6 +89,7 @@ namespace SpiceSharp.Components.BehavioralResistorBehaviors
             : base(context)
         {
             var bp = context.GetParameterSet<Parameters>();
+            _rp = context.GetParameterSet<ResistorParameters>();
             var state = context.GetState<IBiasingSimulationState>();
             _variables = new OnePort<double>(
                 state.GetSharedVariable(context.Nodes[0]),
@@ -105,7 +107,11 @@ namespace SpiceSharp.Components.BehavioralResistorBehaviors
             _contributions = new(state, null, _branch, Derivatives
                 .Select(d => (Variable: VariableNodes[d.Key], Derivative: d.Value))
                 .Where(d => state.Map.Contains(d.Variable))
-                .Select(d => (d.Variable, builder.Build(d.Derivative)))
+                .Select(d =>
+                {
+                    var f = builder.Build(d.Derivative);
+                    return (d.Variable, d.Variable == _branch ? () => LimitSlope(f()) : f);
+                })
                 .ToList(), builder.Build(Function));
             int br = state.Map[_branch];
             int pos = state.Map[_variables.Positive];
@@ -116,6 +122,21 @@ namespace SpiceSharp.Components.BehavioralResistorBehaviors
                 new MatrixLocation(pos, br),
                 new MatrixLocation(neg, br)
             });
+        }
+
+        /// <summary>
+        /// Keeps the slope of the voltage to the current away from 0. The resistance can be 0 for the initial guess,
+        /// e.g. if it is proportional to a voltage, which would short any voltage source in parallel and make the
+        /// matrix singular. See <see cref="ResistorParameters.MinimumResistance"/>.
+        /// </summary>
+        /// <param name="slope">The slope.</param>
+        /// <returns>The limited slope.</returns>
+        private double LimitSlope(double slope)
+        {
+            double minimum = _rp.MinimumResistance;
+            if (Math.Abs(slope) >= minimum || double.IsNaN(slope))
+                return slope;
+            return slope < 0 ? -minimum : minimum;
         }
 
         /// <summary>

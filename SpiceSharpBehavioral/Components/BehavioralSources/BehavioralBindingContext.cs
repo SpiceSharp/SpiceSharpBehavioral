@@ -1,5 +1,6 @@
 ﻿using SpiceSharp.Attributes;
 using SpiceSharp.Behaviors;
+using SpiceSharp.Components.CommonBehaviors;
 using SpiceSharp.Simulations;
 using SpiceSharpBehavioral;
 using SpiceSharpBehavioral.Builders;
@@ -9,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
+using System.Reflection;
 
 namespace SpiceSharp.Components.BehavioralSources
 {
@@ -177,6 +179,128 @@ namespace SpiceSharp.Components.BehavioralSources
                 default:
                     throw new SpiceSharpException($"Could not determine the variable {node.Name}");
             }
+        }
+
+        /// <summary>
+        /// Creates the small-signal current of a component using the derivatives of its function. The current of a
+        /// component without a branch current isn't a variable of the solver, so it is replaced by the variables that
+        /// it depends on. There are no iterations in small-signal analysis that could take care of it.
+        /// </summary>
+        /// <param name="state">The complex simulation state.</param>
+        /// <param name="derivatives">The nodes and their derivatives.</param>
+        /// <param name="ownBranch">Optionally, a branch for the current behavior branch current.</param>
+        /// <returns>The small-signal current.</returns>
+        public LinearCurrent CreateLinearCurrent(IComplexSimulationState state, IEnumerable<(VariableNode Node, Func<Complex> Derivative)> derivatives, IVariable<Complex> ownBranch = null)
+        {
+            var result = new List<(IVariable<Complex>, Func<Complex>)>();
+            var constants = new List<Func<Complex>>();
+            foreach (var (node, derivative) in derivatives)
+            {
+                if (TryGetLinearCurrent(node, out var current))
+                {
+                    // Apply the chain rule
+                    foreach (var (variable, inner) in current.Derivatives)
+                        result.Add((variable, () => derivative() * inner()));
+                    if (current.Constant != null)
+                        constants.Add(() => derivative() * current.Constant());
+                }
+                else
+                {
+                    var variable = GetVariableNode(state, node, ownBranch);
+                    if (state.Map.Contains(variable))
+                        result.Add((variable, derivative));
+                    else
+                        SpiceSharpWarning.Warning(this, SpiceSharpBehavioral.Properties.Resources.UnlinkedSmallSignalCurrent.FormatString(node.Name, Entity.Name));
+                }
+            }
+
+            Func<Complex> constant = null;
+            if (constants.Count > 0)
+            {
+                constant = () =>
+                {
+                    Complex total = default;
+                    foreach (var c in constants)
+                        total += c();
+                    return total;
+                };
+            }
+            return new LinearCurrent(constant, result.ToArray());
+        }
+
+        /// <summary>
+        /// Tries to describe the small-signal current of another component using the variables of the solver.
+        /// </summary>
+        /// <param name="node">The node.</param>
+        /// <param name="current">The current.</param>
+        /// <returns>
+        /// <c>true</c> if the current could be described; otherwise, <c>false</c>. This is also the case if the
+        /// component has a branch current, because that is already a variable of the solver.
+        /// </returns>
+        private bool TryGetLinearCurrent(VariableNode node, out LinearCurrent current)
+        {
+            current = null;
+            if (node.NodeType != NodeTypes.Current || Simulation.EntityBehaviors.Comparer.Equals(node.Name, Behaviors.Name))
+                return false;
+            var container = Simulation.EntityBehaviors[node.Name];
+            if (container.ContainsType<IBranchedBehavior<Complex>>() || !container.TryGetValue(out IFrequencyBehavior behavior))
+                return false;
+
+            switch (behavior)
+            {
+                case ILinearCurrentBehavior linear:
+                    current = linear.LinearCurrent;
+                    break;
+
+                case CurrentSources.Frequency source:
+                    current = new LinearCurrent(() => source.ComplexCurrent);
+                    break;
+
+                case Resistors.Frequency resistor when TryGetField(resistor, out OnePort<Complex> nodes):
+                    current = new LinearCurrent(null,
+                        (nodes.Positive, () => resistor.Conductance),
+                        (nodes.Negative, () => -resistor.Conductance));
+                    break;
+
+                case VoltageControlledCurrentSources.FrequencyBehavior vccs when TryGetField(vccs, out TwoPort<Complex> nodes):
+                    current = new LinearCurrent(null,
+                        (nodes.Left.Positive, () => vccs.Parameters.Transconductance),
+                        (nodes.Left.Negative, () => -vccs.Parameters.Transconductance));
+                    break;
+
+                case CurrentControlledCurrentSources.Frequency cccs when TryGetField(cccs, out IVariable<Complex> control):
+                    current = new LinearCurrent(null,
+                        (control, () => cccs.Parameters.Coefficient));
+                    break;
+            }
+            return current != null;
+        }
+
+        /// <summary>
+        /// Gets the variables of a behavior. SpiceSharp doesn't expose the variables that a behavior is connected to,
+        /// so look for the private field that contains them.
+        /// </summary>
+        /// <typeparam name="T">The type of the field.</typeparam>
+        /// <param name="behavior">The behavior.</param>
+        /// <param name="value">The value of the field.</param>
+        /// <returns>
+        /// <c>true</c> if the field was found; otherwise, <c>false</c>.
+        /// </returns>
+        private static bool TryGetField<T>(IBehavior behavior, out T value)
+        {
+            for (var type = behavior.GetType(); type != null; type = type.BaseType)
+            {
+                foreach (var field in type.GetFields(BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
+                {
+                    if (field.FieldType == typeof(T))
+                    {
+                        value = (T)field.GetValue(behavior);
+                        return true;
+                    }
+                }
+            }
+            value = default;
+            return false;
         }
 
         /// <summary>

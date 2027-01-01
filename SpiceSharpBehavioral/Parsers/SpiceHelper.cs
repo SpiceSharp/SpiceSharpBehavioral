@@ -90,7 +90,8 @@ namespace SpiceSharpBehavioral.Parsers
                         case 'k':
                         case 'K': value *= 1.0e3; index++; break;
                         case 'u':
-                        case 'µ':
+                        case '\u00b5': // Micro sign
+                        case '\u03bc': // Greek letter mu
                         case 'U': value /= 1.0e6; index++; break;
                         case 'n':
                         case 'N': value /= 1.0e9; index++; break;
@@ -164,7 +165,7 @@ namespace SpiceSharpBehavioral.Parsers
         /// <param name="value">The value in milli-....</param>
         /// <returns>The value.</returns>
         [SuppressMessage("Microsoft.Design", "IDE1006", Justification = "This is to Spice notation.")]
-        public static double m(this double value) => value * 1e-6;
+        public static double m(this double value) => value * 1e-3;
 
         /// <summary>
         /// Kilo-...
@@ -193,6 +194,6 @@ namespace SpiceSharpBehavioral.Parsers
         /// </summary>
         /// <param name="value">The value in tera-...</param>
         /// <returns>The value.</returns>
-        public static double T(this double value) => value * 1e9;
+        public static double T(this double value) => value * 1e12;
     }
 }

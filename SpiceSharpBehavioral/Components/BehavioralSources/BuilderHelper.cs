@@ -90,7 +90,7 @@ namespace SpiceSharp.Components.BehavioralSources
                             var config = context.GetSimulationParameterSet<BiasingParameters>();
                             args.ILState.Call(value => {
                                 if (time.UseDc)
-                                    return 1e12; // This is basically putting a large resistance in parallel...
+                                    return 1e-12; // The integral is constant in DC, so this is basically putting a large resistance in parallel...
                                 return value / method.Slope;
                             }, args.Function.Arguments);
                             args.Created = true;
@@ -201,7 +201,14 @@ namespace SpiceSharp.Components.BehavioralSources
                 {
                     if (!args.Created)
                     {
-                        if (comparer.Equals("ddt_slope", args.Function.Name))
+                        // The values are those of the operating point, which are 0 for both
+                        if (comparer.Equals("ddt", args.Function.Name) || comparer.Equals("idt", args.Function.Name))
+                        {
+                            args.ILState.Push(new Complex());
+                            args.Created = true;
+                        }
+                        // Take care of the derivatives
+                        else if (comparer.Equals("ddt_slope", args.Function.Name))
                         {
                             args.ILState.Call(value => value * cplxState.Laplace, args.Function.Arguments);
                             args.Created = true;

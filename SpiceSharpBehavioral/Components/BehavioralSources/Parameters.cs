@@ -59,6 +59,9 @@ namespace SpiceSharp.Components.BehavioralSources
                         _function = null;
                     else
                         _function = _parseAction(_expression);
+
+                    // If parsing throws, the function is still that of the previous expression
+                    _isDirty = false;
                 }
                 return _function;
             }

@@ -24,14 +24,14 @@
   <PropertyGroup>
     <Authors>Sven Boulanger</Authors>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <Title>Spice#</Title>
+    <Title>Spice#.Behavioral</Title>
     <Company>SpiceSharp</Company>
   </PropertyGroup>
   
   <!-- NuGet package info -->
   <PropertyGroup>
-    <PackageProjectUrl>https://github.com/SpiceSharp/SpiceSharp</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/SpiceSharp/SpiceSharp</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/SpiceSharp/SpiceSharpBehavioral</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/SpiceSharp/SpiceSharpBehavioral</RepositoryUrl>
     <PackageTags>circuit electronics netlist spice simulator simulation ode solver design</PackageTags>
 	<PackageReleaseNotes>Refer to the GitHub release for release notes.</PackageReleaseNotes>
     <PackageIcon>logo_full.png</PackageIcon> 
@@ -41,7 +41,7 @@
     <PackageTags>circuit electronics netlist parser spice simulator simulation ode solver design</PackageTags>
   </PropertyGroup>
   <ItemGroup>
-    <None Include="$(UserDocsDir)api/images/logo_full.png" Pack="true" Visible="false" PackagePath="" />
+    <None Include="$(RepoRoot)api/images/logo_full.png" Pack="true" Visible="false" PackagePath="" />
     <None Include="$(RepoRoot)README.md" Pack="true" Visible="false" PackagePath="" />
   </ItemGroup>
 </Project>

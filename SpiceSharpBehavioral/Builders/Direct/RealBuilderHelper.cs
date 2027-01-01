@@ -16,7 +16,7 @@ namespace SpiceSharpBehavioral.Builders.Direct
         /// <summary>
         /// A set of default functions.
         /// </summary>
-        public static Dictionary<string, Func<double[], double>> Defaults { get; set; } = new Dictionary<string, Func<double[], double>>()
+        public static Dictionary<string, Func<double[], double>> Defaults { get; set; } = new Dictionary<string, Func<double[], double>>(StringComparer.OrdinalIgnoreCase)
         {
             { "abs", Abs },
             { "sgn", Sgn },
@@ -57,8 +57,8 @@ namespace SpiceSharpBehavioral.Builders.Direct
             { "limit", Limit },
             { "real", args => args.Check(1)[0] },
             { "imag", args => 0.0 },
-            { "arg", args => 0.0 },
-            { "db", args => 20 * Log10(args) }
+            { "arg", args => HelperFunctions.Phase(args.Check(1)[0]) },
+            { "db", Decibels }
         };
 
         private static double[] Check(this double[] args, int expected)
@@ -128,6 +128,7 @@ namespace SpiceSharpBehavioral.Builders.Direct
         private static double Exp(double[] args) => Math.Exp(args.Check(1)[0]);
         private static double Log(double[] args) => HelperFunctions.Log(args.Check(1)[0]);
         private static double Log10(double[] args) => HelperFunctions.Log10(args.Check(1)[0]);
+        private static double Decibels(double[] args) => HelperFunctions.Decibels(args.Check(1)[0]);
         private static double Square(double[] args) { var x = args.Check(1)[0]; return x * x; }
         private static double Nint(double[] args) => Math.Round(args.Check(1)[0], 0);
 

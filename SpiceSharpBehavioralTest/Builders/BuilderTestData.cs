@@ -10,6 +10,20 @@ namespace SpiceSharpBehavioralTest.Builders
 {
     public class BuilderTestData
     {        
+        /// <summary>
+        /// Gets a sum of 40 ones. The generated code is longer than a short branch can jump over.
+        /// </summary>
+        private static Node LongSum
+        {
+            get
+            {
+                Node sum = 1.0;
+                for (int i = 1; i < 40; i++)
+                    sum = Node.Add(sum, 1.0);
+                return sum;
+            }
+        }
+
         public static IEnumerable<TestCaseData> Single
         {
             get
@@ -47,6 +61,16 @@ namespace SpiceSharpBehavioralTest.Builders
                 yield return new TestCaseData(Node.Xor(1.0, 0.0), 1.0).SetName("{m}(1^0)");
                 yield return new TestCaseData(Node.Conditional(1.0, 0.25, 0.75), 0.25).SetName("{m}(1 ? 0.25 : 0.75)");
                 yield return new TestCaseData(Node.Conditional(0.0, 0.25, 0.75), 0.75).SetName("{m}(0 ? 0.25 : 0.75)");
+
+                // Branches that are too long for the short branch opcodes
+                yield return new TestCaseData(Node.Conditional(1.0, LongSum, 0.75), 40.0).SetName("{m}(1 ? long : 0.75)");
+                yield return new TestCaseData(Node.Conditional(0.0, LongSum, 0.75), 0.75).SetName("{m}(0 ? long : 0.75)");
+                yield return new TestCaseData(Node.Conditional(1.0, 0.25, LongSum), 0.25).SetName("{m}(1 ? 0.25 : long)");
+                yield return new TestCaseData(Node.Conditional(0.0, 0.25, LongSum), 40.0).SetName("{m}(0 ? 0.25 : long)");
+                yield return new TestCaseData(Node.And(1.0, LongSum), 1.0).SetName("{m}(1&long)");
+                yield return new TestCaseData(Node.And(0.0, LongSum), 0.0).SetName("{m}(0&long)");
+                yield return new TestCaseData(Node.Or(1.0, LongSum), 1.0).SetName("{m}(1|long)");
+                yield return new TestCaseData(Node.Or(0.0, LongSum), 1.0).SetName("{m}(0|long)");
             }
         }
         public static IEnumerable<TestCaseData> FunctionNodes
@@ -63,10 +87,15 @@ namespace SpiceSharpBehavioralTest.Builders
                 yield return new TestCaseData(Node.Function("tbl", 2.0, 0.0, 1.0, 3.0, 4.0), 3.0).SetName("{m}(tbl 2,0,1,3,4)");
                 yield return new TestCaseData(Node.Function("if", 1.0, 0.25, 0.75), 0.25).SetName("{m}(if 1 0.25 0.75)");
                 yield return new TestCaseData(Node.Function("if", 0.0, 0.25, 0.75), 0.75).SetName("{m}(if 0 0.25 0.75)");
+                yield return new TestCaseData(Node.Function("if", 1.0, LongSum, 0.75), 40.0).SetName("{m}(if 1 long 0.75)");
+                yield return new TestCaseData(Node.Function("if", 0.0, LongSum, 0.75), 0.75).SetName("{m}(if 0 long 0.75)");
+                yield return new TestCaseData(Node.Function("if", 0.0, 0.25, LongSum), 40.0).SetName("{m}(if 0 0.25 long)");
                 yield return new TestCaseData(Node.Function("limit", 0.4, 0.25, 0.75), 0.4).SetName("{m}(limit 0.4 0.25 0.75)");
                 yield return new TestCaseData(Node.Function("limit", 0.4, 0.25, 0.3), 0.3).SetName("{m}(limit 0.4 0.25 0.3)");
                 yield return new TestCaseData(Node.Function("limit", 0.4, 0.5, 0.7), 0.5).SetName("{m}(limit 0.4 0.5 0.7)");
                 yield return new TestCaseData(Node.Function("limit", 0.4, 0.7, 0.5), 0.5).SetName("{m}(limit 0.4 0.7 0.5)");
+                yield return new TestCaseData(Node.Function("ABS", Node.Minus(2.0)), 2.0).SetName("{m}(ABS -2)");
+                yield return new TestCaseData(Node.Function("db", Node.Minus(10.0)), 20.0).SetName("{m}(db -10)");
 
 
                 foreach (var data in Single)
@@ -96,13 +125,13 @@ namespace SpiceSharpBehavioralTest.Builders
                     yield return new TestCaseData(Node.Function("floor", node), Math.Floor(arg)).SetName("{{m}}(floor {0})".FormatString(arg));
                     yield return new TestCaseData(Node.Function("nint", node), Math.Round(arg, 0)).SetName("{{m}}(nint {0})".FormatString(arg));
                     yield return new TestCaseData(Node.Function("square", node), arg * arg).SetName("{{m}}(square {0})".FormatString(arg));
-                    yield return new TestCaseData(Node.Function("pow", node, node + 1.5), Math.Pow(arg, arg + 1.5)).SetName("{{m}}(pow {0} {1})".FormatString(arg, arg + 1.5));
+                    yield return new TestCaseData(Node.Function("pow", node, node + 1.5), arg < 0 ? 0.0 : Math.Pow(arg, arg + 1.5)).SetName("{{m}}(pow {0} {1})".FormatString(arg, arg + 1.5));
                     yield return new TestCaseData(Node.Function("pwr", node, node + 1.5), HelperFunctions.Power(arg, arg + 1.5)).SetName("{{m}}(pwr {0} {1})".FormatString(arg, arg + 1.5));
                     yield return new TestCaseData(Node.Function("pwrs", node, node + 1.5), HelperFunctions.Power2(arg, arg + 1.5)).SetName("{{m}}(pwrs {0} {1})".FormatString(arg, arg + 1.5));
                     yield return new TestCaseData(Node.Function("atan2", node, node - 5.0), Math.Atan2(arg, arg - 5)).SetName("{{m}}(atan2 {0} {1})".FormatString(arg, arg - 5));
                     yield return new TestCaseData(Node.Function("hypot", node, node - 5.0), HelperFunctions.Hypot(arg, arg - 5)).SetName("{{m}}(hypot {0} {1})".FormatString(arg, arg - 5));
-                    yield return new TestCaseData(Node.Function("db", node), 20 * HelperFunctions.Log10(arg)).SetName("{{m}}(db {0})".FormatString(arg));
-                    yield return new TestCaseData(Node.Function("arg", node), 0.0).SetName("{{m}}(arg {0})".FormatString(arg));
+                    yield return new TestCaseData(Node.Function("db", node), 20 * Math.Log10(Math.Abs(arg))).SetName("{{m}}(db {0})".FormatString(arg));
+                    yield return new TestCaseData(Node.Function("arg", node), arg < 0 ? 180.0 : 0.0).SetName("{{m}}(arg {0})".FormatString(arg));
                     yield return new TestCaseData(Node.Function("real", node), arg).SetName("{{m}}(real {0})".FormatString(arg));
                     yield return new TestCaseData(Node.Function("imag", node), 0.0).SetName("{{m}}(imag {0})".FormatString(arg));
                 }
@@ -121,9 +150,17 @@ namespace SpiceSharpBehavioralTest.Builders
                 yield return new TestCaseData(Node.Function("tbl", 2.0, 0.0, 1.0, 3.0, 4.0), new Complex(3, 0)).SetName("{m}(tbl 2,0,1,3,4)");
                 yield return new TestCaseData(Node.Function("if", 1.0, 0.25, 0.75), new Complex(0.25, 0)).SetName("{m}(if 1 0.25 0.75)");
                 yield return new TestCaseData(Node.Function("if", 0.0, 0.25, 0.75), new Complex(0.75, 0)).SetName("{m}(if 0 0.25 0.75)");
+                yield return new TestCaseData(Node.Function("if", 1.0, LongSum, 0.75), new Complex(40, 0)).SetName("{m}(if 1 long 0.75)");
+                yield return new TestCaseData(Node.Function("if", 0.0, LongSum, 0.75), new Complex(0.75, 0)).SetName("{m}(if 0 long 0.75)");
+                yield return new TestCaseData(Node.Function("if", 0.0, 0.25, LongSum), new Complex(40, 0)).SetName("{m}(if 0 0.25 long)");
                 yield return new TestCaseData(Node.Function("limit", 0.4, 0.25, 0.3), new Complex(0.3, 0)).SetName("{m}(limit 0.4 0.25 0.3)");
                 yield return new TestCaseData(Node.Function("limit", 0.4, 0.5, 0.7), new Complex(0.5, 0)).SetName("{m}(limit 0.4 0.5 0.7)");
                 yield return new TestCaseData(Node.Function("limit", 0.4, 0.7, 0.5), new Complex(0.5, 0)).SetName("{m}(limit 0.4 0.7 0.5)");
+                yield return new TestCaseData(Node.Function("sgn", Node.Minus(3.0)), new Complex(-1, 0)).SetName("{m}(sgn -3)");
+                yield return new TestCaseData(Node.Function("round", 1.234, 1.0), new Complex(1.2, 0)).SetName("{m}(round 1.234 1)");
+                yield return new TestCaseData(Node.Function("ABS", Node.Minus(2.0)), new Complex(2, 0)).SetName("{m}(ABS -2)");
+                yield return new TestCaseData(Node.Function("db", Node.Minus(10.0)), new Complex(20, 0)).SetName("{m}(db -10)");
+                yield return new TestCaseData(Node.Function("arg", Node.Constant(-2.0)), new Complex(180, 0)).SetName("{m}(arg constant -2)");
 
                 foreach (var data in Single)
                 {
@@ -152,11 +189,12 @@ namespace SpiceSharpBehavioralTest.Builders
                     yield return new TestCaseData(Node.Function("floor", node), new Complex(Math.Floor(arg.Real), 0)).SetName("{{m}}(floor {0})".FormatString(arg));
                     yield return new TestCaseData(Node.Function("nint", node), new Complex(Math.Round(arg.Real, 0), 0)).SetName("{{m}}(nint {0})".FormatString(arg));
                     yield return new TestCaseData(Node.Function("square", node), arg * arg).SetName("{{m}}(square {0})".FormatString(arg));
-                    yield return new TestCaseData(Node.Function("pow", node + 0.01, node + 1.51), Complex.Pow(arg + 0.01, arg + 1.51)).SetName("{{m}}(pow {0} {1})".FormatString(arg + 0.01, arg + 1.51));
+                    yield return new TestCaseData(Node.Function("pow", node + 0.01, node + 1.51), new Complex(arg.Real < 0 ? 0.0 : Math.Pow(arg.Real + 0.01, arg.Real + 1.51), 0)).SetName("{{m}}(pow {0} {1})".FormatString(arg + 0.01, arg + 1.51));
                     yield return new TestCaseData(Node.Function("pwr", node, node + 1.5), HelperFunctions.Power(arg, arg + 1.5)).SetName("{{m}}(pwr {0} {1})".FormatString(arg, arg + 1.5));
                     yield return new TestCaseData(Node.Function("pwrs", node, node + 1.5), HelperFunctions.Power2(arg, arg + 1.5)).SetName("{{m}}(pwrs {0} {1})".FormatString(arg, arg + 1.5));
                     yield return new TestCaseData(Node.Function("atan2", node, node - 5.0), new Complex(Math.Atan2(arg.Real, arg.Real - 5), 0)).SetName("{{m}}(atan2 {0} {1})".FormatString(arg, arg - 5));
                     yield return new TestCaseData(Node.Function("hypot", node, node - 5.0), HelperFunctions.Hypot(arg, arg - 5)).SetName("{{m}}(hypot {0} {1})".FormatString(arg, arg - 5));
+                    yield return new TestCaseData(Node.Function("arg", node), new Complex(arg.Real < 0 ? 180.0 : 0.0, 0)).SetName("{{m}}(arg {0})".FormatString(arg));
                 }
             }
         }

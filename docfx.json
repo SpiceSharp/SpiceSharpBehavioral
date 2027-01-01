@@ -3,16 +3,12 @@
     {
       "src": [
         {
-          "files": [ "SpiceSharpBehavioral/bin/Debug/net45/SpiceSharpBehavioral.dll" ],
+          "files": [ "SpiceSharpBehavioral/SpiceSharpBehavioral.csproj" ]
         }
       ],
       "force": false,
-      "dest": "SpiceSharpBehavioral/bin/api",
-      "properties":
-      {
-        "TargetFramework": "net45"
-      }
-	}
+      "dest": "SpiceSharpBehavioral/bin/api"
+    }
   ],
   "build": {
     "content": [
